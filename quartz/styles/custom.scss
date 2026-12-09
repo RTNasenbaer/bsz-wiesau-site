@@ -1,3 +1,93 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+// BSZ-Wiesau-Akzente in den vier Farben des WIT10c-Klassenbilds.
+// Rot, Blau und Grün sind als Textfarbe auf hellem und dunklem Grund >= 4.5:1.
+// Gelb ist auf Weiß zu hell für Text: dort nur als Fläche, als Textfarbe dient --bsz-amber-text.
+:root {
+  --bsz-red: #c10a4a;
+  --bsz-green: #0a7d43;
+  --bsz-amber: #f7a303;
+  --bsz-amber-text: #a15c00;
+  --bsz-blue: #0a65b4;
+}
+
+:root[saved-theme="dark"] {
+  --bsz-red: #f2779c;
+  --bsz-green: #52c98d;
+  --bsz-amber: #f2b84b;
+  --bsz-amber-text: #f2b84b;
+  --bsz-blue: #72b2ef;
+}
+
+// Farbstreifen oben, in der Reihenfolge der Logo-Felder
+body::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--bsz-red) 0 25%,
+    var(--bsz-green) 25% 50%,
+    var(--bsz-amber) 50% 75%,
+    var(--bsz-blue) 75% 100%
+  );
+}
+
+// Transparente Grafiken (z. B. Netzwerkpläne mit schwarzer Schrift) bleiben im Dunkelmodus lesbar
+:root[saved-theme="dark"] article img {
+  background-color: #f0f0f0;
+  border-radius: 6px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--bsz-amber) 40%, transparent);
+}
+
+article {
+  h2 {
+    color: var(--bsz-red);
+  }
+  h3 {
+    color: var(--bsz-green);
+  }
+  h4 {
+    color: var(--bsz-amber-text);
+  }
+}
+
+a.tag-link {
+  color: var(--bsz-green);
+  background-color: color-mix(in srgb, var(--bsz-green) 12%, transparent);
+}
+
+// Callouts: Info = Blau, Tipp = Grün, Frage/Warnung = Gelb, Beispiel/Gefahr = Rot
+@mixin bsz-callout($c) {
+  --color: #{$c};
+  --border: color-mix(in srgb, #{$c} 30%, transparent);
+  --bg: color-mix(in srgb, #{$c} 7%, transparent);
+}
+
+.callout {
+  @include bsz-callout(var(--bsz-blue));
+
+  &[data-callout="tip"],
+  &[data-callout="success"] {
+    @include bsz-callout(var(--bsz-green));
+  }
+
+  &[data-callout="question"],
+  &[data-callout="warning"] {
+    @include bsz-callout(var(--bsz-amber-text));
+  }
+
+  &[data-callout="example"],
+  &[data-callout="failure"],
+  &[data-callout="danger"],
+  &[data-callout="bug"] {
+    @include bsz-callout(var(--bsz-red));
+  }
+
+  &[data-callout="quote"] {
+    @include bsz-callout(var(--gray));
+  }
+}
