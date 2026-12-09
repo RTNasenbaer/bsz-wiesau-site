@@ -90,7 +90,10 @@ export default (() => {
         )}
 
         <link rel="icon" href={iconPath} />
-        <link rel="apple-touch-icon" href={joinSegments(baseDir, "static/apple-touch-icon.png") + "?v=2"} />
+        <link
+          rel="apple-touch-icon"
+          href={joinSegments(baseDir, "static/apple-touch-icon.png") + "?v=2"}
+        />
         <link rel="manifest" href={joinSegments(baseDir, "static/manifest.webmanifest")} />
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#262626" />
