@@ -91,3 +91,18 @@ a.tag-link {
     @include bsz-callout(var(--gray));
   }
 }
+
+// Logo vor dem Seitentitel
+.page-title a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 1.6em;
+    height: 1.6em;
+    background: url("static/logo.svg") center / contain no-repeat;
+  }
+}

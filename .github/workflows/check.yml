@@ -1,0 +1,32 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [v5]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Type check and formatting
+        run: npm run check
+
+      - name: Install Quartz plugins
+        run: npx quartz plugin install --from-config
+
+      # The vault is private, so build the bundled Quartz docs instead.
+      - name: Build sample site
+        run: npx quartz build -d docs -o public
+
+      - name: Pages have content
+        run: node .github/scripts/smoke-test.mjs public
