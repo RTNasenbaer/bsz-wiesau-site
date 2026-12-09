@@ -4,6 +4,13 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # preact 11 renders pages without their article content (tested 2026-12-09).
+      - dependency-name: "preact"
+        update-types: ["version-update:semver-major"]
+      # TypeScript 7 drops moduleResolution "node" and needs changes in Quartz source.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
       # Separated so a risky third-party major cannot block ecosystem updates.
       quartz-ecosystem:
