@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der erweiterte Wirtschaftskreislauf</title>
+<meta name="claude:search" content="Interaktives, animiertes Schaubild des erweiterten Wirtschaftskreislaufs mit den Sektoren Haushalte, Unternehmen, Staat, Banken und Ausland. Kleine Münzen und Pakete wandern entlang der 22 Geld- und Güterströme; ein Klick auf einen Sektor oder Strom hebt ihn hervor und erklärt ihn. Mit Filter für Geld- und Güterströme, Tempo-Regler und einem geführten Rundgang. Klare Line-Icons auf weißem Grund, Blau für Geld, Rot für Güter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, didaktisch, klar wie eine gute Schulbuch-Grafik
+   IDEA: das Tafelbild des Kreislaufs, das plötzlich lebt
+   PICTURE: das Schaubild selbst, groß, mit Münzen und Paketen, die entlang der Pfeile wandern
+   COLOUR and TYPE: Weiß/Tinte, Blau = Geld, Rot = Güter; Inter
+   LAYOUT: Titel + Steuerung oben, Grafik groß, Erklär-Panel rechts (unten auf schmalen Schirmen) */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1120);--ink:light-dark(#0f172a,#e5e9f0);--mut:light-dark(#64748b,#94a3b8);
+--card:light-dark(#ffffff,#121a2c);--halo:light-dark(#f1f5f9,#1a2338);--line:light-dark(#cbd5e1,#334155);--soft:light-dark(#f8fafc,#0f1729);
+--money:light-dark(#2563eb,#60a5fa);--money-t:light-dark(#1d4ed8,#93c5fd);--goods:light-dark(#e5484d,#f87171);--goods-t:light-dark(#c42b31,#fca5a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:clamp(22px,3.2vw,40px) max(4vw,16px) 8px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;max-width:1480px;margin:0 auto}
+h1{font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{margin:8px 0 0;color:var(--mut);max-width:60ch}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;background:var(--halo);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer;font-size:14px;font-weight:600;color:var(--mut);display:inline-flex;align-items:center;gap:7px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.seg button:focus-visible,.btn:focus-visible{outline:2px solid var(--money);outline-offset:2px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.d-geld{background:var(--money)}.d-gut{background:var(--goods);border-radius:3px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.btn svg{width:18px;height:18px}
+</style>
+<header>
+  <div>
+    <h1>Der erweiterte Wirtschaftskreislauf</h1>
+    <p class="sub">So fließen Geld und Güter zwischen Haushalten, Unternehmen, Staat, Banken und Ausland. Klicke auf einen Sektor oder einen Strom.</p>
+  </div>
+  <div class="ctrl">
+    <div class="seg" role="group" aria-label="Ströme filtern">
+      <button data-filter="alle" aria-pressed="true">Alle</button>
+      <button data-filter="geld" aria-pressed="false"><span class="dot d-geld"></span>Geld</button>
+      <button data-filter="gut" aria-pressed="false"><span class="dot d-gut"></span>Güter</button>
+    </div>
+    <div class="seg" role="group" aria-label="Tempo">
+      <button data-speed="0.5" aria-pressed="false">0,5×</button>
+      <button data-speed="1" aria-pressed="true">1×</button>
+      <button data-speed="2" aria-pressed="false">2×</button>
+    </div>
+    <button class="btn" id="play" aria-label="Animation pausieren"></button>
+    <button class="btn" id="tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>Rundgang</button>
+  </div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding:8px max(4vw,16px) 40px;max-width:1480px;margin:0 auto;align-items:start}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr)}}
+.figwrap{overflow-x:auto;border-radius:20px}
+.hint{display:none;font-size:13px;color:var(--mut);margin:6px 0 0}
+@media(max-width:800px){.hint{display:block}}
+#diagram{display:block;width:100%;min-width:760px;height:auto;user-select:none}
+#diagram .node-halo{fill:var(--halo);transform-box:fill-box;transform-origin:center}
+#diagram .node-disc{fill:var(--card);stroke:var(--line);transition:stroke .2s}
+#diagram .node>g{stroke:var(--ink)}
+#diagram .node-label{fill:var(--ink);font-family:Inter,sans-serif}
+#diagram .node{cursor:pointer;transition:opacity .25s}
+#diagram .node:hover .node-disc,#diagram .node.sel .node-disc{stroke:var(--ink);stroke-width:2.5}
+#diagram .flow-line{transition:opacity .25s,stroke-width .2s}
+#diagram .flow-line[data-kind=geld]{stroke:var(--money)}#diagram .flow-line[data-kind=gut]{stroke:var(--goods)}
+#diagram .ah-geld{fill:var(--money)}#diagram .ah-gut{fill:var(--goods)}
+#diagram .flow-label{cursor:pointer;transition:opacity .25s}
+#diagram .flow-label rect{fill:var(--card)}
+#diagram .flow-label[data-kind=geld] text{fill:var(--money-t)}#diagram .flow-label[data-kind=gut] text{fill:var(--goods-t)}
+#diagram .flow-label[data-kind=geld] rect{stroke:var(--money)}#diagram .flow-label[data-kind=gut] rect{stroke:var(--goods)}
+#diagram .flow-label text{font-family:Inter,sans-serif}
+#diagram .hit{stroke:transparent;stroke-width:18;fill:none;cursor:pointer;pointer-events:stroke}
+#diagram.focus .flow-line:not(.on),#diagram.focus .flow-label:not(.on){opacity:.09}
+#diagram.focus .node:not(.on){opacity:.35}
+#diagram .flow-line.on{stroke-width:3.6}
+#diagram .flow-label.on rect{stroke-width:2;stroke-opacity:1}
+#diagram .hide{opacity:.06!important;pointer-events:none}
+.p-geld circle{fill:var(--money)}.p-geld text{fill:#fff;font:700 12px Inter,sans-serif}
+.p-gut rect.b{fill:var(--goods)}.p-gut path{stroke:#fff;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#diagram.focus .pt:not(.on){opacity:0}
+.ping{animation:ping .6s ease-out}
+@keyframes ping{0%{transform:scale(1)}35%{transform:scale(1.07)}100%{transform:scale(1)}}
+</style>
+<main>
+  <div><div class="figwrap"><svg id="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="50 150 1545 795" role="img" aria-label="Diagramm des erweiterten Wirtschaftskreislaufs">
+<defs>
+<marker id="ah-geld" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1.5 L11 6 L1 10.5 L3.6 6 Z" class="ah-geld" fill="#2563EB"/></marker>
+<marker id="ah-gut" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1.5 L11 6 L1 10.5 L3.6 6 Z" class="ah-gut" fill="#E5484D"/></marker>
+<style>
+.node-label{font-size:24px;font-weight:700;fill:#0F172A;letter-spacing:-0.01em}
+.flow-label text{font-size:19px;font-weight:600}
+.t-eyebrow{font-size:15px;font-weight:600;fill:#64748B;letter-spacing:0.14em}
+.t-title{font-size:40px;font-weight:700;fill:#0F172A;letter-spacing:-0.02em}
+.t-legend{font-size:15px;font-weight:500;fill:#334155}
+</style>
+</defs>
+<g id="flows"><path class="flow-line" id="flow-1" data-flow="1" data-kind="geld" data-from="staat" data-to="bank" d="M195 529 L195 287 Q195 267 215 267 L474 267" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-2" data-flow="2" data-kind="geld" data-from="bank" data-to="staat" d="M473 233 L165 233 Q145 233 145 253 L145 530" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-3" data-flow="3" data-kind="geld" data-from="hh" data-to="bank" d="M618 529 L618 340" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-4" data-flow="4" data-kind="geld" data-from="bank" data-to="hh" d="M662 341 L662 530" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-5" data-flow="5" data-kind="geld" data-from="bank" data-to="u" d="M807 233 L1085 233 Q1105 233 1105 253 L1105 530" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-6" data-flow="6" data-kind="geld" data-from="u" data-to="bank" d="M1055 529 L1055 287 Q1055 267 1035 267 L806 267" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-7" data-flow="7" data-kind="geld" data-from="staat" data-to="hh" d="M260 560 L551 560" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-8" data-flow="8" data-kind="gut" data-from="hh" data-to="staat" d="M550 600 L259 600" fill="none" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-gut)"/>
+<path class="flow-line" id="flow-9" data-flow="9" data-kind="geld" data-from="staat" data-to="hh" d="M260 640 L551 640" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-10" data-flow="10" data-kind="geld" data-from="hh" data-to="staat" d="M550 680 L259 680" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-11" data-flow="11" data-kind="geld" data-from="hh" data-to="u" d="M730 560 L971.7 560" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-12" data-flow="12" data-kind="gut" data-from="u" data-to="hh" d="M970.7 600 L729 600" fill="none" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-gut)"/>
+<path class="flow-line" id="flow-13" data-flow="13" data-kind="gut" data-from="hh" data-to="u" d="M730 640 L971.7 640" fill="none" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-gut)"/>
+<path class="flow-line" id="flow-14" data-flow="14" data-kind="geld" data-from="u" data-to="hh" d="M970.7 680 L729 680" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-15" data-flow="15" data-kind="gut" data-from="u" data-to="staat" d="M1029 711 L1029 770 Q1029 790 1009 790 L241 790 Q221 790 221 770 L221 710" fill="none" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-gut)"/>
+<path class="flow-line" id="flow-16" data-flow="16" data-kind="geld" data-from="staat" data-to="u" d="M187 711 L187 812 Q187 832 207 832 L1043 832 Q1063 832 1063 812 L1063 710" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-17" data-flow="17" data-kind="geld" data-from="staat" data-to="u" d="M153 711 L153 854 Q153 874 173 874 L1077 874 Q1097 874 1097 854 L1097 710" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-18" data-flow="18" data-kind="geld" data-from="u" data-to="staat" d="M1131 711 L1131 896 Q1131 916 1111 916 L139 916 Q119 916 119 896 L119 710" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-19" data-flow="19" data-kind="gut" data-from="u" data-to="aus" d="M1189.3 560 L1401 560" fill="none" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-gut)"/>
+<path class="flow-line" id="flow-20" data-flow="20" data-kind="geld" data-from="aus" data-to="u" d="M1400 600 L1188.3 600" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-21" data-flow="21" data-kind="geld" data-from="u" data-to="aus" d="M1189.3 640 L1401 640" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-geld)"/>
+<path class="flow-line" id="flow-22" data-flow="22" data-kind="gut" data-from="aus" data-to="u" d="M1400 680 L1188.3 680" fill="none" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-gut)"/></g>
+<g id="particles"></g>
+<g id="labels"><g class="flow-label" id="label-1" data-flow="1" data-kind="geld" transform="translate(336.5 267) rotate(0)"><rect x="-43.1" y="-16.0" width="86.3" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Zinsen</text></g>
+<g class="flow-label" id="label-2" data-flow="2" data-kind="geld" transform="translate(311.5 233) rotate(0)"><rect x="-85.9" y="-16.0" width="171.8" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Kreditaufnahme</text></g>
+<g class="flow-label" id="label-3" data-flow="3" data-kind="geld" transform="translate(533.6 435) rotate(0)"><rect x="-72.4" y="-16.0" width="144.9" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Spareinlagen</text></g>
+<g class="flow-label" id="label-4" data-flow="4" data-kind="geld" transform="translate(717.1 435) rotate(0)"><rect x="-43.1" y="-16.0" width="86.3" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Zinsen</text></g>
+<g class="flow-label" id="label-5" data-flow="5" data-kind="geld" transform="translate(953.5 233) rotate(0)"><rect x="-122.4" y="-16.0" width="244.9" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Kredite für Investitionen</text></g>
+<g class="flow-label" id="label-6" data-flow="6" data-kind="geld" transform="translate(928.5 267) rotate(0)"><rect x="-43.1" y="-16.0" width="86.3" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Zinsen</text></g>
+<g class="flow-label" id="label-7" data-flow="7" data-kind="geld" transform="translate(405 560) rotate(0)"><rect x="-116.5" y="-16.0" width="232.9" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Einkommen an Beamte</text></g>
+<g class="flow-label" id="label-8" data-flow="8" data-kind="gut" transform="translate(405 600) rotate(0)"><rect x="-40.2" y="-16.0" width="80.4" height="32" rx="16.0" fill="#FFFFFF" stroke="#E5484D" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#C42B31">Arbeit</text></g>
+<g class="flow-label" id="label-9" data-flow="9" data-kind="geld" transform="translate(405 640) rotate(0)"><rect x="-99.1" y="-16.0" width="198.2" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Transferleistungen</text></g>
+<g class="flow-label" id="label-10" data-flow="10" data-kind="geld" transform="translate(405 680) rotate(0)"><rect x="-115.8" y="-16.0" width="231.6" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Steuern und Gebühren</text></g>
+<g class="flow-label" id="label-11" data-flow="11" data-kind="geld" transform="translate(850.3 560) rotate(0)"><rect x="-86.2" y="-16.0" width="172.4" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Konsumzahlung</text></g>
+<g class="flow-label" id="label-12" data-flow="12" data-kind="gut" transform="translate(850.3 600) rotate(0)"><rect x="-73.9" y="-16.0" width="147.8" height="32" rx="16.0" fill="#FFFFFF" stroke="#E5484D" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#C42B31">Konsumgüter</text></g>
+<g class="flow-label" id="label-13" data-flow="13" data-kind="gut" transform="translate(850.3 640) rotate(0)"><rect x="-40.2" y="-16.0" width="80.4" height="32" rx="16.0" fill="#FFFFFF" stroke="#E5484D" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#C42B31">Arbeit</text></g>
+<g class="flow-label" id="label-14" data-flow="14" data-kind="geld" transform="translate(850.3 680) rotate(0)"><rect x="-65.6" y="-16.0" width="131.1" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Einkommen</text></g>
+<g class="flow-label" id="label-15" data-flow="15" data-kind="gut" transform="translate(625 790) rotate(0)"><rect x="-111" y="-16.0" width="222" height="32" rx="16.0" fill="#FFFFFF" stroke="#E5484D" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#C42B31">Güter und Leistungen</text></g>
+<g class="flow-label" id="label-16" data-flow="16" data-kind="geld" transform="translate(625 832) rotate(0)"><rect x="-154.9" y="-16.0" width="309.9" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Zahlung für staatliche Aufträge</text></g>
+<g class="flow-label" id="label-17" data-flow="17" data-kind="geld" transform="translate(625 874) rotate(0)"><rect x="-75.4" y="-16.0" width="150.9" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Subventionen</text></g>
+<g class="flow-label" id="label-18" data-flow="18" data-kind="geld" transform="translate(625 916) rotate(0)"><rect x="-112.1" y="-16.0" width="224.2" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Steuern und Abgaben</text></g>
+<g class="flow-label" id="label-19" data-flow="19" data-kind="gut" transform="translate(1294.7 560) rotate(0)"><rect x="-47.7" y="-16.0" width="95.4" height="32" rx="16.0" fill="#FFFFFF" stroke="#E5484D" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#C42B31">Exporte</text></g>
+<g class="flow-label" id="label-20" data-flow="20" data-kind="geld" transform="translate(1294.7 600) rotate(0)"><rect x="-90.3" y="-16.0" width="180.6" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Exportzahlungen</text></g>
+<g class="flow-label" id="label-21" data-flow="21" data-kind="geld" transform="translate(1294.7 640) rotate(0)"><rect x="-78.9" y="-16.0" width="157.8" height="32" rx="16.0" fill="#FFFFFF" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#1D4ED8">Importzahlung</text></g>
+<g class="flow-label" id="label-22" data-flow="22" data-kind="gut" transform="translate(1294.7 680) rotate(0)"><rect x="-47.7" y="-16.0" width="95.4" height="32" rx="16.0" fill="#FFFFFF" stroke="#E5484D" stroke-opacity="0.45" stroke-width="1.2"/><text x="0" y="6.6" text-anchor="middle" fill="#C42B31">Importe</text></g></g>
+<g id="nodes"><g class="node" id="node-bank" data-node="bank">
+<rect class="node-halo" x="470" y="156" width="340" height="188" rx="28" fill="#F1F5F9"/>
+<rect class="node-disc" x="478" y="164" width="324" height="172" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<g transform="translate(614.8 202.8) scale(2.1)" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z"/><path d="M16 10h.01"/><path d="M2 8v1a2 2 0 0 0 2 2h1"/></g>
+<text class="node-label" x="640" y="294" text-anchor="middle">Kreditinstitute / Banken</text>
+</g>
+<g class="node" id="node-staat" data-node="staat">
+<rect class="node-halo" x="77" y="526" width="186" height="188" rx="28" fill="#F1F5F9"/>
+<rect class="node-disc" x="85" y="534" width="170" height="172" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<g transform="translate(144.8 572.8) scale(2.1)" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></g>
+<text class="node-label" x="170" y="664" text-anchor="middle">Staat</text>
+</g>
+<g class="node" id="node-hh" data-node="hh">
+<rect class="node-halo" x="547" y="526" width="186" height="188" rx="28" fill="#F1F5F9"/>
+<rect class="node-disc" x="555" y="534" width="170" height="172" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<g transform="translate(614.8 572.8) scale(2.1)" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g>
+<text class="node-label" x="640" y="664" text-anchor="middle">Haushalte</text>
+</g>
+<g class="node" id="node-u" data-node="u">
+<rect class="node-halo" x="967.7" y="526" width="224.6" height="188" rx="28" fill="#F1F5F9"/>
+<rect class="node-disc" x="975.7" y="534" width="208.6" height="172" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<g transform="translate(1054.8 572.8) scale(2.1)" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></g>
+<text class="node-label" x="1080" y="664" text-anchor="middle">Unternehmen</text>
+</g>
+<g class="node" id="node-aus" data-node="aus">
+<rect class="node-halo" x="1397" y="526" width="186" height="188" rx="28" fill="#F1F5F9"/>
+<rect class="node-disc" x="1405" y="534" width="170" height="172" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<g transform="translate(1464.8 572.8) scale(2.1)" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></g>
+<text class="node-label" x="1490" y="664" text-anchor="middle">Ausland</text>
+</g></g>
+</svg></div><p class="hint">Grafik zur Seite wischen, um alles zu sehen.</p></div>
+
+<style>
+aside{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px;position:sticky;top:16px}
+@media(max-width:1000px){aside{position:static}}
+aside h2{font-size:22px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+aside .k{font-size:13px;font-weight:600;color:var(--mut);margin:0 0 4px}
+aside p{margin:0 0 14px}
+.route{display:flex;align-items:center;gap:8px;font-weight:600;margin:0 0 12px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--halo)}
+.list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:4px}
+.list button{width:100%;text-align:left;border:0;background:none;padding:7px 8px;border-radius:10px;cursor:pointer;display:flex;gap:10px;align-items:center;font-size:15px;min-height:40px}
+.list button:hover,.list button:focus-visible{background:var(--halo);outline:none}
+.list small{color:var(--mut);margin-left:auto;white-space:nowrap;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 16px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stats b{display:block;font-size:24px;line-height:1.1}
+.stats span{font-size:13px;color:var(--mut)}
+.back{border:0;background:none;color:var(--money-t);font-weight:600;cursor:pointer;padding:6px 0;min-height:36px;font-size:14px}
+.prog{height:4px;border-radius:4px;background:var(--halo);overflow:hidden;margin:4px 0 14px}
+.prog i{display:block;height:100%;background:var(--ink);width:0}
+</style>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+
+<script>
+{
+const DATA = {"nodes": {"bank": {"label": "Kreditinstitute / Banken"}, "staat": {"label": "Staat"}, "hh": {"label": "Haushalte"}, "u": {"label": "Unternehmen"}, "aus": {"label": "Ausland"}}, "flows": [{"id": 1, "from_": "staat", "to": "bank", "kind": "geld", "label": "Zinsen", "text": "Der Staat zahlt den Banken Zinsen für seine Kredite."}, {"id": 2, "from_": "bank", "to": "staat", "kind": "geld", "label": "Kreditaufnahme", "text": "Der Staat leiht sich Geld bei Banken, z. B. über Staatsanleihen."}, {"id": 3, "from_": "hh", "to": "bank", "kind": "geld", "label": "Spareinlagen", "text": "Haushalte legen einen Teil ihres Einkommens als Ersparnis bei Banken an."}, {"id": 4, "from_": "bank", "to": "hh", "kind": "geld", "label": "Zinsen", "text": "Banken vergüten die Ersparnisse der Haushalte mit Zinsen."}, {"id": 5, "from_": "bank", "to": "u", "kind": "geld", "label": "Kredite für Investitionen", "text": "Banken geben das gesparte Geld als Kredite an Unternehmen weiter, die damit investieren."}, {"id": 6, "from_": "u", "to": "bank", "kind": "geld", "label": "Zinsen", "text": "Unternehmen zahlen Zinsen für ihre Investitionskredite."}, {"id": 7, "from_": "staat", "to": "hh", "kind": "geld", "label": "Einkommen an Beamte", "text": "Der Staat zahlt Gehälter an Beamte und andere Beschäftigte im öffentlichen Dienst."}, {"id": 8, "from_": "hh", "to": "staat", "kind": "gut", "label": "Arbeit", "text": "Haushalte arbeiten für den Staat, z. B. als Lehrkräfte, Polizei oder in der Verwaltung."}, {"id": 9, "from_": "staat", "to": "hh", "kind": "geld", "label": "Transferleistungen", "text": "Der Staat zahlt Leistungen ohne direkte Gegenleistung, z. B. Kindergeld, Wohngeld oder Bürgergeld."}, {"id": 10, "from_": "hh", "to": "staat", "kind": "geld", "label": "Steuern und Gebühren", "text": "Haushalte zahlen Steuern (z. B. Lohnsteuer) und Gebühren (z. B. für Pass oder Müllabfuhr)."}, {"id": 11, "from_": "hh", "to": "u", "kind": "geld", "label": "Konsumzahlung", "text": "Haushalte bezahlen die Güter und Dienstleistungen, die sie kaufen."}, {"id": 12, "from_": "u", "to": "hh", "kind": "gut", "label": "Konsumgüter", "text": "Unternehmen liefern Güter und Dienstleistungen an die Haushalte."}, {"id": 13, "from_": "hh", "to": "u", "kind": "gut", "label": "Arbeit", "text": "Haushalte stellen den Unternehmen ihre Arbeitskraft zur Verfügung."}, {"id": 14, "from_": "u", "to": "hh", "kind": "geld", "label": "Einkommen", "text": "Unternehmen zahlen Löhne, Gehälter und Gewinne an die Haushalte."}, {"id": 15, "from_": "u", "to": "staat", "kind": "gut", "label": "Güter und Leistungen", "text": "Unternehmen erfüllen staatliche Aufträge, z. B. Straßenbau, Schulgebäude oder IT."}, {"id": 16, "from_": "staat", "to": "u", "kind": "geld", "label": "Zahlung für staatliche Aufträge", "text": "Der Staat bezahlt die Unternehmen für die gelieferten Güter und Leistungen."}, {"id": 17, "from_": "staat", "to": "u", "kind": "geld", "label": "Subventionen", "text": "Der Staat unterstützt Unternehmen mit Zuschüssen, z. B. für Forschung oder erneuerbare Energien."}, {"id": 18, "from_": "u", "to": "staat", "kind": "geld", "label": "Steuern und Abgaben", "text": "Unternehmen zahlen Steuern (z. B. Gewerbesteuer) und Sozialabgaben an den Staat."}, {"id": 19, "from_": "u", "to": "aus", "kind": "gut", "label": "Exporte", "text": "Inländische Unternehmen verkaufen Güter und Dienstleistungen ins Ausland."}, {"id": 20, "from_": "aus", "to": "u", "kind": "geld", "label": "Exportzahlungen", "text": "Das Ausland bezahlt die exportierten Güter."}, {"id": 21, "from_": "u", "to": "aus", "kind": "geld", "label": "Importzahlung", "text": "Inländische Unternehmen bezahlen die Güter, die sie aus dem Ausland beziehen."}, {"id": 22, "from_": "aus", "to": "u", "kind": "gut", "label": "Importe", "text": "Das Ausland liefert Güter und Dienstleistungen ins Inland."}]};
+const svg = document.getElementById('diagram');
+const NS = 'http://www.w3.org/2000/svg';
+const panel = document.getElementById('panel');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DESC = {
+  hh: 'Private Haushalte bieten ihre Arbeitskraft an, kaufen Konsumgüter, zahlen Steuern und sparen einen Teil ihres Einkommens.',
+  u: 'Unternehmen produzieren Güter und Dienstleistungen, zahlen Einkommen, investieren mit Krediten und handeln mit dem Ausland.',
+  staat: 'Der Staat finanziert sich über Steuern und Kredite und gibt Geld aus für Gehälter, Transfers, Aufträge und Subventionen.',
+  bank: 'Kreditinstitute sammeln die Ersparnisse der Haushalte und verleihen sie als Kredite an Unternehmen und Staat.',
+  aus: 'Das Ausland ist mit der inländischen Wirtschaft über Exporte und Importe verbunden, hier vereinfacht nur über die Unternehmen.'
+};
+const KIND = {geld: 'Geldstrom', gut: 'Güter- bzw. Leistungsstrom'};
+const name = id => DATA.nodes[id].label;
+const flows = DATA.flows.map(f => ({...f, path: svg.querySelector('#flow-' + f.id), lab: svg.querySelector('#label-' + f.id)}));
+flows.forEach(f => f.len = f.path.getTotalLength());
+const byId = Object.fromEntries(flows.map(f => [f.id, f]));
+
+// hit areas for easier clicking
+const hits = document.createElementNS(NS, 'g');
+svg.querySelector('#flows').after(hits);
+flows.forEach(f => { const h = document.createElementNS(NS, 'path'); h.setAttribute('d', f.path.getAttribute('d')); h.setAttribute('class', 'hit'); h.dataset.flow = f.id; hits.appendChild(h); f.hit = h; });
+
+const st = {filter: 'alle', speed: 1, playing: !matchMedia('(prefers-reduced-motion: reduce)').matches, sel: null, tour: null};
+
+// ---------- particles ----------
+const pg = svg.querySelector('#particles');
+const parts = [];
+function makeParticle(f) {
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('class', 'pt ' + (f.kind === 'geld' ? 'p-geld' : 'p-gut'));
+  g.innerHTML = f.kind === 'geld'
+    ? '<circle r="10"/><text text-anchor="middle" y="4.3">€</text>'
+    : '<rect class="b" x="-9" y="-9" width="18" height="18" rx="4"/><path d="M-4.5 -2.5 L0 -5 L4.5 -2.5 L4.5 3 L0 5.5 L-4.5 3 Z M-4.5 -2.5 L0 0 L4.5 -2.5 M0 0 L0 5.5"/>';
+  pg.appendChild(g);
+  return g;
+}
+flows.forEach(f => {
+  const n = Math.max(1, Math.round(f.len / 260));
+  for (let i = 0; i < n; i++) parts.push({f, el: makeParticle(f), d: (i / n) * f.len + Math.random() * 40});
+});
+const nodeEl = id => svg.querySelector('#node-' + id);
+function ping(id) {
+  const h = nodeEl(id).querySelector('.node-halo');
+  h.classList.remove('ping'); void h.getBBox(); h.classList.add('ping');
+}
+let last = performance.now();
+function frame(t) {
+  const dt = Math.min(64, t - last) / 1000; last = t;
+  for (const p of parts) {
+    if (st.playing) p.d += 120 * st.speed * dt;
+    if (p.d > p.f.len) { p.d -= p.f.len; if (st.playing && visible(p.f) && (!st.focusIds || st.focusIds.includes(p.f.id))) ping(p.f.to); }
+    const pt = p.f.path.getPointAtLength(p.d);
+    const fade = Math.min(1, p.d / 30, (p.f.len - p.d) / 30);
+    p.el.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+    p.el.style.opacity = visible(p.f) && (!st.focusIds || st.focusIds.includes(p.f.id)) ? Math.max(0, fade) : 0;
+  }
+  requestAnimationFrame(frame);
+}
+const visible = f => st.filter === 'alle' || st.filter === f.kind;
+
+// ---------- focus & filter ----------
+function applyFocus(ids, nodes) {
+  svg.classList.toggle('focus', !!ids); st.focusIds = ids;
+  flows.forEach(f => { const on = !!ids && ids.includes(f.id); [f.path, f.lab].forEach(e => e.classList.toggle('on', on)); });
+  parts.forEach(p => p.el.classList.toggle('on', !!ids && ids.includes(p.f.id)));
+  svg.querySelectorAll('.node').forEach(n => { n.classList.toggle('on', !!nodes && nodes.includes(n.dataset.node)); n.classList.toggle('sel', st.sel && st.sel.type === 'node' && st.sel.id === n.dataset.node); });
+}
+function applyFilter() {
+  flows.forEach(f => [f.path, f.lab, f.hit].forEach(e => e.classList.toggle('hide', !visible(f))));
+  document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === st.filter));
+}
+const route = f => `<div class="route"><span class="chip">${esc(name(f.from_))}</span><svg width="22" height="12" viewBox="0 0 22 12"><path d="M1 6h18M14 1l5 5-5 5" fill="none" stroke="${f.kind === 'geld' ? 'var(--money)' : 'var(--goods)'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="chip">${esc(name(f.to))}</span></div>`;
+const item = (f, other) => `<li><button data-goflow="${f.id}"><span class="dot d-${f.kind}"></span>${esc(f.label)}<small>${esc(other)}</small></button></li>`;
+
+function showOverview() {
+  st.sel = null; applyFocus(null, null);
+  const g = flows.filter(f => f.kind === 'geld').length;
+  panel.innerHTML = `<p class="k">Überblick</p><h2>5 Sektoren, ${flows.length} Ströme</h2>
+  <div class="stats"><div><b>5</b><span>Sektoren</span></div><div><b>${g}</b><span>Geldströme</span></div><div><b>${flows.length - g}</b><span>Güterströme</span></div></div>
+  <p><span class="dot d-geld"></span> <b>Blau</b> zeigt Geld, <span class="dot d-gut"></span> <b>Rot</b> zeigt Güter und Leistungen wie Arbeit, Waren oder Aufträge.</p>
+  <p>Zu jedem Güterstrom gibt es einen Geldstrom in die Gegenrichtung: Wer liefert oder arbeitet, wird bezahlt.</p>
+  <p class="k">Sektoren</p><ul class="list">${Object.keys(DATA.nodes).map(id => `<li><button data-gonode="${id}">${esc(name(id))}<small>${flows.filter(f => f.from_ === id || f.to === id).length} Ströme</small></button></li>`).join('')}</ul>`;
+}
+function showNode(id) {
+  st.sel = {type: 'node', id};
+  const out = flows.filter(f => f.from_ === id && visible(f)), inn = flows.filter(f => f.to === id && visible(f));
+  const nb = [id, ...new Set([...out.map(f => f.to), ...inn.map(f => f.from_)])];
+  applyFocus([...out, ...inn].map(f => f.id), nb);
+  panel.innerHTML = `<p class="k">Sektor</p><h2>${esc(name(id))}</h2><p>${esc(DESC[id])}</p>
+  <p class="k">Bekommt (${inn.length})</p><ul class="list">${inn.map(f => item(f, 'von ' + name(f.from_))).join('') || '<li>–</li>'}</ul>
+  <p class="k">Gibt ab (${out.length})</p><ul class="list">${out.map(f => item(f, 'an ' + name(f.to))).join('') || '<li>–</li>'}</ul>
+  <button class="back" data-back>← Zurück zum Überblick</button>`;
+}
+function showFlow(fid, tourInfo) {
+  const f = byId[fid]; st.sel = {type: 'flow', id: fid};
+  applyFocus([fid], [f.from_, f.to]);
+  const twin = flows.filter(o => o.id !== fid && o.kind !== f.kind && ((o.from_ === f.to && o.to === f.from_)));
+  panel.innerHTML = `<p class="k">${tourInfo ? `Rundgang · ${tourInfo.i + 1} von ${flows.length}` : KIND[f.kind]}</p>
+  ${tourInfo ? `<div class="prog"><i style="width:${((tourInfo.i + 1) / flows.length * 100).toFixed(1)}%"></i></div>` : ''}
+  <h2>${esc(f.label)}</h2>${route(f)}<p>${esc(f.text)}</p>
+  ${twin.length ? `<p class="k">Gegenstrom</p><ul class="list">${twin.map(o => item(o, 'an ' + name(o.to))).join('')}</ul>` : ''}
+  <button class="back" data-back>${tourInfo ? 'Rundgang beenden' : '← Zurück zum Überblick'}</button>`;
+}
+
+// ---------- tour ----------
+const tourBtn = document.getElementById('tour');
+function stopTour() { if (st.tour) { clearTimeout(st.tour.t); st.tour = null; tourBtn.lastChild.textContent = 'Rundgang'; } }
+function tourStep(i) {
+  if (i >= flows.length) { stopTour(); showOverview(); return; }
+  st.filter = 'alle'; applyFilter();
+  showFlow(flows[i].id, {i});
+  st.tour = {i, t: setTimeout(() => tourStep(i + 1), 4200 / Math.max(.75, st.speed))};
+}
+tourBtn.addEventListener('click', () => { if (st.tour) { stopTour(); showOverview(); } else { tourStep(0); tourBtn.lastChild.textContent = 'Stopp'; } });
+
+// ---------- events ----------
+svg.addEventListener('click', e => {
+  const fl = e.target.closest('[data-flow]'), nd = e.target.closest('[data-node]');
+  stopTour();
+  if (fl) showFlow(+fl.dataset.flow); else if (nd) showNode(nd.dataset.node); else showOverview();
+});
+panel.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  stopTour();
+  if (b.dataset.goflow) showFlow(+b.dataset.goflow);
+  else if (b.dataset.gonode) showNode(b.dataset.gonode);
+  else if ('back' in b.dataset) showOverview();
+});
+document.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
+  st.filter = b.dataset.filter; applyFilter();
+  if (st.sel && st.sel.type === 'node') showNode(st.sel.id);
+  else if (st.sel && st.sel.type === 'flow' && !visible(byId[st.sel.id])) { stopTour(); showOverview(); }
+}));
+document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
+  st.speed = +b.dataset.speed;
+  document.querySelectorAll('[data-speed]').forEach(x => x.setAttribute('aria-pressed', x === b));
+}));
+const playBtn = document.getElementById('play');
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg>Pause';
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5z"/></svg>Abspielen';
+function syncPlay() { playBtn.innerHTML = st.playing ? ICON_PAUSE : ICON_PLAY; playBtn.setAttribute('aria-label', st.playing ? 'Animation pausieren' : 'Animation abspielen'); }
+playBtn.addEventListener('click', () => { st.playing = !st.playing; syncPlay(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { stopTour(); showOverview(); } });
+
+syncPlay(); applyFilter(); showOverview(); requestAnimationFrame(frame);
+}
+</script>
+<script>
+/* Eingebettet auf der Quartz-Seite: Hell/Dunkel vom Quartz-Schalter übernehmen. */
+(()=>{let p;try{if(window===parent)return;p=parent.document.documentElement}catch(e){return}
+const sync=()=>{const t=p.getAttribute('saved-theme');if(t)document.documentElement.dataset.theme=t};
+sync();new MutationObserver(sync).observe(p,{attributes:true,attributeFilter:['saved-theme']})})();
+</script>
+</body>
+</html>

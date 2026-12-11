@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixelwerk Netzwerkplan</title>
+<meta name="claude:search" content="Interaktiver, animierter Netzwerkplan einer kleinen Werbeagentur mit zwei Büros, Router, zwei Switchen, fünf PCs und einem Drucker im Netz 192.168.10.0/24. Man schickt Ping-Pakete, schneidet Kabel durch, vergibt IP-Adressen und löst ein Quiz mit Missionen. Lernspiel für Netzwerktechnik im Informatikunterricht, im Stil eines Bürogrundrisses mit fliegenden Datenpaketen.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: verspielt-klar, wie ein Lernspiel aus einer Agentur, die Pixel liebt.
+   IDEA: der Büro-Grundriss von oben, auf dem echte Patchkabel liegen und Pakete fliegen.
+   PICTURE: der Plan selbst – zwei Räume, Geräte-Sprites, animierte Datenpakete.
+   COLOUR and TYPE: Pixelwerk-Pink dominiert, Violett für Kabel/Switche, Gelb für Pakete; Archivo + JetBrains Mono für IPs.
+   LAYOUT: pinkes Kopfband mit Missionen, darunter Plan links + Steuerpult rechts, gestapelt unter 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13121b);--ink:light-dark(#17161f,#f2f1f7);--muted:light-dark(#5f5d70,#a9a6bb);--line:light-dark(#e6e2ee,#2c2a3a);--pink:#ff2e6e;--pinkd:light-dark(#d81857,#ff5a8c);--violet:light-dark(#4b2bd6,#8f7bff);--yel:#ffc21a;--floor:light-dark(#fff3f6,#1d1825);--floor2:light-dark(#f6f1ff,#191829);--wall:light-dark(#2a2735,#4a4660);--dev:light-dark(#2b2a38,#454358);--screen:light-dark(#dcd4ff,#5a49d6);--card:light-dark(#ffffff,#1b1a25);--ok:light-dark(#0b8a5a,#3fd49a);--bad:light-dark(#d81857,#ff6b95)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pink);color:#fff;padding:22px max(4vw,16px) 18px}
+.top-in{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+.top h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.05;font-weight:800;text-wrap:balance}
+.top p{margin:6px 0 0;font-size:15px;opacity:.95}
+.top b{font-family:"JetBrains Mono",monospace;font-weight:700}
+.mis{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mis .lbl{font-weight:700;font-size:14px;margin-right:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45);color:#fff;border-radius:99px;padding:4px 11px 4px 6px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.pill i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-style:normal;font-size:12px}
+.pill.done{background:#fff;color:var(--pinkd);border-color:#fff}.pill.done i{background:var(--pinkd);border-color:var(--pinkd);color:#fff}
+.pill.done{animation:pop .4s}@keyframes pop{50%{transform:scale(1.12)}}
+</style>
+<header class="top"><div class="top-in">
+  <div><h1>Pixelwerk – Netzwerkplan</h1>
+  <p>Netz <b>192.168.10.0/24</b> · Netzadresse <b>.0</b> · Broadcast <b>.255</b> · 2 Büros, 1 Router, 2 Switche, 5 PCs, 1 Drucker</p></div>
+  <div class="mis" id="mis" aria-label="Missionen"></div>
+</div></header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+.tabs-in{max-width:1320px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px max(4vw,16px)}
+.tab{flex:none;border:0;background:transparent;color:var(--ink);font-weight:700;font-size:15px;padding:10px 16px;border-radius:12px;min-height:44px;display:flex;align-items:center;gap:8px}
+.tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab:hover{background:var(--floor)}.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+</style>
+<nav class="tabs"><div class="tabs-in" role="tablist">
+  <button class="tab" role="tab" data-m="explore"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Erkunden</button>
+  <button class="tab" role="tab" data-m="ping"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/><circle cx="4" cy="12" r="1.5"/></svg>Ping senden</button>
+  <button class="tab" role="tab" data-m="cut"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/></svg>Kabel-Schere</button>
+  <button class="tab" role="tab" data-m="ipw"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M11 10v4M15 10v4"/></svg>IP-Werkstatt</button>
+  <button class="tab" role="tab" data-m="quiz"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Quiz</button>
+</div></nav>
+
+<style>
+.wrap{max-width:1320px;margin:0 auto;padding:18px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:22px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.planbox{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px;overflow-x:auto}
+#plan{display:block;width:100%;min-width:680px;height:auto;user-select:none}
+.hint{font-size:14px;color:var(--muted);margin:10px 6px 2px}
+.room{fill:var(--floor);stroke:var(--wall);stroke-width:7}.room.r2{fill:var(--floor2)}
+.rlab{font:800 22px Archivo,system-ui,sans-serif;fill:var(--wall);opacity:.55}
+.tile{stroke:var(--line);stroke-width:1}
+.cab{fill:none;stroke:var(--violet);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.cab.wan{stroke:var(--pink);stroke-dasharray:2 9;stroke-width:6}
+.cab.dead{stroke:var(--muted);opacity:.35}
+.cab.cut{stroke:var(--bad);stroke-dasharray:10 8;opacity:.9}
+.cab.hl{stroke:var(--yel);stroke-width:8}
+.hit{fill:none;stroke:transparent;stroke-width:26;stroke-linecap:round}
+.m-cut .hit{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='%23ff2e6e' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M8.5 7.5 20 18M8.5 16.5 20 6'/%3E%3C/svg%3E") 14 14,crosshair}
+.m-cut .hit:hover+.x,.m-cut .hit:focus+.x{opacity:.5}
+.x{pointer-events:none;opacity:0}.x.on{opacity:1}
+.x circle{fill:var(--bad)}.x path{stroke:#fff;stroke-width:3;stroke-linecap:round}
+.dev{cursor:pointer;outline:none}
+.dev .halo{fill:var(--yel);opacity:0;transition:opacity .2s}
+.dev:hover .halo,.dev:focus-visible .halo{opacity:.22}.dev.sel .halo{opacity:.4}
+.dev.src .halo{fill:var(--violet);opacity:.35}.dev.dst .halo{fill:var(--pink);opacity:.35}
+.dev use{transition:filter .3s,opacity .3s}
+.dev.off use{filter:grayscale(1);opacity:.4}
+.dev .ob{opacity:0;transition:opacity .3s}.dev.off .ob{opacity:1}
+.ob rect{fill:var(--bad)}.ob text{font:700 11px Archivo,system-ui,sans-serif;fill:#fff;text-anchor:middle}
+.dn{font:800 16px Archivo,system-ui,sans-serif;fill:var(--ink)}
+.dip{font:500 12.5px "JetBrains Mono",ui-monospace,monospace;fill:var(--muted)}
+.dip.q{fill:var(--pinkd);font-weight:700}
+.dev.pulse use{animation:pulse .6s 4}@keyframes pulse{50%{transform:translateY(-8px)}}
+.pk{fill:var(--yel);stroke:var(--ink);stroke-width:2}.pk.rep{fill:var(--pink)}.pk.amb{fill:var(--yel);stroke-width:1.5}
+.boom{fill:none;stroke:var(--bad);stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--muted);margin:8px 6px 0}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:26px;height:0;border-top:5px solid var(--violet);border-radius:3px}
+.legend i.w{border-top:5px dotted var(--pink)}.legend i.c{border-top:5px dashed var(--bad)}
+.legend i.p{width:12px;height:12px;border:2px solid var(--ink);background:var(--yel);border-radius:50%}
+</style>
+<main class="wrap">
+<section>
+  <div class="planbox">
+    <svg id="plan" viewBox="0 0 1000 580" role="img" aria-label="Netzwerkplan des Büros Pixelwerk">
+      <defs>
+        <pattern id="tiles" width="40" height="40" patternUnits="userSpaceOnUse"><path class="tile" d="M40 0H0V40" fill="none"/></pattern>
+        <symbol id="i-pc" viewBox="0 0 64 64">
+          <ellipse cx="32" cy="60" rx="20" ry="3.5" fill="#000" opacity=".15"/>
+          <rect x="28" y="44" width="8" height="10" fill="var(--muted)"/><rect x="18" y="53" width="28" height="5" rx="2.5" fill="var(--dev)"/>
+          <rect x="4" y="6" width="56" height="40" rx="6" fill="var(--dev)"/>
+          <rect x="9" y="11" width="46" height="29" rx="2.5" fill="var(--screen)"/>
+          <path d="M9 32 30 11h10L9 40z" fill="#fff" opacity=".25"/>
+          <rect x="14" y="16" width="6" height="6" fill="var(--pink)"/><rect x="20" y="22" width="6" height="6" fill="var(--violet)"/><rect x="26" y="16" width="6" height="6" fill="var(--yel)"/>
+          <rect x="4" y="6" width="56" height="4" rx="2" fill="#fff" opacity=".18"/>
+        </symbol>
+        <symbol id="i-router" viewBox="0 0 84 64">
+          <ellipse cx="42" cy="58" rx="34" ry="4" fill="#000" opacity=".15"/>
+          <path d="M20 32 13 5M64 32l7-27" stroke="var(--dev)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="13" cy="5" r="4" fill="var(--pink)"/><circle cx="71" cy="5" r="4" fill="var(--pink)"/>
+          <rect x="5" y="28" width="74" height="26" rx="8" fill="var(--pink)"/>
+          <rect x="5" y="28" width="74" height="8" rx="4" fill="#fff" opacity=".28"/>
+          <circle cx="20" cy="44" r="3" fill="var(--yel)"/><circle cx="31" cy="44" r="3" fill="var(--yel)"/><circle cx="42" cy="44" r="3" fill="#fff"/>
+          <rect x="54" y="41" width="18" height="6" rx="2" fill="#000" opacity=".25"/>
+        </symbol>
+        <symbol id="i-switch" viewBox="0 0 96 34">
+          <ellipse cx="48" cy="31" rx="42" ry="3" fill="#000" opacity=".15"/>
+          <rect x="3" y="5" width="90" height="23" rx="6" fill="var(--violet)"/>
+          <rect x="3" y="5" width="90" height="6" rx="3" fill="#fff" opacity=".25"/>
+          <g fill="#000" opacity=".35"><rect x="12" y="15" width="7" height="8" rx="1"/><rect x="22" y="15" width="7" height="8" rx="1"/><rect x="32" y="15" width="7" height="8" rx="1"/><rect x="42" y="15" width="7" height="8" rx="1"/><rect x="52" y="15" width="7" height="8" rx="1"/><rect x="62" y="15" width="7" height="8" rx="1"/></g>
+          <circle cx="78" cy="19" r="3" fill="var(--yel)"/><circle cx="86" cy="19" r="3" fill="#7cf0b5"/>
+        </symbol>
+        <symbol id="i-printer" viewBox="0 0 64 64">
+          <ellipse cx="32" cy="60" rx="24" ry="3.5" fill="#000" opacity=".15"/>
+          <rect x="17" y="4" width="30" height="20" rx="2" fill="#fff" stroke="var(--muted)" stroke-width="1.5"/>
+          <rect x="5" y="20" width="54" height="28" rx="7" fill="var(--dev)"/>
+          <rect x="5" y="20" width="54" height="6" rx="3" fill="#fff" opacity=".18"/>
+          <rect x="13" y="38" width="38" height="4" rx="2" fill="#000" opacity=".45"/>
+          <rect x="17" y="41" width="30" height="15" fill="#fff" stroke="var(--muted)" stroke-width="1.5"/>
+          <path d="M21 47h18M21 51h12" stroke="var(--pink)" stroke-width="2"/>
+          <circle cx="50" cy="30" r="2.6" fill="var(--yel)"/>
+        </symbol>
+        <symbol id="i-inet" viewBox="0 0 130 74">
+          <path d="M28 66a22 22 0 0 1-2-44 30 30 0 0 1 56-8 22 22 0 0 1 32 18 22 22 0 0 1-6 34z" fill="var(--floor)" stroke="var(--pink)" stroke-width="4"/>
+          <g stroke="var(--pink)" stroke-width="2.5" fill="none"><circle cx="64" cy="42" r="15"/><path d="M49 42h30M64 27c-8 8-8 22 0 30M64 27c8 8 8 22 0 30"/></g>
+        </symbol>
+      </defs>
+      <rect class="room" x="30" y="112" width="452" height="450" rx="6"/>
+      <rect class="room r2" x="518" y="112" width="452" height="450" rx="6"/>
+      <rect x="30" y="112" width="452" height="450" fill="url(#tiles)" opacity=".7" pointer-events="none"/>
+      <rect x="518" y="112" width="452" height="450" fill="url(#tiles)" opacity=".7" pointer-events="none"/>
+      <text class="rlab" x="460" y="146" text-anchor="end">Büro 1</text>
+      <text class="rlab" x="948" y="146" text-anchor="end">Büro 2</text>
+      <g id="cabs"></g><g id="devs"></g><g id="pks"></g>
+    </svg>
+  </div>
+  <div class="legend"><span><i></i>Netzwerkkabel (LAN)</span><span><i class="w"></i>Internetleitung (WAN)</span><span><i class="c"></i>durchgeschnitten</span><span><i class="p"></i>Datenpaket</span></div>
+  <p class="hint" id="hint"></p>
+</section>
+
+<style>
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;position:sticky;top:72px}
+@media(max-width:900px){.panel{position:static}}
+.panel h2{margin:0 0 6px;font-size:24px;line-height:1.1}
+.panel h3{margin:18px 0 6px;font-size:17px}
+.panel p{margin:6px 0}
+.sub{color:var(--muted);font-size:15px}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:12px;padding:9px 16px;min-height:44px;font-weight:700;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0;font-size:15px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600}
+.big{font:800 26px/1.1 "JetBrains Mono",monospace;margin:8px 0;overflow-wrap:anywhere}
+.big .n{color:var(--violet)}.big .h{color:var(--pinkd)}
+.hops{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hops li{background:var(--floor);border-radius:10px;padding:5px 10px;font-size:14px;font-weight:700}
+.hops li small{display:block;font:500 11.5px "JetBrains Mono",monospace;color:var(--muted)}
+.hops .ar{background:none;padding:0;color:var(--muted)}
+.hops li.fail{background:var(--bad);color:#fff}.hops li.fail small{color:#fff}
+.note{background:var(--floor2);border-left:4px solid var(--violet);border-radius:8px;padding:10px 12px;font-size:14.5px;margin-top:12px}
+.note.good{border-color:var(--ok)}.note.badn{border-color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+td.c{text-align:center;font-weight:800}.y{color:var(--ok)}.nn{color:var(--bad)}
+.ipl{display:grid;gap:8px;margin-top:10px}
+.ipr{display:grid;grid-template-columns:86px auto 64px;align-items:center;gap:6px}
+.ipr label{font-weight:700;font-size:15px}
+.ipr .pre{font:700 15px "JetBrains Mono",monospace;color:var(--violet)}
+.ipr input{width:64px;font:700 16px "JetBrains Mono",monospace;color:var(--pinkd);border:2px solid var(--line);border-radius:10px;padding:8px 6px;background:var(--bg);text-align:center}
+.ipr input.okk{border-color:var(--ok)}.ipr input.err{border-color:var(--bad)}
+.ipr .msg{grid-column:1/-1;font-size:13px;color:var(--bad);margin:-4px 0 0 92px}
+.q{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+.q.r{border-color:var(--ok)}.q.w{border-color:var(--bad)}
+.q p.qq{font-weight:700;margin:0 0 8px}
+.q .tag{font-size:12.5px;font-weight:700;color:var(--pinkd)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 13px;min-height:40px;font-weight:600;font-size:14.5px}
+.chip[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+.qn{width:84px;font:700 18px "JetBrains Mono",monospace;padding:7px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:center}
+.fb{font-size:14px;margin-top:8px}
+.stars{font-size:26px;letter-spacing:3px;color:var(--yel);-webkit-text-stroke:1px var(--ink)}
+.stars .e{color:transparent}
+</style>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</main>
+
+<style>
+.sol{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 56px}
+.sol details{border:2px solid var(--line);border-radius:16px;padding:14px 18px}
+.sol summary{font-weight:800;font-size:18px;cursor:pointer;min-height:32px}
+.sol .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:10px}
+.sol td.r{text-align:right;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:700;z-index:20;transition:transform .35s;max-width:min(92vw,520px);text-align:center}
+#toast.on{transform:translate(-50%,0)}
+.conf{position:fixed;top:-12px;width:10px;height:14px;z-index:30;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style>
+<section class="sol"><details>
+  <summary>Lösungsblatt (zum Vergleichen)</summary>
+  <div class="cols">
+    <div><h3>Aufgabe 1 + 2: Geräte, Namen, IP-Adressen</h3>
+      <table class="stack"><thead><tr><th>Name</th><th>Gerät</th><th>Raum</th><th>IP-Adresse</th></tr></thead><tbody id="soltab"></tbody></table>
+      <p class="sub">Jede Adresse von .1 bis .254 ist richtig, solange keine doppelt vorkommt. Die .0 (Netzadresse) und die .255 (Broadcast) sind tabu.</p></div>
+    <div><h3>Aufgabe 3</h3>
+      <p><b>1.</b> 6 Geräte: 5 PCs + 1 Drucker.</p>
+      <p><b>2.</b> PC3, PC4 und PC5 im Büro 2 (Switch 2 ist auch abgeschnitten). Sie können außerdem nicht mehr drucken, weil der Drucker an Switch 1 hängt. Untereinander können die drei sich aber weiter erreichen.</p></div>
+  </div>
+</details></section>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const N={
+  inet:{n:'Internet',t:'inet',x:190,y:50,room:'außerhalb'},
+  router:{n:'Router',t:'router',x:190,y:178,room:'Büro 1'},
+  sw1:{n:'Switch1',t:'switch',x:255,y:300,room:'Büro 1'},
+  pc1:{n:'PC1',t:'pc',x:100,y:470,room:'Büro 1'},
+  pc2:{n:'PC2',t:'pc',x:255,y:470,room:'Büro 1'},
+  dr:{n:'Drucker',t:'printer',x:410,y:470,room:'Büro 1'},
+  sw2:{n:'Switch2',t:'switch',x:745,y:300,room:'Büro 2'},
+  pc3:{n:'PC3',t:'pc',x:590,y:470,room:'Büro 2'},
+  pc4:{n:'PC4',t:'pc',x:745,y:470,room:'Büro 2'},
+  pc5:{n:'PC5',t:'pc',x:900,y:470,room:'Büro 2'}};
+const IDS=Object.keys(N), LAN=IDS.filter(i=>i!=='inet'), ENDS=['pc1','pc2','dr','pc3','pc4','pc5'];
+const DEF={router:1,sw1:2,sw2:3,pc1:11,pc2:12,dr:20,pc3:21,pc4:22,pc5:23};
+const E=[['inet','router'],['router','sw1'],['sw1','pc1'],['sw1','pc2'],['sw1','dr'],['sw1','sw2'],['sw2','pc3'],['sw2','pc4'],['sw2','pc5']];
+const TYPE={inet:'Internet',router:'Router',switch:'Switch',pc:'PC',printer:'Netzwerkdrucker'};
+const INFO={
+  inet:'Das weltweite Netz. Das Büro erreicht es nur über den Router, der dafür vom Provider eine öffentliche IP bekommt.',
+  router:'Das Tor nach draußen: Er verbindet das Büronetz 192.168.10.0/24 mit dem Internet. Für die PCs ist er das Standard-Gateway.',
+  switch:'Der Verteiler im Netz: Er leitet jedes Paket gezielt an den Anschluss weiter, an dem das Zielgerät hängt.',
+  pc:'Ein Arbeitsplatz-Rechner. Er braucht eine eigene IP-Adresse im Netz, damit Pakete ihn finden.',
+  printer:'Netzwerkdrucker: Alle PCs im Büronetz können auf ihm drucken, auch die im Büro 2.'};
+const MIS=[['explore','Gerät erkunden'],['ping','Ping senden'],['cut','Kabel S1–S2 kappen'],['ipw','Alle IPs vergeben'],['quiz','Quiz meistern']];
+const KEY='pixelwerk-netz-v1';
+let S={mode:'explore',sel:null,cut:new Set(),ip:{...DEF},uip:{},mis:{},q:{},src:null,dst:null,log:null};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d.ip)S.ip=d.ip;if(d.uip)S.uip=d.uip;if(d.mis)S.mis=d.mis}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({ip:S.ip,uip:S.uip,mis:S.mis}))}catch(e){}};
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svgEl=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+
+/* ---------- Plan zeichnen ---------- */
+function pathD(a,b){const A=N[a],B=N[b];
+  if(a==='inet')return `M${A.x} 84 V148`;
+  if(a==='router')return `M${A.x} 206 V${B.y} H${B.x-45}`;
+  if(B.t==='switch')return `M${A.x+45} ${A.y} H${B.x-45}`;
+  return `M${A.x} 312 V392 H${B.x} V437`}
+const cabs=$('#cabs'), devs=$('#devs'), pks=$('#pks'), P=[], X=[];
+E.forEach(([a,b],i)=>{
+  const p=svgEl('path',{d:pathD(a,b),class:'cab'+(i===0?' wan':'')});cabs.appendChild(p);P.push(p);
+  const h=svgEl('path',{d:pathD(a,b),class:'hit',tabindex:'-1',role:'button','aria-label':`Kabel ${N[a].n} – ${N[b].n}`,'data-e':i});
+  const t=svgEl('title',{});t.textContent=`Kabel ${N[a].n} ↔ ${N[b].n}`;h.appendChild(t);cabs.appendChild(h);
+  const L=p.getTotalLength(),m=p.getPointAtLength(L/2);
+  const x=svgEl('g',{class:'x',transform:`translate(${m.x},${m.y})`});
+  x.innerHTML='<circle r="13"/><path d="M-5-5 5 5M5-5-5 5"/>';cabs.appendChild(x);X.push(x)});
+const SZ={pc:[64,64],printer:[64,64],router:[84,64],switch:[96,34],inet:[130,74]};
+IDS.forEach(id=>{const d=N[id],[w,h]=SZ[d.t];
+  const g=svgEl('g',{class:'dev',transform:`translate(${d.x},${d.y})`,tabindex:'0',role:'button','data-id':id});
+  g.appendChild(svgEl('circle',{class:'halo',r:d.t==='inet'?58:d.t==='switch'?50:44}));
+  g.appendChild(svgEl('use',{href:'#i-'+d.t,x:-w/2,y:-h/2,width:w,height:h}));
+  let lx=0,ly=h/2+18,anc='middle';
+  if(d.t==='router'){lx=-52;ly=-4;anc='end'} if(d.t==='switch'){ly=-30} if(d.t==='inet'){lx=74;ly=-6;anc='start'}
+  const n=svgEl('text',{class:'dn',x:lx,y:ly,'text-anchor':anc});n.textContent=d.n;g.appendChild(n);
+  const ip=svgEl('text',{class:'dip',x:lx,y:ly+16,'text-anchor':anc});g.appendChild(ip);d.ipEl=ip;
+  const ob=svgEl('g',{class:'ob',transform:`translate(${d.t==='switch'?0:30},${d.t==='switch'?32:-h/2+2})`});
+  ob.innerHTML='<rect x="-26" y="-10" width="52" height="19" rx="9.5"/><text y="4">offline</text>';g.appendChild(ob);
+  devs.appendChild(g);d.g=g});
+
+/* ---------- Graph-Logik ---------- */
+const nb=(id,useCut)=>E.map((e,i)=>[e,i]).filter(([e,i])=>(e[0]===id||e[1]===id)&&!(useCut&&S.cut.has(i))).map(([e,i])=>[e[0]===id?e[1]:e[0],i]);
+function reach(from){const seen=new Set([from]),q=[from];while(q.length){const c=q.shift();for(const[n]of nb(c,true))if(!seen.has(n)){seen.add(n);q.push(n)}}return seen}
+function route(a,b){const par={[a]:null},q=[a];while(q.length){const c=q.shift();if(c===b)break;for(const[n,i]of nb(c,false))if(!(n in par)){par[n]=[c,i];q.push(n)}}
+  const r=[];let c=b;while(par[c]){const[p,i]=par[c];r.unshift({e:i,rev:E[i][0]!==p,from:p,to:c});c=p}return r}
+const ipOf=id=>{if(id==='inet')return'öffentliche IP';const v=S.mode==='ipw'?S.uip[id]:S.ip[id];return'192.168.10.'+(v===undefined||v===''||v===null?'?':v)};
+
+/* ---------- Pakete ---------- */
+let packets=[];
+function send(r,o={}){const c=svgEl('circle',{r:o.amb?5:8,class:'pk'+(o.rep?' rep':'')+(o.amb?' amb':'')});pks.appendChild(c);
+  const stop=r.findIndex(h=>S.cut.has(h.e));packets.push({r,i:0,d:0,sp:o.sp||(o.amb?.16:.3),el:c,stop,cb:o.cb});
+  if(!r.length){c.remove();o.cb&&o.cb(true)}}
+function boom(x,y){const b=svgEl('circle',{cx:x,cy:y,r:6,class:'boom'});pks.appendChild(b);let t=0;
+  const f=()=>{t+=1/30;b.setAttribute('r',6+t*40);b.setAttribute('opacity',1-t);t<1?requestAnimationFrame(f):b.remove()};f()}
+let last=performance.now();
+function tick(now){const dt=Math.min(50,now-last);last=now;
+  const cur=packets;packets=[];/* Pakete, die ein Callback hier neu sendet (z. B. die Ping-Antwort), landen in packets und bleiben erhalten */
+  const kept=cur.filter(p=>{if(p.i>=p.r.length)return false;const h=p.r[p.i],el=P[h.e],L=el.getTotalLength(),lim=p.i===p.stop?L/2:L;
+    p.d+=p.sp*dt;if(p.d>=lim){if(p.i===p.stop){const m=el.getPointAtLength(L/2);boom(m.x,m.y);p.el.remove();p.cb&&p.cb(false,h);return false}
+      p.i++;p.d=0;if(p.i>=p.r.length){p.el.remove();p.cb&&p.cb(true);return false}return true}
+    const pt=el.getPointAtLength(h.rev?L-p.d:p.d);p.el.setAttribute('cx',pt.x);p.el.setAttribute('cy',pt.y);return true});
+  packets=kept.concat(packets);
+  requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+setInterval(()=>{if(RM||document.hidden||!['explore','cut'].includes(S.mode)||packets.length>12)return;
+  const a=ENDS[Math.random()*6|0];let b=Math.random()<.65?'inet':(a==='dr'?'pc'+(1+Math.random()*5|0):'dr');
+  const r=Math.random()<.5?route(a,b):route(b,a);send(r,{amb:1})},650);
+
+/* ---------- Status ---------- */
+function update(){const on=reach('inet');
+  IDS.forEach(id=>{const d=N[id];d.g.classList.toggle('off',id!=='inet'&&!on.has(id));
+    d.g.classList.toggle('sel',S.sel===id);d.g.classList.toggle('src',S.src===id);d.g.classList.toggle('dst',S.dst===id);
+    d.ipEl.textContent=ipOf(id);d.ipEl.classList.toggle('q',S.mode==='ipw'&&ipOf(id).endsWith('?'));
+    d.g.setAttribute('aria-label',`${d.n}, ${TYPE[d.t]}, ${ipOf(id)}`)});
+  E.forEach(([a,b],i)=>{const c=S.cut.has(i);P[i].classList.toggle('cut',c);X[i].classList.toggle('on',c);
+    P[i].classList.toggle('dead',!c&&!on.has(a)&&!on.has(b))});
+  document.querySelectorAll('.hit').forEach(h=>h.setAttribute('tabindex',S.mode==='cut'?'0':'-1'));
+  $('#plan').classList.toggle('m-cut',S.mode==='cut');
+  $('#mis').innerHTML='<span class="lbl">Missionen '+MIS.filter(m=>S.mis[m[0]]).length+'/5</span>'+MIS.map(([k,l])=>`<span class="pill${S.mis[k]?' done':''}"><i>${S.mis[k]?'✓':''}</i>${l}</span>`).join('')}
+function win(k,msg){if(S.mis[k])return;S.mis[k]=1;save();toast('Mission geschafft: '+msg);update();
+  if(MIS.every(m=>S.mis[m[0]]))setTimeout(()=>{confetti();toast('Alle 5 Missionen! Du bist jetzt Netzwerk-Profi bei Pixelwerk.')},1600)}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
+function confetti(){if(RM)return;const c=['#ff2e6e','#4b2bd6','#ffc21a','#7cf0b5'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';
+  d.style.left=Math.random()*100+'vw';d.style.background=c[i%4];d.style.animationDelay=Math.random()*.6+'s';d.style.animationDuration=1.8+Math.random()*1.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+/* ---------- Panels ---------- */
+const HINT={explore:'Klick auf ein Gerät, um zu sehen, was es macht. Die gelben Punkte sind Datenpakete, die gerade durchs Netz fliegen.',
+  ping:'Klick zuerst auf den Absender, dann auf das Ziel. Das Internet kannst du auch als Ziel anklicken.',
+  cut:'Klick auf ein Kabel, um es durchzuschneiden. Noch mal klicken repariert es.',
+  ipw:'Trag rechts für jedes Gerät den letzten Teil der IP-Adresse ein. Der Plan zeigt sie sofort an.',
+  quiz:'Beantworte die Fragen aus Aufgabe 3 und zwei Bonusfragen. Der Plan hilft dir beim Nachzählen.'};
+function panel(){const p=$('#panel');$('#hint').textContent=HINT[S.mode];
+  if(S.mode==='explore'){const id=S.sel;if(!id){p.innerHTML=`<h2>Willkommen im Büro</h2><p class="sub">Pixelwerk hat zwei Räume. Im Büro 1 stehen Router, Switch1, PC1, PC2 und der Drucker. Im Büro 2 stehen Switch2 und PC3 bis PC5.</p>
+    <div class="note">Tipp: Klick ein Gerät im Plan an. Danach kannst du oben in „Ping senden“ selbst Pakete losschicken.</div>
+    <h3>So funktioniert der Weg ins Internet</h3><p class="sub">PC → Switch → Router → Internet. Pakete aus dem Büro 2 gehen dafür erst durch beide Switche.</p>`;return}
+    const d=N[id],nbs=nb(id,false).map(([n])=>N[n].n).join(', '),ip=ipOf(id);
+    p.innerHTML=`<h2>${d.n}</h2><p class="sub">${TYPE[d.t]} · ${d.room}</p>
+    ${id==='inet'?'':`<div class="big"><span class="n">192.168.10.</span><span class="h">${esc(ip.split('.').pop())}</span></div><p class="sub">Violett = Netzanteil (bei allen gleich), pink = Hostanteil (pro Gerät eindeutig).</p>`}
+    <p>${INFO[d.t]}</p><dl class="kv"><dt>Verbunden mit</dt><dd>${nbs}</dd><dt>Internet</dt><dd>${id==='inet'||reach('inet').has(id)?'<span class="y">erreichbar</span>':'<span class="nn">nicht erreichbar</span>'}</dd></dl>
+    ${id!=='inet'?`<div class="row"><button class="btn" data-a="pingnet">Paket ins Internet schicken</button></div>`:''}`;return}
+  if(S.mode==='ping'){const L=S.log;
+    p.innerHTML=`<h2>Ping senden</h2><p class="sub">Ein Ping fragt: „Bist du da?“ Kommt eine Antwort zurück, steht die Verbindung.</p>
+    <dl class="kv"><dt>1. Absender</dt><dd>${S.src?N[S.src].n:'<span class="sub">im Plan anklicken</span>'}</dd><dt>2. Ziel</dt><dd>${S.dst?N[S.dst].n:'<span class="sub">im Plan anklicken</span>'}</dd></dl>
+    ${L?`<ul class="hops">${L.hops.map((h,i)=>`${i?'<li class="ar">→</li>':''}<li class="${h.fail?'fail':''}">${N[h.id].n}<small>${h.id==='inet'?'Internet':esc(ipOf(h.id))}</small></li>`).join('')}</ul>
+      <div class="note ${L.ok===true?'good':L.ok===false?'badn':''}">${L.text}</div>`:''}
+    <div class="row"><button class="btn ghost" data-a="reset">Neu wählen</button><button class="btn ghost" data-a="rand">Zufalls-Ping</button></div>`;return}
+  if(S.mode==='cut'){const on=reach('inet'),pr=reach('dr');
+    p.innerHTML=`<h2>Kabel-Schere</h2><p class="sub">Was passiert, wenn ein Kabel kaputtgeht? Schneide eins durch und schau, wer offline geht.</p>
+    <p><b>${S.cut.size}</b> Kabel durchgeschnitten · <b>${ENDS.filter(i=>!on.has(i)).length}</b> von 6 Geräten ohne Internet</p>
+    <table><thead><tr><th>Gerät</th><th style="text-align:center">Internet</th><th style="text-align:center">Drucker</th></tr></thead><tbody>
+    ${['pc1','pc2','dr','pc3','pc4','pc5'].map(i=>`<tr><td>${N[i].n}</td><td class="c ${on.has(i)?'y':'nn'}">${on.has(i)?'✓':'✗'}</td><td class="c ${pr.has(i)?'y':'nn'}">${i==='dr'?'–':pr.has(i)?'✓':'✗'}</td></tr>`).join('')}</tbody></table>
+    ${S.cut.has(5)?'<div class="note badn">Das ist genau Aufgabe 3.2: Ohne das Kabel Switch1–Switch2 sind PC3, PC4 und PC5 abgeschnitten. Sie können auch nicht mehr drucken, aber sich gegenseitig noch erreichen.</div>':''}
+    ${S.cut.has(0)?'<div class="note">Internetleitung weg: Kein Gerät kommt mehr raus, aber drucken klappt trotzdem, weil das im Büronetz bleibt.</div>':''}
+    <div class="row"><button class="btn" data-a="cut5">Kabel S1–S2 kappen</button><button class="btn ghost" data-a="fix" ${S.cut.size?'':'disabled'}>Alle reparieren</button></div>`;return}
+  if(S.mode==='ipw'){p.innerHTML=`<h2>IP-Werkstatt</h2><p class="sub">Alle Geräte liegen im Netz 192.168.10.0/24. Die ersten drei Zahlen sind fest, du vergibst nur die letzte.</p>
+    <div class="ipl">${LAN.map(id=>`<div class="ipr"><label for="ip-${id}">${N[id].n}</label><span class="pre">192.168.10.</span><input id="ip-${id}" data-id="${id}" inputmode="numeric" maxlength="3" value="${esc(S.uip[id]??'')}" aria-describedby="m-${id}"><span class="msg" id="m-${id}"></span></div>`).join('')}</div>
+    <div class="row"><button class="btn ghost" data-a="sugg">Vorschlag einsetzen</button><button class="btn ghost" data-a="clr">Leeren</button></div>
+    <div class="note" id="ipnote">Erlaubt sind .1 bis .254. Die .0 ist die Netzadresse, die .255 die Broadcast-Adresse.</div>`;validate(false);return}
+  if(S.mode==='quiz'){const nOk=QZ.filter(q=>S.q[q.id]?.ok).length;
+    p.innerHTML=`<h2>Quiz</h2><div class="stars" aria-label="${nOk} von 5 richtig">${QZ.map((q,i)=>`<span class="${i<nOk?'':'e'}">★</span>`).join('')}</div>
+    ${QZ.map(q=>{const a=S.q[q.id];return `<div class="q ${a?(a.ok?'r':'w'):''}" data-q="${q.id}"><span class="tag">${q.tag}</span><p class="qq">${q.t}</p>${q.ui(a)}
+      <div class="row" style="margin-top:8px"><button class="btn" data-a="chk" data-q="${q.id}">Prüfen</button></div>${a?`<p class="fb">${a.ok?'<b class="y">Richtig!</b> ':'<b class="nn">Noch nicht.</b> '}${a.ok?q.why:q.hint}</p>`:''}</div>`}).join('')}`}}
+
+/* ---------- Quiz ---------- */
+const chips=(id,opts,a)=>`<div class="chips">${opts.map(o=>`<button class="chip" data-chip="${id}" data-v="${o}" aria-pressed="${!!(a&&a.v&&a.v.includes(o))}">${o}</button>`).join('')}</div>`;
+const QZ=[
+  {id:'q1',tag:'Aufgabe 3.1',t:'Wie viele Geräte (ohne Router und Switche) gibt es im Netzwerk?',ui:a=>`<input class="qn" id="qn1" inputmode="numeric" value="${a?esc(a.v):''}" aria-label="Anzahl">`,
+   get:()=>$('#qn1').value.trim(),test:v=>+v===6,why:'5 PCs + 1 Drucker = 6 Geräte. Sie hüpfen gerade im Plan.',hint:'Zähl im Plan alle PCs und den Drucker. Router und Switche zählen nicht.'},
+  {id:'q2',tag:'Aufgabe 3.2',t:'Welche Geräte können nicht mehr ins Internet, wenn das Kabel zwischen Switch1 und Switch2 kaputt ist?',ui:a=>chips('q2',['PC1','PC2','Drucker','PC3','PC4','PC5'],a),
+   get:()=>[...document.querySelectorAll('[data-chip=q2][aria-pressed=true]')].map(b=>b.dataset.v),test:v=>v.sort().join()==='PC3,PC4,PC5',why:'PC3, PC4 und PC5 hängen an Switch2. Der hat ohne das Kabel keinen Weg mehr zum Router. Probier es in der Kabel-Schere aus!',hint:'Folge im Plan dem Weg von jedem Gerät zum Router. Bei wem führt er über das Kabel Switch1–Switch2?'},
+  {id:'q3',tag:'Bonus',t:'Welche Adresse darfst du keinem Gerät geben?',ui:a=>chips('q3',['192.168.10.1','192.168.10.99','192.168.10.255','192.168.10.254'],a),
+   get:()=>[...document.querySelectorAll('[data-chip=q3][aria-pressed=true]')].map(b=>b.dataset.v),test:v=>v.join()==='192.168.10.255',why:'Die .255 ist die Broadcast-Adresse. Ein Paket dorthin geht an alle Geräte gleichzeitig.',hint:'Eine der Adressen ist für „an alle“ reserviert. Wähle genau eine aus.'},
+  {id:'q4',tag:'Bonus',t:'Wie viele IP-Adressen kannst du in 192.168.10.0/24 an Geräte vergeben?',ui:a=>chips('q4',['24','254','255','256'],a),
+   get:()=>[...document.querySelectorAll('[data-chip=q4][aria-pressed=true]')].map(b=>b.dataset.v),test:v=>v.join()==='254',why:'256 Adressen (.0 bis .255), minus Netzadresse und Broadcast, ergibt 254.',hint:'Von .0 bis .255 sind es 256. Welche zwei fallen weg? Wähle genau eine Antwort.'},
+  {id:'q5',tag:'Bonus',t:'Welches Gerät verbindet das Büronetz mit dem Internet?',ui:a=>chips('q5',['Switch1','Router','Switch2','Drucker'],a),
+   get:()=>[...document.querySelectorAll('[data-chip=q5][aria-pressed=true]')].map(b=>b.dataset.v),test:v=>v.join()==='Router',why:'Der Router ist das Tor nach draußen. Switche verteilen nur innerhalb des Büronetzes.',hint:'Schau, wo die gepunktete pinke Leitung im Plan endet.'}];
+const SINGLE=new Set(['q3','q4','q5']);
+
+/* ---------- IP-Werkstatt ---------- */
+function validate(apply){const seen={};let all=true;
+  LAN.forEach(id=>{const inp=$('#ip-'+id),m=$('#m-'+id);if(!inp)return;const raw=inp.value.trim();S.uip[id]=raw;let err='';
+    if(raw==='')err=' ';else if(!/^\d+$/.test(raw))err='Nur Zahlen bitte.';else{const v=+raw;
+      if(v===0)err='.0 ist die Netzadresse – tabu!';else if(v===255)err='.255 ist die Broadcast-Adresse – tabu!';else if(v>255)err='Gibt es nicht: maximal 255.';
+      else if(seen[v])err='Doppelt! Hat schon '+N[seen[v]].n+'.';else seen[v]=id}
+    inp.classList.toggle('err',!!err.trim());inp.classList.toggle('okk',!err);m.textContent=err.trim();m.style.display=err.trim()?'':'none';if(err)all=false});
+  save();update();const note=$('#ipnote');
+  if(all){if(apply!==false)LAN.forEach(id=>S.ip[id]=+S.uip[id]);save();note.className='note good';note.textContent=S.sug?'Das ist der Vorschlag. Für die Mission vergib die Adressen selbst (oder ändere mindestens eine).':'Alle 9 Adressen gültig und eindeutig. Dein Schema gilt jetzt im ganzen Plan.';if(!S.sug)win('ipw','Alle IPs vergeben')}}
+
+/* ---------- Interaktion ---------- */
+function setMode(m){S.mode=m;S.src=S.dst=S.log=null;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.m===m));
+  try{history.replaceState(null,'','#'+m)}catch(e){}update();panel()}
+function doPing(a,b){const r=route(a,b);S.log={hops:[{id:a},...r.map(h=>({id:h.to}))],ok:null,text:'Paket unterwegs …'};panel();update();
+  const viaRouter=r.some(h=>h.to==='router');
+  send(r,{cb:(ok,h)=>{if(!ok){const k=S.log.hops.findIndex(x=>x.id===h.to);S.log.hops[k].fail=1;S.log.ok=false;
+      S.log.text=`Zeitüberschreitung: Das Kabel ${N[E[h.e][0]].n}–${N[E[h.e][1]].n} ist durchgeschnitten. ${N[b].n} ist von ${N[a].n} aus nicht erreichbar.`;panel();return}
+    send(route(b,a),{rep:1,cb:ok2=>{S.log.ok=ok2;S.log.text=(b==='inet'?'Antwort aus dem Internet ist da! Das Ziel liegt außerhalb von 192.168.10.0/24, also schickt der PC das Paket an den Router (sein Gateway).'
+      :`Antwort von ${esc(ipOf(b))} erhalten. Beide liegen im selben Netz, deshalb ${viaRouter?'':'braucht es keinen Router: '}die Switche reichen das Paket direkt weiter.`)+` Hops: ${r.length}.`;panel();win('ping','Ping senden')}})}})}
+devs.addEventListener('click',e=>{const g=e.target.closest('.dev');if(!g)return;const id=g.dataset.id;
+  if(S.mode==='ping'){if(!S.src||S.dst){if(id==='inet'){toast('Das Internet kann hier nur Ziel sein.');return}S.src=id;S.dst=null;S.log=null}
+    else if(id!==S.src){S.dst=id;doPing(S.src,id)}update();panel();return}
+  if(S.mode!=='explore')setMode('explore');S.sel=id;update();panel();win('explore','Gerät erkunden')});
+devs.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.dev')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+function toggleCut(i){if(S.mode!=='cut')return;S.cut.has(i)?S.cut.delete(i):S.cut.add(i);update();panel();if(S.cut.has(5))win('cut','Kabel S1–S2 kappen')}
+cabs.addEventListener('click',e=>{const h=e.target.closest('.hit');if(h)toggleCut(+h.dataset.e)});
+cabs.addEventListener('keydown',e=>{const h=e.target.closest('.hit');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleCut(+h.dataset.e)}});
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.m)));
+$('#panel').addEventListener('input',e=>{if(e.target.matches('.ipr input')){S.sug=0;validate()}});
+$('#panel').addEventListener('click',e=>{const c=e.target.closest('[data-chip]');
+  if(c){const q=c.dataset.chip;if(SINGLE.has(q))document.querySelectorAll(`[data-chip=${q}]`).forEach(b=>b!==c&&b.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');return}
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='pingnet'){send(route(S.sel,'inet'),{cb:ok=>toast(ok?'Paket hat das Internet erreicht.':'Paket ist an einem kaputten Kabel hängen geblieben.')})}
+  if(a==='reset'){S.src=S.dst=S.log=null;update();panel()}
+  if(a==='rand'){const s=LAN[Math.random()*LAN.length|0];let d;do{d=IDS[Math.random()*IDS.length|0]}while(d===s);S.src=s;S.dst=d;update();doPing(s,d)}
+  if(a==='cut5'){S.cut.add(5);update();panel();win('cut','Kabel S1–S2 kappen')}
+  if(a==='fix'){S.cut.clear();update();panel()}
+  if(a==='sugg'){S.sug=1;LAN.forEach(id=>$('#ip-'+id).value=DEF[id]);validate()}
+  if(a==='clr'){LAN.forEach(id=>{$('#ip-'+id).value='';S.uip[id]=''});validate(false)}
+  if(a==='chk'){const q=QZ.find(x=>x.id===b.dataset.q),v=q.get();S.q[q.id]={v,ok:q.test(Array.isArray(v)?[...v]:v)};
+    if(q.id==='q1'&&S.q.q1.ok)ENDS.forEach(i=>{N[i].g.classList.remove('pulse');void N[i].g.getBBox();N[i].g.classList.add('pulse');setTimeout(()=>N[i].g.classList.remove('pulse'),2600)});
+    panel();if(QZ.every(x=>S.q[x.id]?.ok)){confetti();win('quiz','Quiz meistern')}}});
+
+$('#soltab').innerHTML=LAN.map(id=>`<tr><td><b>${N[id].n}</b></td><td>${TYPE[N[id].t]}</td><td>${N[id].room}</td><td class="r mono">192.168.10.${DEF[id]}</td></tr>`).join('');
+const h=location.hash.slice(1);setMode(['explore','ping','cut','ipw','quiz'].includes(h)?h:'explore');
+}
+</script>
+<script>
+/* Eingebettet auf der Quartz-Seite: Hell/Dunkel vom Quartz-Schalter übernehmen. */
+(()=>{let p;try{if(window===parent)return;p=parent.document.documentElement}catch(e){return}
+const sync=()=>{const t=p.getAttribute('saved-theme');if(t)document.documentElement.dataset.theme=t};
+sync();new MutationObserver(sync).observe(p,{attributes:true,attributeFilter:['saved-theme']})})();
+</script>
+</body>
+</html>

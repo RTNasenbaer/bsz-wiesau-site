@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr"><head><title>Lernzettel FU-IT Wiedemann - Netzwerke und VPN</title><meta charset="utf-8"/><link rel="preload" href="../../index-3916ccf5.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="BSZ Wiesau - WIT10c"/><meta property="og:title" content="Lernzettel FU-IT Wiedemann - Netzwerke und VPN"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Lernzettel FU-IT Wiedemann - Netzwerke und VPN"/><meta name="twitter:description" content="wit10c fu-it wiedemann Lernzettel FU-IT Wiedemann - Netzwerke und VPN Worum geht's? Dieser Lernzettel fasst den Stoff von Herrn Wiedemann zusammen, und zwar genau die Themen aus seiner Stoffsammlung für die Schulaufgabe."/><meta property="og:description" content="wit10c fu-it wiedemann Lernzettel FU-IT Wiedemann - Netzwerke und VPN Worum geht's? Dieser Lernzettel fasst den Stoff von Herrn Wiedemann zusammen, und zwar genau die Themen aus seiner Stoffsammlung für die Schulaufgabe."/><meta property="og:image:alt" content="wit10c fu-it wiedemann Lernzettel FU-IT Wiedemann - Netzwerke und VPN Worum geht's? Dieser Lernzettel fasst den Stoff von Herrn Wiedemann zusammen, und zwar genau die Themen aus seiner Stoffsammlung für die Schulaufgabe."/><meta property="twitter:domain" content="rtnasenbaer.github.io/bsz-wiesau-site"/><meta property="og:url" content="https://rtnasenbaer.github.io/bsz-wiesau-site/wit10c/fu-it/lernzettel-fu-it-wiedemann---netzwerke-und-vpn"/><meta property="twitter:url" content="https://rtnasenbaer.github.io/bsz-wiesau-site/wit10c/fu-it/lernzettel-fu-it-wiedemann---netzwerke-und-vpn"/><link rel="icon" href="../../static/icon.png?v=2"/><link rel="apple-touch-icon" href="../../static/apple-touch-icon.png?v=2"/><link rel="manifest" href="../../static/manifest.webmanifest"/><meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa"/><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#262626"/><meta name="description" content="wit10c fu-it wiedemann Lernzettel FU-IT Wiedemann - Netzwerke und VPN Worum geht's? Dieser Lernzettel fasst den Stoff von Herrn Wiedemann zusammen, und zwar genau die Themen aus seiner Stoffsammlung für die Schulaufgabe."/><meta name="generator" content="Quartz"/><link href="../../index-3916ccf5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-b43df3ac.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-9406c2cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-02d2a92c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-0be4fa7f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d2eefd3a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a71023bb.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-89d3cd78.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted%20Grotesk%3Awght%40400%3B700&amp;family=Source%20Sans%20Pro%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://rtnasenbaer.github.io/bsz-wiesau-site/wit10c/fu-it/lernzettel-fu-it-wiedemann---netzwerke-und-vpn-og-image.webp"/><meta property="og:image:url" content="https://rtnasenbaer.github.io/bsz-wiesau-site/wit10c/fu-it/lernzettel-fu-it-wiedemann---netzwerke-und-vpn-og-image.webp"/><meta name="twitter:image" content="https://rtnasenbaer.github.io/bsz-wiesau-site/wit10c/fu-it/lernzettel-fu-it-wiedemann---netzwerke-und-vpn-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="wit10c/fu-it/lernzettel-fu-it-wiedemann---netzwerke-und-vpn" data-basepath="/bsz-wiesau-site"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../..">BSZ Wiesau - WIT10c</a></h2><div class="mobile-only"><div class="spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="Suche" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Suche</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Suche nach etwas..." placeholder="Suche nach etwas..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Dunkler Modus"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dunkler Modus"><title>Dunkler Modus</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Heller Modus"><title>Heller Modus</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Lesemodus"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Lesemodus"><title>Lesemodus</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a, b) => {\n    if (!a.isFolder &amp;&amp; !b.isFolder || a.isFolder &amp;&amp; b.isFolder) {\n      return (a.displayName || \&quot;\&quot;).localeCompare(b.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a.isFolder &amp;&amp; b.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-43" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-43" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../wit10c/">WIT10c</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../wit10c/fu-it/">FU-IT</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Lernzettel FU-IT Wiedemann - Netzwerke und VPN</a></div></nav><h1 class="article-title">Lernzettel FU-IT Wiedemann - Netzwerke und VPN</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-08T00:00:00.000Z">08. Dez. 2026</time><span>28 Min. Lesezeit</span></p></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><p><a href="../../tags/wit10c" class="tag-link internal internal-link alias" data-slug="tags/wit10c">wit10c</a> <a href="../../tags/fu-it" class="tag-link internal internal-link alias" data-slug="tags/fu-it">fu-it</a> <a href="../../tags/wiedemann" class="tag-link internal internal-link alias" data-slug="tags/wiedemann">wiedemann</a></p>
+<h1 id="lernzettel-fu-it-wiedemann---netzwerke-und-vpn">Lernzettel FU-IT Wiedemann - Netzwerke und VPN<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#lernzettel-fu-it-wiedemann---netzwerke-und-vpn" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<hr/>
+<blockquote class="callout abstract" data-callout="abstract"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Worum geht's?</p></div></div><div class="callout-content">
+<p>Dieser Lernzettel fasst den Stoff von <strong>Herrn Wiedemann</strong> zusammen, und zwar genau die Themen aus seiner <strong>Stoffsammlung</strong> für die Schulaufgabe. Er ist in <strong>3 Bereiche mit 5 Themen</strong> gegliedert:</p>
+<p><strong>A · Grundlagen: Was steckt in einem Netzwerk?</strong></p>
+<ol>
+<li><a href="#1-komponenten-im-netzwerk" class="internal internal-link alias">1 Komponenten im Netzwerk</a>: die vier Kategorien Clients, Netzwerkgeräte, Verbindungsmedien, Server-Dienste</li>
+<li><a href="#2-fachbegriffe" class="internal internal-link alias">2 Fachbegriffe</a>: die wichtigsten Begriffe für die Aufgaben (Router, Switch, Firewall …)</li>
+<li><a href="#3-ip-adresse-vs-mac-adresse" class="internal internal-link alias">3 IP-Adresse vs. MAC-Adresse</a>: logische vs. physische Adresse</li>
+</ol>
+<p><strong>B · Anwendung: Netzwerke dokumentieren</strong><br/>
+4. <a href="#4-netzwerkplan" class="internal internal-link alias">4 Netzwerkplan</a>: lesen, verstehen, selbst zeichnen, Schwachstellen finden</p>
+<p><strong>C · Sicherheit: Netzwerke sicher verbinden</strong><br/>
+5. <a href="#5-vpn--virtual-private-network" class="internal internal-link alias">5 VPN – Virtual Private Network</a>: Schutzziele, Funktionsweise, VPN-Arten (auch an Bildern erkennen)</p>
+<p>Am Ende: <a href="#6-pr%C3%BCfungs-check" class="internal internal-link alias">6 Prüfungs-Check</a>, <a href="#7-spickzettel--alles-auf-einen-blick" class="internal internal-link alias">7 Spickzettel – alles auf einen Blick</a> und <a href="#8-glossar" class="internal internal-link alias">8 Glossar</a>.</p>
+</div></blockquote>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>So benutzt du den Lernzettel</p></div></div><div class="callout-content">
+<ul>
+<li>Ausklappbare Kästen (▶) enthalten <strong>Lösungen</strong> oder <strong>„Einfach erklärt”</strong>. Erst selbst probieren, dann aufklappen.</li>
+<li>Unterstrichene Begriffe wie <a href="#router" class="internal internal-link alias">Router</a> springen ins <a href="#8-glossar" class="internal internal-link alias">8 Glossar</a>.</li>
+<li><mark class="text-highlight">Gelb markiert</mark> = besonders prüfungsrelevant.</li>
+</ul>
+</div></blockquote>
+<h2 id="0-die-stoffsammlung-als-checkliste">0 Die Stoffsammlung als Checkliste<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#0-die-stoffsammlung-als-checkliste" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Diese Punkte hat Herr Wiedemann für die Schulaufgabe genannt. Hake ab, was du sicher kannst:</p>
+<ul class="contains-task-list">
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> <strong>Komponenten im Netzwerk:</strong> Kategorien Clients, Netzwerkgeräte, Verbindungsmedien, Server-Dienste → <a href="#1-komponenten-im-netzwerk" class="internal internal-link alias">1 Komponenten im Netzwerk</a></li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> <strong>Fachbegriffe</strong> für die Aufgaben, z. B. Router oder Switch erklären → <a href="#2-fachbegriffe" class="internal internal-link alias">2 Fachbegriffe</a></li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> <strong>IP vs. MAC:</strong> Was ist was? Eigenschaften gegenüberstellen → <a href="#3-ip-adresse-vs-mac-adresse" class="internal internal-link alias">3 IP-Adresse vs. MAC-Adresse</a></li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> <strong>Netzwerkplan:</strong> lesen und verstehen, selbst zeichnen, richtig beschriften (Bezeichnung + IP-Adresse), wichtige Eigenschaften, Schwachstellen erkennen → <a href="#4-netzwerkplan" class="internal internal-link alias">4 Netzwerkplan</a></li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> <strong>VPN:</strong> Vertraulichkeit, Integrität, Authentizität; VPN-Arten Remote-Access, Site-to-Site, End-to-End; <strong>an Bildern erkennen</strong> → <a href="#5-vpn--virtual-private-network" class="internal internal-link alias">5 VPN – Virtual Private Network</a></li>
+</ul>
+<blockquote class="callout example" data-callout="example"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Die Lernsituationen im Unterricht</p></div></div><div class="callout-content">
+<ul>
+<li><strong>Herr Bachmeister</strong> (Ausbilder) braucht eine Übersicht über die Netzwerk-Komponenten, einen Netzwerkplan für den neuen Mitarbeiter <strong>Norbert</strong> und einen Plan für die neue Abteilung <strong>Vertrieb</strong>.</li>
+<li><strong>Nass &amp; Grau GmbH:</strong> Montag, 7:10 Uhr, nichts funktioniert. Ein Netzwerkplan hilft beim Fehlersuchen.</li>
+<li><strong>Mia</strong> (Azubi bei der <strong>TechNova GmbH</strong>) arbeitet im offenen Café-WLAN. Ein VPN schützt ihre Daten.</li>
+</ul>
+</div></blockquote>
+<hr/>
+<h2 id="1-komponenten-im-netzwerk">1 Komponenten im Netzwerk<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-komponenten-im-netzwerk" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Ein Netzwerk besteht aus vielen Teilen. Herr Wiedemann sortiert sie in <mark class="text-highlight">vier Kategorien</mark>:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Kategorie</th><th>Was ist das?</th><th>Beispiele</th></tr></thead><tbody><tr><td><strong>Clients</strong></td><td><strong>Endgeräte</strong>, an denen Menschen arbeiten; sie <strong>nutzen</strong> Dienste im Netz</td><td>PC / Desktop, Laptop, Tablet, Smartphone, Drucker</td></tr><tr><td><strong>Netzwerkgeräte</strong></td><td>Geräte, die das Netz <strong>aufbauen</strong> und Daten <strong>weiterleiten</strong> oder <strong>schützen</strong></td><td><a href="#router" class="internal internal-link alias">Router</a>, <a href="#switch" class="internal internal-link alias">Switch</a>, <a href="#ap" class="internal internal-link alias">Access Point</a>, <a href="#firewall" class="internal internal-link alias">Firewall</a>, Modem, Repeater</td></tr><tr><td><strong>Verbindungsmedien</strong></td><td>das, <strong>worüber</strong> die Daten laufen (Kabel oder Funk)</td><td>Twisted-Pair-Kabel (Kupfer), Koaxialkabel, Glasfaser; WLAN, Bluetooth, Mobilfunk, Richtfunk</td></tr><tr><td><strong>Server-Dienste</strong></td><td>Computer bzw. Programme, die anderen Geräten einen <strong>Dienst anbieten</strong></td><td><a href="#dns" class="internal internal-link alias">DNS</a>-Server, <a href="#dhcp" class="internal internal-link alias">DHCP</a>-Server, <a href="#fileserver" class="internal internal-link alias">Fileserver</a>, E-Mail-Server, Proxy</td></tr></tbody></table></div>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Eselsbrücke: Wer macht was?</p></div></div><div class="callout-content">
+<ul>
+<li><strong>Client</strong> = der <strong>Kunde</strong>, er will etwas haben.</li>
+<li><strong>Server</strong> = der <strong>Kellner</strong>, er bringt es ihm.</li>
+<li><strong>Netzwerkgeräte</strong> = die <strong>Wege und Türen</strong> im Restaurant.</li>
+<li><strong>Verbindungsmedien</strong> = der <strong>Boden</strong>, auf dem gelaufen wird.</li>
+</ul>
+</div></blockquote>
+<h3 id="11-die-wichtigsten-netzwerkgeräte">1.1 Die wichtigsten Netzwerkgeräte<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#11-die-wichtigsten-netzwerkgeräte" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Gerät</th><th>Aufgabe</th><th>Merkhilfe</th></tr></thead><tbody><tr><td><strong>Router</strong></td><td><strong>verbindet verschiedene Netzwerke</strong> miteinander (z. B. Firmennetz ↔ Internet) und kümmert sich ums <strong><a href="#routing" class="internal internal-link alias">Routing</a></strong> (Wegfindung)</td><td>„Navi” zwischen Netzen</td></tr><tr><td><strong>Switch</strong></td><td><strong>verbindet mehrere Geräte innerhalb eines Netzwerks</strong> und leitet Pakete <strong>gezielt</strong> an das richtige Gerät (<strong>anhand der MAC-Adresse</strong>)</td><td>„Verteiler” im eigenen Netz</td></tr><tr><td><strong>Access Point</strong></td><td>verbindet <strong>WLAN-Geräte</strong> drahtlos mit dem <strong>kabelgebundenen</strong> Netzwerk</td><td>„Funk-Steckdose” fürs LAN</td></tr><tr><td><strong>Firewall</strong></td><td><strong>überwacht und filtert</strong> den ein- und ausgehenden Datenverkehr nach <strong>festgelegten Regeln</strong></td><td>„Türsteher”</td></tr></tbody></table></div>
+<blockquote class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Layer-2- und Layer-3-Switch (kommt im Netzwerkplan vor)</p></div></div><div class="callout-content">
+<ul>
+<li><strong>Layer-2-Switch</strong> (normaler Switch): arbeitet mit <strong>MAC-Adressen</strong>, verteilt Daten innerhalb eines Netzes.</li>
+<li><strong>Layer-3-Switch</strong> (z. B. der <strong>Core Switch</strong>): kann zusätzlich mit <strong>IP-Adressen</strong> umgehen, also auch etwas „routen”. Er sitzt meist in der <strong>Mitte</strong> des Netzes.<br/>
+„Layer” bezieht sich auf die Schichten im <a href="#osi" class="internal internal-link alias">OSI-Modell</a>, siehe <a href="#33-einordnung-im-osi-modell" class="internal internal-link alias">3.3 Einordnung im OSI-Modell</a>.</li>
+</ul>
+</div></blockquote>
+<h3 id="12-verbindungsmedien">1.2 Verbindungsmedien<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#12-verbindungsmedien" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Art</th><th>Medium</th><th>Kurz erklärt</th></tr></thead><tbody><tr><td><strong>kabelgebunden</strong></td><td><strong>Twisted Pair</strong> (Kupfer)</td><td>das typische Netzwerkkabel (LAN-Kabel) mit verdrillten Kupferadern; günstig, für kurze Strecken</td></tr><tr><td></td><td><strong>Koaxialkabel</strong></td><td>Kupferkabel mit Abschirmung, z. B. vom Kabel-TV-/Kabel-Internet-Anschluss</td></tr><tr><td></td><td><strong>Glasfaser</strong> (LWL)</td><td>überträgt Licht; <strong>hohe Datenrate</strong>, <strong>große Entfernungen</strong>, <strong>störunempfindlich</strong></td></tr><tr><td><strong>drahtlos</strong></td><td><strong>WLAN</strong></td><td>Funknetz im Gebäude, über einen Access Point</td></tr><tr><td></td><td><strong>Bluetooth</strong></td><td>Funk für sehr kurze Strecken (Maus, Kopfhörer)</td></tr><tr><td></td><td><strong>Mobilfunk</strong></td><td>Funk über Funkmasten (4G/5G)</td></tr><tr><td></td><td><strong>Richtfunk</strong></td><td>gebündelter Funkstrahl zwischen zwei Antennen mit Sichtverbindung, z. B. zwischen Gebäuden</td></tr></tbody></table></div>
+<blockquote class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Übung: Sortiere diese Begriffe in die vier Kategorien</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>Router · Laptop · DNS · Glasfaser · Switch · Drucker · Firewall · WLAN · Fileserver · Access Point · Tablet · Koaxialkabel · DHCP · Modem · Bluetooth · E-Mail-Server</p>
+<p><strong>Lösung:</strong></p>
+<ul>
+<li><strong>Clients:</strong> Laptop, Drucker, Tablet</li>
+<li><strong>Netzwerkgeräte:</strong> Router, Switch, Firewall, Access Point, Modem</li>
+<li><strong>Verbindungsmedien:</strong> Glasfaser, WLAN, Koaxialkabel, Bluetooth</li>
+<li><strong>Server-Dienste:</strong> DNS, Fileserver, DHCP, E-Mail-Server</li>
+</ul>
+</div></blockquote>
+<hr/>
+<h2 id="2-fachbegriffe">2 Fachbegriffe<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-fachbegriffe" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote class="callout quote" data-callout="quote"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Szenario: Frau Schwenger ruft an</p></div></div><div class="callout-content">
+<p>„Guten Morgen, mein Rechner hat ein Netzwerkproblem. Ich glaube mein <strong>DHCP</strong> funktioniert nicht. Vielleicht ist das <strong>Gateway</strong> falsch oder der <strong>DNS</strong> spinnt. Ich habe schon die <strong>IP-Adresse</strong> geprüft und den <strong>Ping</strong> gemacht, aber der <strong>Fileserver</strong> ist nicht erreichbar. Mein <strong>WLAN-Adapter</strong> verliert außerdem ständig die Verbindung zum <strong>Access Point</strong>. Eigentlich wollte ich doch nur auf die Dateien zugreifen …”</p>
+</div></blockquote>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Warum kann es Probleme geben, wenn man mit <strong>fachfremden Personen</strong> Fachbegriffe benutzt?</p></div></div><div class="callout-content">
+<ul>
+<li>Sie <strong>verstehen</strong> einen nicht, es wird <strong>zu kompliziert</strong>.</li>
+<li>Es entstehen <strong>Missverständnisse</strong> und <strong>gefährliches Halbwissen</strong> (Frau Schwenger benutzt die Begriffe, weiß aber vermutlich nicht genau, was sie bedeuten).<br/>
+→ Mit Laien <strong>einfach erklären</strong>, mit Kollegen <strong>fachlich korrekt</strong> sprechen.</li>
+</ul>
+</div></blockquote>
+<h3 id="21-begriffe-aus-dem-szenario">2.1 Begriffe aus dem Szenario<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#21-begriffe-aus-dem-szenario" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Begriff</th><th>Erklärung</th></tr></thead><tbody><tr><td><strong>DHCP</strong></td><td><em>Dynamic Host Configuration Protocol</em>: Dienst, der Geräten <strong>automatisch IP-Adressen</strong> vergibt</td></tr><tr><td><strong>Gateway</strong></td><td><strong>Schnittstelle am Router</strong>, die man braucht, um <strong>außerhalb des eigenen Netzwerks</strong> zu kommunizieren (z. B. ins Internet)</td></tr><tr><td><strong>DNS</strong></td><td><em>Domain Name System</em>: <strong>übersetzt</strong> einen Namen (URL/Domain, z. B. <code>www.google.de</code>) <strong>in eine IP-Adresse</strong> und umgekehrt</td></tr><tr><td><strong>IP-Adresse</strong></td><td><strong>logische Adresse</strong> eines Geräts im Netzwerk</td></tr><tr><td><strong>Ping</strong></td><td><strong>Konsolenbefehl</strong>, mit dem man die <strong>Erreichbarkeit</strong> eines Geräts im Netzwerk testet (<code>ping 192.168.1.20</code>)</td></tr><tr><td><strong>Fileserver</strong></td><td>Server bzw. Dienst, der <strong>Dateien</strong> zum Ablegen und Austauschen anbietet</td></tr><tr><td><strong>WLAN-Adapter</strong></td><td>ermöglicht einem <strong>nicht WLAN-fähigen Gerät</strong> die Verbindung ins WLAN (z. B. USB-WLAN-Stick)</td></tr><tr><td><strong>Access Point</strong></td><td>ermöglicht <strong>drahtlosen Geräten</strong> die Verbindung ins (kabelgebundene) LAN</td></tr></tbody></table></div>
+<h3 id="22-die-zuordnungs-liste-von-herrn-wiedemann-auswendig-können">2.2 Die Zuordnungs-Liste von Herrn Wiedemann <mark class="text-highlight">(auswendig können!)</mark><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#22-die-zuordnungs-liste-von-herrn-wiedemann-auswendig-können" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Begriff</th><th>Erklärung</th></tr></thead><tbody><tr><td><strong>CRM</strong></td><td><em>Customer Relationship Management</em>: System zur Verwaltung von <strong>Kundenbeziehungen</strong> und Kundendaten</td></tr><tr><td><strong>ERP</strong></td><td><em>Enterprise Resource Planning</em>: System zur Planung und Verwaltung von <strong>Unternehmensressourcen</strong> (Beispiel: <strong>SAP</strong>)</td></tr><tr><td><strong>Datacenter</strong></td><td><strong>Rechenzentrum</strong>: Gebäude oder Raum, in dem viele Server und Netzwerkgeräte betrieben werden</td></tr><tr><td><strong>Host</strong></td><td>Gerät, das in einem Netzwerk <strong>Daten sendet oder empfängt</strong> (hat eine IP-Adresse)</td></tr><tr><td><strong>IP-Adresse</strong></td><td>eindeutige <strong>logische</strong> Adresse eines Geräts im Netzwerk</td></tr><tr><td><strong>MAC-Adresse</strong></td><td>eindeutige <strong>Hardware-Adresse</strong> einer Netzwerkschnittstelle</td></tr><tr><td><strong>Network Devices</strong></td><td><strong>Geräte</strong>, die für die <strong>Kommunikation</strong> in Netzwerken benötigt werden</td></tr><tr><td><strong>Router</strong></td><td><strong>verbindet verschiedene Netzwerke</strong> und leitet Daten weiter</td></tr><tr><td><strong>Switch</strong></td><td><strong>verbindet mehrere Geräte innerhalb eines Netzwerks</strong></td></tr><tr><td><strong>Paket</strong></td><td><strong>kleine Einheit</strong>, in die Daten für die Übertragung aufgeteilt werden</td></tr><tr><td><strong>Server</strong></td><td>Computer, der <strong>Dienste oder Daten</strong> für andere Geräte bereitstellt</td></tr><tr><td><strong>TK-Anlage</strong></td><td><em>Telekommunikationsanlage</em>: System zur Verwaltung von <strong>Telefonie</strong> und anderen Kommunikationsdiensten</td></tr><tr><td><strong>Zutrittskontrolle</strong></td><td>Kontrolle, <strong>wer Zugang</strong> zu bestimmten <strong>Räumen</strong> oder Bereichen erhält</td></tr><tr><td><strong>Firewall</strong></td><td><strong>überwacht und filtert</strong> den Datenverkehr nach festgelegten Regeln</td></tr><tr><td><strong>Phishing</strong></td><td><strong>Betrugsversuch</strong>, bei dem über <strong>gefälschte Nachrichten</strong> Daten gestohlen werden sollen</td></tr></tbody></table></div>
+<blockquote class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Häufige Verwechslung: Router vs. Switch</p></div></div><div class="callout-content">
+<ul>
+<li><strong>Router</strong> → zwischen <strong>verschiedenen</strong> Netzen (Firmennetz ↔ Internet)</li>
+<li><strong>Switch</strong> → <strong>innerhalb</strong> eines Netzes (PC ↔ PC ↔ Drucker)</li>
+</ul>
+</div></blockquote>
+<blockquote class="callout tip is-collapsible is-collapsed" data-callout="tip" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einfach erklärt: Die Begriffe in einer Stadt</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<ul>
+<li><strong>Router</strong> = die <strong>Autobahnauffahrt</strong>: Sie verbindet deine Stadt (Firmennetz) mit anderen Städten (Internet).</li>
+<li><strong>Switch</strong> = die <strong>Kreuzung</strong> in deiner Straße: Sie verteilt den Verkehr zu den Häusern.</li>
+<li><strong>Firewall</strong> = die <strong>Polizeikontrolle</strong> an der Stadtgrenze: Nur wer die Regeln erfüllt, darf rein oder raus.</li>
+<li><strong>Paket</strong> = ein <strong>Lieferwagen</strong> mit einem Teil deiner Lieferung. Große Lieferungen werden auf viele Wagen verteilt.</li>
+<li><strong>Datacenter</strong> = ein riesiges <strong>Lagerhaus</strong> voller Server.</li>
+<li><strong>Phishing</strong> = ein <strong>falscher Postbote</strong>, der an der Tür nach deinem Haustürschlüssel fragt.</li>
+</ul>
+</div></blockquote>
+<h4 id="übung-zuordnen">Übung: Zuordnen<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#übung-zuordnen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Schreibe den passenden Begriff (CRM, ERP, Host, Router, Switch, Firewall, Phishing, Zutrittskontrolle) in die rechte Spalte.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Erklärung</th><th style="text-align:center;">Begriff</th></tr></thead><tbody><tr><td>a) Überwacht und filtert den Datenverkehr nach festgelegten Regeln</td><td style="text-align:center;">?</td></tr><tr><td>b) System zur Verwaltung von Kundenbeziehungen und Kundendaten</td><td style="text-align:center;">?</td></tr><tr><td>c) Verbindet verschiedene Netzwerke und leitet Daten weiter</td><td style="text-align:center;">?</td></tr><tr><td>d) Gerät, das in einem Netzwerk Daten sendet oder empfängt</td><td style="text-align:center;">?</td></tr><tr><td>e) Betrugsversuch über gefälschte Nachrichten</td><td style="text-align:center;">?</td></tr><tr><td>f) Verbindet mehrere Geräte innerhalb eines Netzwerks</td><td style="text-align:center;">?</td></tr><tr><td>g) System zur Planung und Verwaltung von Unternehmensressourcen</td><td style="text-align:center;">?</td></tr><tr><td>h) Kontrolle, wer Zugang zu bestimmten Räumen erhält</td><td style="text-align:center;">?</td></tr></tbody></table></div>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung: Zuordnen</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>a) Firewall · b) CRM · c) Router · d) Host · e) Phishing · f) Switch · g) ERP · h) Zutrittskontrolle</p>
+</div></blockquote>
+<hr/>
+<h2 id="3-ip-adresse-vs-mac-adresse">3 IP-Adresse vs. MAC-Adresse<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-ip-adresse-vs-mac-adresse" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote class="callout example" data-callout="example"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einstieg: Ein Paket an Yackie</p></div></div><div class="callout-content">
+<p>Wir wollen ein Paket an unsere beste Freundin Yackie schicken. Sie wohnt in <strong>Köln</strong>, wir in <strong>Regensburg</strong>. Was brauchen wir?<br/>
+→ <strong>Name, Straße, Hausnummer, Ort</strong>, Absender, Briefmarke, Inhalt, Gewicht …</p>
+<p>Genauso brauchen Daten im Netzwerk <strong>Adressen</strong>: eine, um den <strong>Weg durch die Welt</strong> zu finden (IP), und eine, um am Ende <strong>beim richtigen Gerät</strong> anzukommen (MAC).</p>
+</div></blockquote>
+<h3 id="31-gegenüberstellung-prüfungsliebling">3.1 Gegenüberstellung <mark class="text-highlight">(Prüfungsliebling!)</mark><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#31-gegenüberstellung-prüfungsliebling" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Merkmal</th><th><strong>IP-Adresse</strong> (Internet Protocol)</th><th><strong>MAC-Adresse</strong> (Media Access Control)</th></tr></thead><tbody><tr><td><strong>Bedeutung</strong></td><td><strong>logische</strong> Adresse für die weltweite Kommunikation</td><td><strong>physische</strong> Hardware-Adresse des Geräts</td></tr><tr><td><strong>OSI-Schicht</strong></td><td>Vermittlungsschicht (<strong>Schicht 3</strong>)</td><td>Sicherungsschicht (<strong>Schicht 2</strong>)</td></tr><tr><td><strong>Veränderbarkeit</strong></td><td><strong>dynamisch</strong>: ändert sich je nach Standort/Netzwerk</td><td><strong>fest</strong>: vom Hersteller in den Netzwerkchip „eingebrannt”</td></tr><tr><td><strong>Hauptaufgabe</strong></td><td>Daten über verschiedene Netzwerke hinweg <strong>zum Zielnetzwerk leiten</strong> (Routing)</td><td>Daten <strong>innerhalb desselben lokalen Netzwerks</strong> (LAN) <strong>an das richtige Gerät</strong> übergeben</td></tr><tr><td><strong>Vergabe</strong></td><td>durch den Administrator (statisch) oder automatisch per <strong>DHCP</strong></td><td>durch den <strong>Hersteller</strong></td></tr><tr><td><strong>Länge / Format</strong></td><td>IPv4: <strong>32 Bit</strong>, 4 Zahlen (0–255), <strong>dezimal</strong>: <code>192.168.1.1</code> · IPv6: 128 Bit, hexadezimal: <code>2001:db8::1</code></td><td><strong>48 Bit</strong>, 6 Blöcke, <strong>hexadezimal</strong>: <code>00:1A:2B:3C:4D:5E</code></td></tr><tr><td><strong>Wer nutzt sie?</strong></td><td><strong>Router</strong></td><td><strong>Switch</strong></td></tr></tbody></table></div>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Merksatz</p></div></div><div class="callout-content">
+<p><strong>IP = Postanschrift</strong> (ändert sich beim Umzug) · <strong>MAC = Personalausweisnummer</strong> (bleibt immer gleich)<br/>
+Die IP-Adresse bringt das Paket <strong>in die richtige Stadt und Straße</strong>, die MAC-Adresse <strong>an die richtige Wohnungstür</strong>.</p>
+</div></blockquote>
+<h3 id="32-aufbau-der-adressen">3.2 Aufbau der Adressen<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#32-aufbau-der-adressen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>IPv4-Adresse:</strong> <code>192.168.1.30</code></p>
+<ul>
+<li>4 Blöcke (<strong><a href="#oktett" class="internal internal-link alias">Oktette</a></strong>) mit je <strong>8 Bit</strong> → 4 × 8 = <strong>32 Bit</strong></li>
+<li>jeder Block hat einen Wert von <strong>0 bis 255</strong></li>
+<li>Ein Teil der Adresse ist das <strong>Netz</strong> (wie die Straße), der Rest das <strong>Gerät</strong> (wie die Hausnummer). Welcher Teil was ist, sagt die <strong><a href="#subnetzmaske" class="internal internal-link alias">Subnetzmaske</a></strong>, z. B. <code>/24</code> = <code>255.255.255.0</code> → <code>192.168.1.</code> ist das Netz, <code>.30</code> das Gerät.</li>
+</ul>
+<p><strong>MAC-Adresse:</strong> <code>B0:DC:EF:9D:8F:B9</code></p>
+<ul>
+<li>6 Blöcke mit je 8 Bit → <strong>48 Bit</strong>, geschrieben als 12 <strong><a href="#hex" class="internal internal-link alias">Hexadezimal</a></strong>-Ziffern (0–9 und A–F)</li>
+<li>die <strong>ersten 3 Blöcke</strong> (<code>B0:DC:EF</code>) = <strong>Herstellerkennung</strong> (<a href="#oui" class="internal internal-link alias">OUI</a>), die <strong>letzten 3</strong> (<code>9D:8F:B9</code>) = <strong>Gerätenummer</strong></li>
+</ul>
+<blockquote class="callout tip is-collapsible is-collapsed" data-callout="tip" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einfach erklärt: Warum stehen in der MAC Buchstaben?</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>Die MAC-Adresse ist im <strong>Hexadezimalsystem</strong> geschrieben. Das hat 16 Ziffern: 0–9 und dann <strong>A=10, B=11, C=12, D=13, E=14, F=15</strong>. So passen 48 Bit in nur 12 Zeichen, statt in 48 Nullen und Einsen.</p>
+</div></blockquote>
+<h3 id="33-einordnung-im-osi-modell">3.3 Einordnung im OSI-Modell<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#33-einordnung-im-osi-modell" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Das <strong><a href="#osi" class="internal internal-link alias">OSI-Modell</a></strong> teilt Netzwerkkommunikation in <strong>7 Schichten</strong>. Für uns wichtig sind Schicht 2 und 3:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:center;">Schicht</th><th>Name</th><th>Beispiel</th></tr></thead><tbody><tr><td style="text-align:center;">7</td><td>Anwendung</td><td>Browser, E-Mail-Programm</td></tr><tr><td style="text-align:center;">6</td><td>Darstellung</td><td>Verschlüsselung, Zeichensatz</td></tr><tr><td style="text-align:center;">5</td><td>Sitzung</td><td>Verbindung auf- und abbauen</td></tr><tr><td style="text-align:center;">4</td><td>Transport</td><td>TCP, UDP (Ports)</td></tr><tr><td style="text-align:center;"><strong>3</strong></td><td><mark class="text-highlight"><strong>Vermittlung</strong></mark></td><td><mark class="text-highlight"><strong>IP-Adresse</strong>, <strong>Router</strong>, Layer-3-Switch</mark></td></tr><tr><td style="text-align:center;"><strong>2</strong></td><td><mark class="text-highlight"><strong>Sicherung</strong></mark></td><td><mark class="text-highlight"><strong>MAC-Adresse</strong>, <strong>Switch</strong></mark></td></tr><tr><td style="text-align:center;">1</td><td>Bitübertragung</td><td>Kabel, Funk, Stecker</td></tr></tbody></table></div>
+<blockquote class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Übung: IP oder MAC?</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<ol>
+<li>Wird vom Hersteller vergeben. → <strong>MAC</strong></li>
+<li>Ändert sich, wenn ich mit dem Laptop ins Café-WLAN gehe. → <strong>IP</strong></li>
+<li><code>00:1A:2B:3C:4D:5E</code> → <strong>MAC</strong></li>
+<li>Wird vom Router genutzt, um den Weg ins Zielnetz zu finden. → <strong>IP</strong></li>
+<li>Schicht 2 im OSI-Modell. → <strong>MAC</strong></li>
+<li><code>192.168.1.1</code> → <strong>IP</strong></li>
+</ol>
+</div></blockquote>
+<hr/>
+<h2 id="4-netzwerkplan">4 Netzwerkplan<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-netzwerkplan" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote class="callout example" data-callout="example"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lernsituation: Nass &amp; Grau GmbH</p></div></div><div class="callout-content">
+<p>Montagmorgen, 7:10 Uhr. Du bist als Erste/r im Büro und merkst: <strong>Es funktioniert nichts.</strong> Was würdest du dir jetzt von deinem Ausbildungsbetrieb wünschen? → <strong>Einen Netzwerkplan!</strong></p>
+</div></blockquote>
+<h3 id="41-was-ist-ein-netzwerkplan">4.1 Was ist ein Netzwerkplan?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#41-was-ist-ein-netzwerkplan" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Definition</p></div></div><div class="callout-content">
+<p>Ein <strong>Netzwerkplan</strong> ist die <strong>grafische Darstellung eines Netzwerks</strong>.</p>
+</div></blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Bestandteil</th><th>Was ist gemeint?</th><th>Beispiel</th></tr></thead><tbody><tr><td><strong>Geräte</strong></td><td>alle Komponenten im Netz</td><td>Switch, Router, Client</td></tr><tr><td><strong>Verbindungen</strong></td><td>wie die Geräte verbunden sind, <strong>mit welchem Medium</strong></td><td>Kupfer, Glasfaser, WLAN</td></tr><tr><td><strong>Beschriftungen</strong></td><td>woran man ein Gerät eindeutig erkennt</td><td><strong>Name</strong> und <strong>IP-Adresse</strong></td></tr><tr><td><strong>Legende</strong></td><td>Erklärung der Symbole und Linienarten</td><td>„gepunktet = Glasfaser”</td></tr><tr><td><strong>Datum / Version, Ersteller</strong></td><td>wie <strong>aktuell</strong> der Plan ist und wer ihn gemacht hat</td><td>„Stand: 08.12.2026, M. Muster”</td></tr></tbody></table></div>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Eselsbrücke: <strong>G</strong>ute <strong>V</strong>erbindungen <strong>b</strong>rauchen <strong>L</strong>egenden – <strong>d</strong>amals!</p></div></div><div class="callout-content">
+<p><strong>G</strong>eräte · <strong>V</strong>erbindungen · <strong>B</strong>eschriftungen · <strong>L</strong>egende · <strong>D</strong>atum/Version</p>
+</div></blockquote>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Kernaussage von Herrn Wiedemann</p></div></div><div class="callout-content">
+<p>Ein <strong>aktueller und vollständiger</strong> Netzwerkplan (Geräte, Verbindungen, Beschriftung, Legende, Datum) hilft, <strong>Störungen schnell einzugrenzen</strong>, und ist Grundlage für jede <strong>Erweiterung</strong> (z. B. neuer Mitarbeiter Norbert, neue Abteilung Vertrieb).</p>
+</div></blockquote>
+<h3 id="42-so-lese-ich-einen-netzwerkplan-4-schritte">4.2 So lese ich einen Netzwerkplan: 4 Schritte<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#42-so-lese-ich-einen-netzwerkplan-4-schritte" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>Legende lesen</strong>: Was bedeuten die Symbole und Linien?</li>
+<li><strong>Geräte erkennen</strong>: Netzwerkgerät, Client oder Server-Dienst?</li>
+<li><strong>Verbindungen verfolgen</strong>: Welches Medium? Welchen Weg nehmen die Daten?</li>
+<li><strong>Beschriftung prüfen</strong>: Name und IP-Adresse vorhanden, aktuell und vollständig?</li>
+</ol>
+<h3 id="43-der-beispielplan-der-nass--grau-gmbh">4.3 Der Beispielplan der Nass &amp; Grau GmbH<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#43-der-beispielplan-der-nass--grau-gmbh" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><img src="../../wit10c/fu-it/attachments/netzwerkplan-nass-und-grau.png" alt="attachments/Netzwerkplan Nass und Grau.png" width="auto" height="auto"/></p>
+<p><strong>Eckdaten:</strong> Netzwerk <code>192.168.1.0/24</code> · gepunktete Linie = <strong>Glasfaser</strong> · durchgezogene Linie = <strong>Kupfer</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Gerät</th><th>IP-Adresse</th><th>Kategorie</th></tr></thead><tbody><tr><td>Router</td><td>192.168.1.1</td><td>Netzwerkgerät</td></tr><tr><td>Core Switch (Layer 3)</td><td>192.168.1.2</td><td>Netzwerkgerät</td></tr><tr><td>Firewall</td><td>192.168.1.3</td><td>Netzwerkgerät</td></tr><tr><td>Access Point</td><td>192.168.1.5</td><td>Netzwerkgerät</td></tr><tr><td>Switch 1, Switch 2 (Layer 2)</td><td>–</td><td>Netzwerkgerät</td></tr><tr><td>DNS-Server</td><td>192.168.1.20</td><td>Server-Dienst</td></tr><tr><td>DHCP-Server</td><td>192.168.1.21</td><td>Server-Dienst</td></tr><tr><td>Client 1 / 2 / 3</td><td>192.168.1.30 / .31 / .32</td><td>Client</td></tr><tr><td>Tablet</td><td>192.168.1.33</td><td>Client</td></tr><tr><td>Laptop 1 / Laptop 2</td><td>192.168.1.34 / .35</td><td>Client</td></tr></tbody></table></div>
+<h3 id="44-gruppenaufgaben-mit-musterlösungen">4.4 Gruppenaufgaben mit Musterlösungen<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#44-gruppenaufgaben-mit-musterlösungen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="gruppe-1-geräte-und-symbole">Gruppe 1: Geräte und Symbole<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#gruppe-1-geräte-und-symbole" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p><strong>a)</strong> Liste alle Gerätetypen im Plan auf und sortiere sie nach Netzwerkgerät, Client, Übertragungsmedium, Server-Dienst. <strong>b)</strong> Welche Verbindungsmedien sind eingezeichnet? Woran erkennst du sie? <strong>Zusatz:</strong> Wie viele Geräte gibt es insgesamt?</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Gruppe 1</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p><strong>a)</strong></p>
+<ul>
+<li><strong>Netzwerkgeräte:</strong> Router, Firewall, Core Switch (Layer 3), Switch 1 und Switch 2 (Layer 2), Access Point</li>
+<li><strong>Clients:</strong> Client 1, 2, 3 (PCs), Laptop 1, Laptop 2, Tablet</li>
+<li><strong>Server-Dienste:</strong> DNS-Server, DHCP-Server</li>
+<li><strong>Übertragungsmedien:</strong> Kupfer, Glasfaser</li>
+<li>Das <strong>Internet</strong> (Wolke) ist das externe Netz (<a href="#wan" class="internal internal-link alias">WAN</a>), kein Gerät.</li>
+</ul>
+<p><strong>b)</strong> Kupfer = <strong>durchgezogene</strong> Linie, Glasfaser = <strong>gepunktete</strong> Linie. Erkennbar an der <strong>Legende</strong> links unten.</p>
+<p><strong>Zusatz:</strong> 6 Netzwerkgeräte (Router, Firewall, 3 Switches, Access Point) + 6 Clients + 2 Server = <strong>14 Geräte</strong> (ohne Internet-Wolke).</p>
+</div></blockquote>
+<h4 id="gruppe-2-verbindungen">Gruppe 2: Verbindungen<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#gruppe-2-verbindungen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p><img src="../../wit10c/fu-it/attachments/netzwerkplan-defekt.png" alt="attachments/Netzwerkplan-defekt.png" width="auto" height="auto"/></p>
+<p><strong>a)</strong> Die Leitung zwischen Core Switch und Switch 2 fällt aus (rotes X). Was kannst du tun? <strong>b)</strong> Würde sich eine Verbindung zwischen Switch 1 und Switch 2 lohnen? Zu welchen Problemen könnte das führen?</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Gruppe 2</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p><strong>a)</strong> <strong>Folge:</strong> Switch 2 mit Client 1, 2, 3 ist vom Netz getrennt.</p>
+<ul>
+<li><strong>kurzfristig:</strong> Kabel und Stecker prüfen, Ersatzkabel (<a href="#patchkabel" class="internal internal-link alias">Patchkabel</a>) verwenden, Port prüfen</li>
+<li><strong>dauerhaft:</strong> <strong><a href="#redundanz" class="internal internal-link alias">Redundanz</a></strong> schaffen, also eine zweite Leitung bzw. Ersatzverbindung zum Core Switch (z. B. über Switch 1), möglichst auf einem anderen Kabelweg</li>
+</ul>
+<p><strong>b)</strong> <strong>Vorteil:</strong> Ausfallsicherheit, es gäbe einen <strong>zweiten Weg</strong>.<br/>
+<strong>Problem:</strong> Es entsteht eine <strong>Schleife</strong> (<a href="#loop" class="internal internal-link alias">Loop</a>): Core Switch → Switch 1 → Switch 2 → Core Switch. Folge: <strong><a href="#broadcaststurm" class="internal internal-link alias">Broadcast-Sturm</a></strong>, das Netz wird überlastet.<br/>
+<strong>Lösung:</strong> Das <strong><a href="#stp" class="internal internal-link alias">Spanning Tree Protocol (STP)</a></strong> schaltet eine Leitung logisch ab und aktiviert sie nur bei einem Ausfall (nur als Fachbegriff nennen).</p>
+<p><strong>Zusatz (Medium):</strong> <strong>Glasfaser</strong>, weil die anderen Switch-Verbindungen auch Glasfaser sind (hohe Bandbreite, große Entfernung, störunempfindlich). Kupfer geht als Ersatz, wenn die Strecke kurz ist.</p>
+</div></blockquote>
+<h4 id="gruppe-3-störungsdetektive-schlüsselaufgabe">Gruppe 3: Störungsdetektive (Schlüsselaufgabe!)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#gruppe-3-störungsdetektive-schlüsselaufgabe" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p><strong>a)</strong> Was passiert, wenn <strong>Switch 2</strong>, <strong>Switch 1</strong> oder der <strong>Core Switch</strong> ausfällt? <strong>b)</strong> Finde die Fehler im Plan unten. <strong>Zusatz:</strong> Was passiert, wenn der <strong>Router</strong> ausfällt?</p>
+<p><img src="../../wit10c/fu-it/attachments/netzwerkplan.png" alt="attachments/Netzwerkplan.png" width="auto" height="auto"/></p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Gruppe 3</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p><strong>a)</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Ausfall</th><th>Betroffen</th><th>Folge</th></tr></thead><tbody><tr><td><strong>Switch 2</strong></td><td>Client 1, 2, 3</td><td>3 Arbeitsplätze ohne Netz; Server, WLAN-Geräte und Internet gehen weiter</td></tr><tr><td><strong>Switch 1</strong></td><td>DNS-Server und DHCP-Server</td><td><strong>keine Namensauflösung</strong> (Webseiten per Name nicht erreichbar), <strong>neue Geräte bekommen keine IP-Adresse</strong>; Clients sind aber noch verbunden</td></tr><tr><td><strong>Core Switch</strong></td><td><strong>alle</strong> Geräte und der Zugang zu Router/Internet</td><td>„<strong>Es funktioniert nichts mehr!</strong>” → der Core Switch ist ein <strong><a href="#spof" class="internal internal-link alias">Single Point of Failure</a></strong></td></tr><tr><td><strong>Router</strong> (Zusatz)</td><td>Zugang zum Internet</td><td>das <strong>LAN funktioniert weiter</strong> (Geräte erreichen sich untereinander), aber <strong>kein Internet</strong></td></tr></tbody></table></div>
+<p><strong>b) Fehler im Plan:</strong></p>
+<ol>
+<li>IP-Adresse des Tablets <strong>„1921.168.1.33”</strong> ist ein Tippfehler (richtig: 192.168.1.33; eine Zahl darf höchstens 255 sein).</li>
+<li>Die Netzadresse <strong>192.168.1.0/24</strong> steht beim <strong>Internet</strong>-Symbol, gehört aber zum <strong>internen Netz</strong> (LAN).</li>
+<li>Die <strong>WLAN-Verbindung</strong> zwischen Access Point und Laptops/Tablet ist <strong>nicht eingezeichnet</strong> und nicht in der Legende erklärt.</li>
+<li>Die <strong>Firewall</strong> hat <strong>keine Beschriftung</strong> (Name, IP-Adresse).</li>
+<li>Weitere mögliche Antworten: kein <strong>Datum/Version</strong> und kein <strong>Ersteller</strong>. Außerdem ist in dieser Version die <strong>Legende vertauscht</strong> (laut Folie und Lösung: gepunktet = Glasfaser, durchgezogen = Kupfer).</li>
+</ol>
+</div></blockquote>
+<h4 id="gruppe-4-datenfluss-und-sicherheit">Gruppe 4: Datenfluss und Sicherheit<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#gruppe-4-datenfluss-und-sicherheit" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p><strong>a)</strong> Verfolge den Weg eines Datenpakets von <strong>Client 1</strong> zum <strong>DNS-Server</strong> und dann <strong>ins Internet</strong>. Nenne ein Beispiel, wann dieser Weg genommen wird. <strong>b)</strong> Welche Geräte dürfen nicht ausfallen? <strong>Zusatz:</strong> Weg von <strong>Laptop 1</strong> zum <strong>DHCP-Server</strong>?</p>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart LR\n    C1[Client 1] --> S2[Switch 2] --> CS[Core Switch] --> S1[Switch 1] --> DNS[DNS-Server]\n    CS --> R[Router] --> FW[Firewall] --> I((Internet))&quot;">flowchart LR
+    C1[Client 1] --> S2[Switch 2] --> CS[Core Switch] --> S1[Switch 1] --> DNS[DNS-Server]
+    CS --> R[Router] --> FW[Firewall] --> I((Internet))
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Gruppe 4</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p><strong>a)</strong></p>
+<ul>
+<li><strong>Zum DNS-Server:</strong> Client 1 → Switch 2 → Core Switch → Switch 1 → DNS-Server</li>
+<li><strong>Ins Internet:</strong> Client 1 → Switch 2 → Core Switch → Router → Firewall → Internet</li>
+<li><strong>Beispiel:</strong> Aufruf einer Webseite (z. B. <code>youtube.com</code>). Der Client fragt zuerst den <strong>DNS-Server</strong> nach der IP-Adresse zum Namen, dann wird die Seite über Router und Firewall im Internet geladen.</li>
+</ul>
+<p><strong>b)</strong> <strong>Core Switch, Router und Firewall</strong> (zentrale Knoten, ohne sie keine Verbindung zu den Geräten bzw. ins Internet) sowie <strong>DNS- und DHCP-Server</strong> (ohne sie keine Namensauflösung und keine IP-Vergabe).</p>
+<p><strong>Zusatz:</strong> Laptop 1 → (<strong>WLAN</strong>) → Access Point → Core Switch → Switch 1 → DHCP-Server. Zusätzliche Verbindungsart: <strong>WLAN</strong> (drahtlos).</p>
+</div></blockquote>
+<h3 id="45-schwachstellen-erkennen">4.5 Schwachstellen erkennen<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#45-schwachstellen-erkennen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Darauf achten, wenn du einen Plan prüfst</p></div></div><div class="callout-content">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Schwachstelle</th><th>Erkennungszeichen im Plan</th><th>Abhilfe</th></tr></thead><tbody><tr><td><strong>Single Point of Failure</strong></td><td>alle Wege laufen über <strong>ein</strong> Gerät (z. B. Core Switch)</td><td>Redundanz: zweites Gerät oder zweite Leitung</td></tr><tr><td><strong>fehlende Redundanz</strong></td><td>ein Switch hängt nur an <strong>einer</strong> Leitung</td><td>Ersatzleitung, möglichst anderer Kabelweg</td></tr><tr><td><strong>Schleife (Loop)</strong></td><td>Switches im <strong>Kreis</strong> verbunden</td><td>Spanning Tree Protocol (STP)</td></tr><tr><td><strong>wichtige Server an einem Switch</strong></td><td>DNS und DHCP hängen am selben Switch</td><td>Server verteilen bzw. absichern</td></tr><tr><td><strong>fehlerhafte / fehlende Beschriftung</strong></td><td>Tippfehler in IPs, Gerät ohne Name/IP</td><td>Plan korrigieren und aktuell halten</td></tr><tr><td><strong>fehlende Sicherheit</strong></td><td>kein Firewall zwischen Router und Internet</td><td>Firewall einplanen</td></tr></tbody></table></div>
+</div></blockquote>
+<h3 id="46-was-gehört-in-einen-guten-netzwerkplan">4.6 Was gehört in einen guten Netzwerkplan?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#46-was-gehört-in-einen-guten-netzwerkplan" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul class="contains-task-list">
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> alle <strong>Geräte</strong> mit <strong>Namen</strong> (Bezeichnung)</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> <strong>IP-Adresse</strong> an jedem Gerät</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> alle <strong>Verbindungen</strong> mit <strong>Medium</strong> (auch WLAN!)</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> <strong>Legende</strong> für Symbole und Linienarten</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> <strong>Netzadresse</strong> mit Subnetzmaske, z. B. <code>192.168.200.64/26</code> (am internen Netz, nicht am Internet)</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> <strong>Datum / Version</strong> (Aktualität) und <strong>Ersteller</strong></li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> einheitliche, <strong>aussagekräftige Symbole</strong></li>
+</ul>
+<p><strong>Warum aktuell?</strong> Nur ein aktueller und vollständiger Plan hilft bei <strong>Störungen</strong> (Fehler schnell finden, Auswirkungen abschätzen) und <strong>Erweiterungen</strong> (wo ist noch Platz, welche IP ist frei?).</p>
+<h3 id="47-selbst-zeichnen-die-neue-abteilung-vertrieb">4.7 Selbst zeichnen: Die neue Abteilung „Vertrieb”<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#47-selbst-zeichnen-die-neue-abteilung-vertrieb" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout example" data-callout="example"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Auftrag von Herrn Bachmeister</p></div></div><div class="callout-content">
+<p>Die neue Abteilung <strong>Vertrieb</strong> bekommt: <strong>5 kabelgebundene Clients</strong>, <strong>3 WLAN-Laptops</strong>, <strong>1 Fileserver</strong>. Dazu kommen ein <strong>Switch</strong> (für die Kabel), ein <strong>Access Point</strong> (für die Laptops) und der vorhandene <strong>Router</strong>.<br/>
+Reservierter Netzbereich: <strong><code>192.168.200.64/26</code></strong>. Das <strong>Gateway</strong> (Router-Schnittstelle zum Vertriebsnetz) bekommt die <strong>erste nutzbare IP-Adresse</strong>. Zeichnen mit draw.io oder Filius.</p>
+</div></blockquote>
+<h4 id="was-bedeutet-26-nur-so-viel-wie-du-zum-zeichnen-brauchst">Was bedeutet <code>/26</code>? (nur so viel, wie du zum Zeichnen brauchst)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#was-bedeutet-26-nur-so-viel-wie-du-zum-zeichnen-brauchst" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>Eine IPv4-Adresse hat <strong>32 Bit</strong>. <code>/26</code> heißt: <strong>26 Bit</strong> gehören zum <strong>Netz</strong>, die übrigen <strong>6 Bit</strong> zu den <strong>Geräten</strong>.</li>
+<li>6 Bit ergeben <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">64</span></span></span></span> Adressen.</li>
+<li>Davon fallen <strong>2 weg</strong>: die <strong>erste</strong> ist die <strong><a href="#netzid" class="internal internal-link alias">Netz-ID</a></strong>, die <strong>letzte</strong> die <strong><a href="#broadcast" class="internal internal-link alias">Broadcast-Adresse</a></strong>. → <strong>62 nutzbare Adressen</strong>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Was</th><th>Adresse</th></tr></thead><tbody><tr><td>Netz-ID (nicht vergeben)</td><td>192.168.200.<strong>64</strong></td></tr><tr><td><strong>erste nutzbare</strong> → <mark class="text-highlight">Gateway (Router)</mark></td><td>192.168.200.<strong>65</strong></td></tr><tr><td>letzte nutzbare</td><td>192.168.200.<strong>126</strong></td></tr><tr><td>Broadcast (nicht vergeben)</td><td>192.168.200.<strong>127</strong></td></tr><tr><td>Subnetzmaske</td><td>255.255.255.<strong>192</strong></td></tr></tbody></table></div>
+<blockquote class="callout tip is-collapsible is-collapsed" data-callout="tip" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einfach erklärt: Netz-ID und Broadcast</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>Stell dir das Netz als <strong>Straße mit 64 Hausnummern</strong> vor (64 bis 127).</p>
+<ul>
+<li>Die <strong>erste Nummer (64)</strong> ist das <strong>Straßenschild</strong>: Sie steht für die ganze Straße, da wohnt niemand.</li>
+<li>Die <strong>letzte Nummer (127)</strong> ist der <strong>Lautsprecher</strong> der Straße: Wer an sie schickt, erreicht <strong>alle</strong> Häuser gleichzeitig.</li>
+<li>Dazwischen (<strong>65 bis 126</strong>) sind die <strong>Wohnhäuser</strong> für die Geräte.</li>
+</ul>
+</div></blockquote>
+<h4 id="möglicher-ip-plan-und-lösung">Möglicher IP-Plan und Lösung<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#möglicher-ip-plan-und-lösung" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Gerät</th><th>IP-Adresse</th></tr></thead><tbody><tr><td>Router (Gateway)</td><td>192.168.200.65</td></tr><tr><td>Fileserver</td><td>192.168.200.70</td></tr><tr><td>Client 1 – 5</td><td>192.168.200.71 – .75</td></tr><tr><td>Laptop 1 – 3</td><td>192.168.200.76 – .78</td></tr><tr><td>Access Point</td><td>192.168.200.126</td></tr></tbody></table></div>
+<p><img src="../../wit10c/fu-it/attachments/netzwerkplan-vertrieb-loesung.jpg" alt="attachments/Netzwerkplan Vertrieb Loesung.jpg" width="auto" height="auto"/></p>
+<blockquote class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Was könnte man an der Musterlösung noch verbessern?</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<ul>
+<li><strong>Legende</strong> fehlt (welche Linie ist welches Medium?).</li>
+<li><strong>WLAN-Verbindung</strong> zu den Laptops ist nicht eingezeichnet.</li>
+<li><strong>Netzadresse</strong> <code>192.168.200.64/26</code> sollte am Vertriebsnetz stehen.</li>
+<li>Der <strong>Switch</strong> hat keine Beschriftung (Name/IP).</li>
+<li><strong>Datum / Version</strong> und <strong>Ersteller</strong> fehlen.</li>
+</ul>
+</div></blockquote>
+<hr/>
+<h2 id="5-vpn--virtual-private-network">5 VPN – Virtual Private Network<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-vpn--virtual-private-network" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote class="callout example" data-callout="example"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einstieg: Mia im Café-WLAN</p></div></div><div class="callout-content">
+<p><strong>Mia</strong> ist Auszubildende bei der <strong>TechNova GmbH</strong>. Sie arbeitet im Café an ihrem Laptop und verbindet sich mit dem <strong>offenen WLAN</strong>. Sie ruft die <strong>Kundenliste</strong> (Namen, Adressen, IBAN) vom Firmenserver ab und meldet sich mit ihrem <strong>Passwort</strong> an. Am Nachbartisch sitzt eine Person und <strong>beobachtet den Datenverkehr</strong> im WLAN.</p>
+</div></blockquote>
+<blockquote class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Partnerarbeit: Welche Daten sind in Gefahr? Wer kann mitlesen? Was hilft?</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<ol>
+<li><strong>In Gefahr:</strong> die Kundendaten (Namen, Adressen, IBAN), Mias <strong>Passwort</strong>, weitere Firmendaten</li>
+<li><strong>Wer und wie:</strong> jeder im selben offenen WLAN, z. B. der Angreifer am Nachbartisch als <strong><a href="#mitm" class="internal internal-link alias">Man-in-the-Middle</a></strong>: Die Daten gehen <strong>im Klartext</strong> durch WLAN und Internet und können <strong>mitgelesen oder verändert</strong> werden.</li>
+<li><strong>Lösung:</strong> Die TechNova GmbH stellt ein <strong>VPN</strong> bereit. Mias Daten laufen dann durch einen <strong>verschlüsselten Tunnel</strong> zur Firma.</li>
+</ol>
+</div></blockquote>
+<p><img src="../../wit10c/fu-it/attachments/vpn-problem-klartext.png" alt="attachments/VPN Problem Klartext.png" width="auto" height="auto"/></p>
+<h3 id="51-was-ist-ein-vpn">5.1 Was ist ein VPN?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#51-was-ist-ein-vpn" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Definition</p></div></div><div class="callout-content">
+<p><strong>VPN (Virtual Private Network)</strong> = ein <strong>virtuelles, privates Netz</strong>, das über ein <strong>unsicheres Netz</strong> (z. B. das Internet) aufgebaut wird. Die Daten laufen durch einen <strong>verschlüsselten <a href="#tunnel" class="internal internal-link alias">Tunnel</a></strong>.</p>
+</div></blockquote>
+<h3 id="52-die-drei-schutzziele-stoffsammlung">5.2 Die drei Schutzziele <mark class="text-highlight">(Stoffsammlung!)</mark><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#52-die-drei-schutzziele-stoffsammlung" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Schutzziel</th><th>Bedeutung</th><th>Wie erreicht?</th></tr></thead><tbody><tr><td><strong>Vertraulichkeit</strong></td><td>Daten sind für <strong>Unbefugte nicht lesbar</strong></td><td><strong><a href="#verschluesselung" class="internal internal-link alias">Verschlüsselung</a></strong></td></tr><tr><td><strong>Integrität</strong></td><td>Daten werden unterwegs <strong>nicht verändert</strong></td><td><strong><a href="#hash" class="internal internal-link alias">Prüfsummen (Hash)</a></strong></td></tr><tr><td><strong>Authentizität</strong></td><td>die <strong>Gegenstelle ist wirklich die richtige</strong></td><td><strong><a href="#authentifizierung" class="internal internal-link alias">Authentifizierung</a></strong> (Passwort, Zertifikat, 2FA)</td></tr></tbody></table></div>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Eselsbrücke: <strong>V-I-A</strong> – „VIA Tunnel&quot;</p></div></div><div class="callout-content">
+<p><strong>V</strong>ertraulichkeit → keiner <strong>liest</strong> mit · <strong>I</strong>ntegrität → keiner <strong>ändert</strong> was · <strong>A</strong>uthentizität → keiner <strong>gibt sich als jemand anderes aus</strong></p>
+</div></blockquote>
+<blockquote class="callout tip is-collapsible is-collapsed" data-callout="tip" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einfach erklärt: Die Schutzziele als Brief</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<ul>
+<li><strong>Vertraulichkeit</strong> = Der Brief ist in <strong>Geheimschrift</strong>: Wer ihn abfängt, kann ihn nicht lesen.</li>
+<li><strong>Integrität</strong> = Der Umschlag hat ein <strong>Siegel</strong>: Wurde er geöffnet und etwas geändert, sieht man es sofort.</li>
+<li><strong>Authentizität</strong> = Der Brief hat eine <strong>echte Unterschrift</strong>: Du weißt sicher, dass er wirklich von deiner Firma kommt.</li>
+</ul>
+</div></blockquote>
+<h3 id="53-funktionsweise-so-entsteht-der-tunnel">5.3 Funktionsweise: So entsteht der Tunnel<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#53-funktionsweise-so-entsteht-der-tunnel" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>Verbindungsaufbau:</strong> Der <a href="#vpnclient" class="internal internal-link alias">VPN-Client</a> (oder ein Gateway) fragt die Gegenstelle an.</li>
+<li><strong>Authentifizierung:</strong> Passwort, <a href="#zertifikat" class="internal internal-link alias">Zertifikat</a> oder <a href="#2fa" class="internal internal-link alias">2FA</a> beweisen die Identität.</li>
+<li><strong>Schlüsselaustausch:</strong> Beide Seiten einigen sich auf einen gemeinsamen <strong>Schlüssel</strong>.</li>
+<li><strong>Datenübertragung:</strong> Pakete werden <strong>verschlüsselt</strong> und <strong>gekapselt</strong> durch den Tunnel gesendet.</li>
+</ol>
+<p><strong><a href="#kapselung" class="internal internal-link alias">Kapselung</a> (Tunneling):</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Original-Paket</th><th>IP-Header</th><th>Daten</th></tr></thead><tbody><tr><td><strong>VPN-Paket im Internet</strong></td><td><strong>neuer IP-Header</strong> (Gateway → Gateway)</td><td>🔒 verschlüsselt: <strong>alter Header + Daten</strong></td></tr></tbody></table></div>
+<p>→ Ein Angreifer sieht nur <strong>Absender und Ziel der Gateways</strong>, aber <strong>nicht den Inhalt</strong>.</p>
+<blockquote class="callout tip is-collapsible is-collapsed" data-callout="tip" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einfach erklärt: Kapselung</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>Du steckst deinen Brief (das Original-Paket) in einen <strong>Tresor</strong> (Verschlüsselung) und klebst einen <strong>neuen Adressaufkleber</strong> drauf: „von Mias Laptop an das Firmen-Gateway”. Die Post sieht nur diesen Aufkleber. Erst das Gateway öffnet den Tresor und schickt den Brief an den richtigen Empfänger im Firmennetz weiter.</p>
+</div></blockquote>
+<h3 id="54-die-drei-vpn-arten-stoffsammlung-auch-an-bildern-erkennen">5.4 Die drei VPN-Arten <mark class="text-highlight">(Stoffsammlung: auch an Bildern erkennen!)</mark><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#54-die-drei-vpn-arten-stoffsammlung-auch-an-bildern-erkennen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>VPN-Art</th><th>Wer ↔ wer?</th><th>auch genannt</th><th>Wo endet der Tunnel?</th><th>VPN-Software auf dem Endgerät?</th><th>typischer Einsatz</th></tr></thead><tbody><tr><td><strong>Remote-Access-VPN</strong></td><td><strong>Gerät ↔ Netz</strong></td><td>Client-to-Site</td><td>am <strong>VPN-Gateway</strong> der Firma</td><td><strong>ja</strong> (VPN-Client)</td><td><strong>Homeoffice, Außendienst</strong>, Zug, Hotel</td></tr><tr><td><strong>Site-to-Site-VPN</strong></td><td><strong>Netz ↔ Netz</strong></td><td>LAN-to-LAN</td><td>an den <strong>VPN-Gateways</strong> beider Standorte</td><td><strong>nein</strong></td><td><strong>Filialen, Standorte</strong> verbinden (meist <strong>dauerhaft</strong>)</td></tr><tr><td><strong>End-to-End-VPN</strong></td><td><strong>Gerät ↔ Gerät</strong></td><td>Host-to-Host</td><td><strong>direkt an den Endgeräten</strong></td><td><strong>ja, auf beiden</strong> Geräten</td><td><strong>Admin-Zugriff</strong>, Server ↔ Server</td></tr></tbody></table></div>
+<h4 id="remote-access-vpn-gerät--netz">Remote-Access-VPN (Gerät ↔ Netz)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#remote-access-vpn-gerät--netz" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p><img src="../../wit10c/fu-it/attachments/vpn-remote-access.png" alt="attachments/VPN Remote-Access.png" width="auto" height="auto"/></p>
+<p>Ein <strong>einzelnes Gerät</strong> (z. B. Laptop) verbindet sich mit dem <strong>Netz einer Firma</strong>. Auf dem Gerät läuft ein <strong>VPN-Client</strong>, der den Tunnel zum <strong><a href="#vpngateway" class="internal internal-link alias">VPN-Gateway</a></strong> am Rand des Firmennetzes aufbaut. Nach der Authentifizierung (z. B. Benutzername, Passwort, 2FA) arbeitet man, <strong>als wäre man im Büro</strong>. Die Verbindung wird <strong>bei Bedarf</strong> aufgebaut.</p>
+<h4 id="site-to-site-vpn-netz--netz">Site-to-Site-VPN (Netz ↔ Netz)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#site-to-site-vpn-netz--netz" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p><img src="../../wit10c/fu-it/attachments/vpn-site-to-site.png" alt="attachments/VPN Site-to-Site.png" width="auto" height="auto"/></p>
+<p>Verbindet <strong>zwei Netze</strong>, z. B. <strong>Zentrale und Filiale</strong>. Die <strong>VPN-Gateways</strong> (Router oder Firewalls) beider Standorte bauen den Tunnel auf, <strong>meist dauerhaft</strong>, und weisen sich gegenseitig aus (z. B. mit <strong>Zertifikaten</strong>). Auf den Endgeräten ist <strong>keine VPN-Software</strong> nötig, die Mitarbeitenden <strong>merken vom Tunnel nichts</strong>.</p>
+<h4 id="end-to-end-vpn-gerät--gerät">End-to-End-VPN (Gerät ↔ Gerät)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#end-to-end-vpn-gerät--gerät" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p><img src="../../wit10c/fu-it/attachments/vpn-end-to-end.png" alt="attachments/VPN End-to-End.png" width="auto" height="auto"/></p>
+<p>Verbindet <strong>zwei Endgeräte direkt</strong>, z. B. Admin-Laptop und Server. Auf <strong>beiden</strong> läuft VPN-Software, beide authentifizieren sich gegenseitig. Der Tunnel besteht auf dem <strong>gesamten Weg</strong>, <strong>auch innerhalb der Firmennetze</strong>. Router auf dem Weg leiten nur verschlüsselte Daten weiter.</p>
+<h4 id="so-erkennst-du-die-vpn-art-auf-einem-bild">So erkennst du die VPN-Art auf einem Bild<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#so-erkennst-du-die-vpn-art-auf-einem-bild" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TD\n    Q{Wie viele VPN-Gateways&lt;br>sind eingezeichnet?}\n    Q -- \&quot;2 Gateways&lt;br>(Netz an beiden Enden)\&quot; --> S[Site-to-Site-VPN]\n    Q -- \&quot;1 Gateway&lt;br>(einzelnes Gerät ↔ Firmennetz)\&quot; --> R[Remote-Access-VPN]\n    Q -- \&quot;kein Gateway&lt;br>(Tunnel geht durch die Router&lt;br>bis zu den Endgeräten)\&quot; --> E[End-to-End-VPN]&quot;">flowchart TD
+    Q{Wie viele VPN-Gateways&lt;br>sind eingezeichnet?}
+    Q -- &quot;2 Gateways&lt;br>(Netz an beiden Enden)&quot; --> S[Site-to-Site-VPN]
+    Q -- &quot;1 Gateway&lt;br>(einzelnes Gerät ↔ Firmennetz)&quot; --> R[Remote-Access-VPN]
+    Q -- &quot;kein Gateway&lt;br>(Tunnel geht durch die Router&lt;br>bis zu den Endgeräten)&quot; --> E[End-to-End-VPN]
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Bild-Merkmale auf einen Blick</p></div></div><div class="callout-content">
+<ul>
+<li><strong>Remote-Access:</strong> links <strong>ein Laptop</strong> („VPN-Client”), rechts ein <strong>Kasten Firmennetz</strong>; Tunnel endet an <strong>einem</strong> VPN-Gateway.</li>
+<li><strong>Site-to-Site:</strong> links <strong>und</strong> rechts je ein <strong>Kasten mit mehreren Geräten</strong> (Standort A / B); Tunnel <strong>zwischen zwei</strong> VPN-Gateways.</li>
+<li><strong>End-to-End:</strong> links ein <strong>Gerät</strong>, rechts ein <strong>Gerät/Server</strong>, beide mit „VPN-Software”; der Tunnel geht <strong>durch die Router hindurch</strong> bis an die Geräte.</li>
+</ul>
+</div></blockquote>
+<h3 id="55-wichtige-fachbegriffe-zum-vpn">5.5 Wichtige Fachbegriffe zum VPN<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#55-wichtige-fachbegriffe-zum-vpn" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Begriff</th><th>Erklärung</th></tr></thead><tbody><tr><td><strong>VPN-Client</strong></td><td><strong>Software auf dem Endgerät</strong>, baut den Tunnel auf</td></tr><tr><td><strong>VPN-Gateway</strong></td><td><strong>Gegenstelle</strong> am Rand des <strong>Firmennetzes</strong> (Router, Firewall, Server), nimmt den Tunnel an</td></tr><tr><td><strong>Tunnel</strong></td><td><strong>geschützte Verbindung</strong> durch ein unsicheres Netz</td></tr><tr><td><strong>Verschlüsselung</strong></td><td>macht Daten <strong>ohne Schlüssel unlesbar</strong></td></tr><tr><td><strong>Authentifizierung</strong></td><td><strong>Nachweis der Identität</strong> (Passwort, Zertifikat, 2FA)</td></tr><tr><td><strong>Kapselung</strong></td><td>ein Datenpaket wird <strong>in ein neues Paket verpackt</strong></td></tr></tbody></table></div>
+<h3 id="56-aufgaben-vom-arbeitsblatt">5.6 Aufgaben vom Arbeitsblatt<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#56-aufgaben-vom-arbeitsblatt" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="aufgabe-1-praxisfälle-zuordnen">Aufgabe 1: Praxisfälle zuordnen<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#aufgabe-1-praxisfälle-zuordnen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Ordne zu: <strong>R</strong> = Remote-Access, <strong>S</strong> = Site-to-Site, <strong>E</strong> = End-to-End.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:center;">Fall</th><th>Beschreibung</th><th style="text-align:center;">R/S/E</th></tr></thead><tbody><tr><td style="text-align:center;">A</td><td>Mia arbeitet im Homeoffice und ruft mit ihrem Laptop Dateien vom Firmenserver ab.</td><td style="text-align:center;">?</td></tr><tr><td style="text-align:center;">B</td><td>Die TechNova GmbH verbindet ihre Filiale dauerhaft mit der Zentrale. Alle Rechner nutzen ein gemeinsames Netz.</td><td style="text-align:center;">?</td></tr><tr><td style="text-align:center;">C</td><td>Ein Administrator sichert Daten von einem Server direkt auf einen zweiten Server. Nur diese beiden bauen den Tunnel auf.</td><td style="text-align:center;">?</td></tr><tr><td style="text-align:center;">D</td><td>Ein Außendienstmitarbeiter nutzt im Hotel-WLAN einen VPN-Client, um Kundendaten im Firmennetz zu prüfen.</td><td style="text-align:center;">?</td></tr><tr><td style="text-align:center;">E</td><td>Eine Bank verbindet zwei Rechenzentren. Die Firewalls bauen den Tunnel auf, die Mitarbeitenden merken nichts.</td><td style="text-align:center;">?</td></tr><tr><td style="text-align:center;">F</td><td>Ein Entwickler verschlüsselt die Verbindung zwischen seinem Laptop und einem einzelnen Testserver in der Cloud.</td><td style="text-align:center;">?</td></tr></tbody></table></div>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Aufgabe 1</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:center;">Fall</th><th style="text-align:center;">VPN-Art</th><th>Fachwort zur Begründung</th></tr></thead><tbody><tr><td style="text-align:center;">A</td><td style="text-align:center;"><strong>R</strong></td><td>Homeoffice, VPN-Client, Gerät ↔ Netz</td></tr><tr><td style="text-align:center;">B</td><td style="text-align:center;"><strong>S</strong></td><td>Standorte, dauerhaft, Netz ↔ Netz</td></tr><tr><td style="text-align:center;">C</td><td style="text-align:center;"><strong>E</strong></td><td>Host-to-Host, Gerät ↔ Gerät</td></tr><tr><td style="text-align:center;">D</td><td style="text-align:center;"><strong>R</strong></td><td>VPN-Client, Außendienst</td></tr><tr><td style="text-align:center;">E</td><td style="text-align:center;"><strong>S</strong></td><td>VPN-Gateways (Firewalls), keine Software auf Endgeräten</td></tr><tr><td style="text-align:center;">F</td><td style="text-align:center;"><strong>E</strong></td><td>Gerät ↔ einzelner Server, Host-to-Host</td></tr></tbody></table></div>
+</div></blockquote>
+<h4 id="aufgabe-2-skizze-beschriften">Aufgabe 2: Skizze beschriften<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#aufgabe-2-skizze-beschriften" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p><img src="../../wit10c/fu-it/attachments/vpn-skizze-aufgabe-2.png" alt="attachments/VPN Skizze Aufgabe 2.png" width="auto" height="auto"/></p>
+<p>Welche Nummer gehört zu: Firmennetz · Tunnel · VPN-Client · Internet (unsicheres Netz) · VPN-Gateway?</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Aufgabe 2</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p><strong>1</strong> = VPN-Client · <strong>2</strong> = Tunnel · <strong>3</strong> = Internet (unsicheres Netz) · <strong>4</strong> = VPN-Gateway · <strong>5</strong> = Firmennetz<br/>
+(Die Skizze zeigt ein <strong>Remote-Access-VPN</strong>.)</p>
+</div></blockquote>
+<h4 id="aufgabe-3-merkmale-zuordnen">Aufgabe 3: Merkmale zuordnen<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#aufgabe-3-merkmale-zuordnen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:center;">Nr.</th><th>Aussage</th><th style="text-align:center;">R/S/E</th></tr></thead><tbody><tr><td style="text-align:center;">1</td><td>Der Tunnel wird zwischen zwei VPN-Gateways (z. B. Firewalls) aufgebaut.</td><td style="text-align:center;">?</td></tr><tr><td style="text-align:center;">2</td><td>Auf dem Endgerät muss ein VPN-Client installiert sein. Der Tunnel endet am Gateway der Firma.</td><td style="text-align:center;">?</td></tr><tr><td style="text-align:center;">3</td><td>Die Verbindung ist auf dem gesamten Weg zwischen den beiden Endgeräten verschlüsselt.</td><td style="text-align:center;">?</td></tr><tr><td style="text-align:center;">4</td><td>Die Verbindung ist meist dauerhaft aktiv. Die Mitarbeitenden müssen nichts einrichten.</td><td style="text-align:center;">?</td></tr><tr><td style="text-align:center;">5</td><td>Typischer Einsatz: Homeoffice und Außendienst.</td><td style="text-align:center;">?</td></tr><tr><td style="text-align:center;">6</td><td>Ein einzelnes Gerät verbindet sich direkt mit einem einzelnen Server (Host-to-Host).</td><td style="text-align:center;">?</td></tr></tbody></table></div>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Aufgabe 3</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>1 <strong>S</strong> · 2 <strong>R</strong> · 3 <strong>E</strong> · 4 <strong>S</strong> · 5 <strong>R</strong> · 6 <strong>E</strong></p>
+</div></blockquote>
+<h4 id="aufgabe-4-fachbegriffe-zuordnen">Aufgabe 4: Fachbegriffe zuordnen<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#aufgabe-4-fachbegriffe-zuordnen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>1 VPN-Client · 2 VPN-Gateway · 3 Tunnel · 4 Verschlüsselung · 5 Authentifizierung</p>
+<p>A Nachweis der Identität (Passwort, Zertifikat, 2FA) · B Gegenstelle am Rand des Firmennetzes, die den Tunnel annimmt · C Software auf dem Endgerät, die den Tunnel aufbaut · D macht Daten ohne passenden Schlüssel unlesbar · E geschützte Verbindung durch ein unsicheres Netz</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Aufgabe 4</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>1 – <strong>C</strong> · 2 – <strong>B</strong> · 3 – <strong>E</strong> · 4 – <strong>D</strong> · 5 – <strong>A</strong></p>
+</div></blockquote>
+<h4 id="aufgabe-5-richtig-oder-falsch">Aufgabe 5: Richtig oder falsch?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#aufgabe-5-richtig-oder-falsch" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:center;">Nr.</th><th>Aussage</th><th style="text-align:center;">r/f</th></tr></thead><tbody><tr><td style="text-align:center;">1</td><td>Ein VPN verschlüsselt die Daten im Tunnel.</td><td style="text-align:center;">?</td></tr><tr><td style="text-align:center;">2</td><td>Bei einem Site-to-Site-VPN muss auf jedem Endgerät ein VPN-Client installiert sein.</td><td style="text-align:center;">?</td></tr><tr><td style="text-align:center;">3</td><td>Ein Remote-Access-VPN verbindet ein einzelnes Gerät mit einem Netz.</td><td style="text-align:center;">?</td></tr><tr><td style="text-align:center;">4</td><td>Beim End-to-End-VPN endet der Tunnel am VPN-Gateway der Firma.</td><td style="text-align:center;">?</td></tr><tr><td style="text-align:center;">5</td><td>Ein VPN schützt die Daten im offenen Café-WLAN vor dem Mitlesen.</td><td style="text-align:center;">?</td></tr><tr><td style="text-align:center;">6</td><td>Mit einem VPN ist keine Authentifizierung mehr nötig, ein Passwort ist überflüssig.</td><td style="text-align:center;">?</td></tr></tbody></table></div>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Aufgabe 5</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>1 <strong>richtig</strong> · 2 <strong>falsch</strong> (keine Software auf den Endgeräten, die Gateways machen das) · 3 <strong>richtig</strong> · 4 <strong>falsch</strong> (der Tunnel endet direkt am Endgerät) · 5 <strong>richtig</strong> · 6 <strong>falsch</strong> (Authentifizierung ist ein Teil des VPN-Aufbaus)</p>
+</div></blockquote>
+<h4 id="aufgabe-6-fall-begründen-bäckerei-huber">Aufgabe 6: Fall begründen (Bäckerei Huber)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#aufgabe-6-fall-begründen-bäckerei-huber" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Die Bäckerei Huber hat zwei Filialen. Die Kassen beider Filialen sollen Umsatzdaten <strong>dauerhaft und sicher</strong> mit der Zentrale austauschen. Die Mitarbeitenden sollen <strong>nichts einrichten</strong> müssen. <strong>a)</strong> Welche VPN-Art passt? <strong>b)</strong> Begründe mit zwei Fachbegriffen. <strong>c)</strong> Nenne ein Schutzziel.</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Aufgabe 6</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p><strong>a)</strong> <strong>Site-to-Site-VPN</strong><br/>
+<strong>b)</strong> Die <strong>VPN-Gateways</strong> (Router/Firewalls) der Standorte bauen den <strong>Tunnel</strong> <strong>dauerhaft</strong> auf; auf den Kassen (Endgeräten) ist <strong>keine VPN-Software / kein VPN-Client</strong> nötig. Es werden <strong>Netze (Standorte)</strong> miteinander verbunden.<br/>
+<strong>c)</strong> z. B. <strong>Vertraulichkeit</strong> (Umsatzdaten werden verschlüsselt), <strong>Integrität</strong> oder <strong>Authentizität</strong></p>
+</div></blockquote>
+<h4 id="zusatzaufgaben">Zusatzaufgaben<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#zusatzaufgaben" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p><strong>Z1:</strong> Welche VPN-Art passt? a) Lena ist ständig mit dem Zug unterwegs und braucht das Kundensystem. b) Ein neues Lager soll dauerhaft auf die Zentralserver zugreifen, ohne Software auf jedem PC. c) Datenbank- und Backup-Server sollen so verbunden sein, dass <strong>auch im internen Netz</strong> niemand mitlesen kann.</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Z1</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>a) <strong>Remote-Access</strong> (VPN-Client auf Lenas Laptop, Tunnel zum VPN-Gateway) · b) <strong>Site-to-Site</strong> (Gateways verbinden die Standorte, keine Software auf den PCs) · c) <strong>End-to-End</strong> (Tunnel direkt zwischen den beiden Servern, auch im internen Netz verschlüsselt)</p>
+</div></blockquote>
+<p><strong>Z2:</strong> VPN-Protokolle kurz: IPsec, OpenVPN, WireGuard.</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Z2</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Protokoll</th><th>typischer Einsatz</th><th>Besonderheit</th></tr></thead><tbody><tr><td><strong>IPsec</strong></td><td>Site-to-Site zwischen Firmen-Routern/Firewalls</td><td>weit verbreiteter Standard, in viele Router eingebaut</td></tr><tr><td><strong>OpenVPN</strong></td><td>Remote-Access (Homeoffice)</td><td>Open Source, sehr flexibel und verbreitet</td></tr><tr><td><strong>WireGuard</strong></td><td>Remote-Access, auch Smartphones</td><td>modern, schlank und sehr schnell</td></tr></tbody></table></div>
+</div></blockquote>
+<p><strong>Z3:</strong> Ein VPN-Anbieter wirbt: „Mit unserem VPN bist du komplett sicher!” Reicht das für Mitarbeitende der TechNova GmbH im Homeoffice?</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Z3 (Beispielantwort)</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>Nein. Ein kommerzielles VPN verschlüsselt die Daten nur bis zum <strong>Server des Anbieters</strong>, es verbindet nicht mit dem <strong>Firmennetz</strong>. Die TechNova GmbH braucht ein eigenes <strong>Remote-Access-VPN</strong> mit <strong>VPN-Gateway</strong> in der Firma und sicherer <strong>Authentifizierung</strong> (z. B. 2FA). Außerdem schützt ein VPN nicht vor <strong>Phishing</strong>, Schadsoftware oder schwachen Passwörtern. „Komplett sicher” ist also übertrieben.</p>
+</div></blockquote>
+<hr/>
+<h2 id="6-prüfungs-check">6 Prüfungs-Check<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#6-prüfungs-check" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Gemischte Fragen über alle Themen. Erst selbst beantworten, dann aufklappen.</p>
+<ol>
+<li>Nenne die vier Kategorien von Netzwerk-Komponenten mit je einem Beispiel.</li>
+<li>Erkläre den Unterschied zwischen Router und Switch.</li>
+<li>Was macht ein DNS-Server? Was ein Gateway?</li>
+<li>Nenne drei Unterschiede zwischen IP- und MAC-Adresse.</li>
+<li>Auf welcher OSI-Schicht arbeiten IP- und MAC-Adresse?</li>
+<li>Welche Bestandteile gehören in einen vollständigen Netzwerkplan?</li>
+<li>Was ist ein Single Point of Failure? Nenne ein Beispiel aus dem Nass-&amp;-Grau-Plan.</li>
+<li>Warum ist eine zusätzliche Verbindung zwischen zwei Switches nicht ohne Weiteres sinnvoll?</li>
+<li>Netz <code>192.168.50.0/26</code>: Welche IP bekommt das Gateway (erste nutzbare), welche ist die Broadcast-Adresse?</li>
+<li>Nenne die drei Schutzziele eines VPN und womit sie erreicht werden.</li>
+<li>Ein Bild zeigt zwei Kästen „Standort A” und „Standort B”, dazwischen einen Tunnel zwischen zwei VPN-Gateways. Welche VPN-Art?</li>
+<li>Warum braucht man bei einem Site-to-Site-VPN keine Software auf den Endgeräten?</li>
+</ol>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösungen Prüfungs-Check</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<ol>
+<li>Clients (Laptop), Netzwerkgeräte (Switch), Verbindungsmedien (Glasfaser), Server-Dienste (DNS)</li>
+<li>Router verbindet <strong>verschiedene Netze</strong> (z. B. LAN ↔ Internet) und routet; Switch verbindet <strong>Geräte innerhalb eines Netzes</strong> und leitet anhand der MAC-Adresse gezielt weiter.</li>
+<li>DNS übersetzt <strong>Namen in IP-Adressen</strong>; das Gateway ist die <strong>Schnittstelle am Router</strong> für die Kommunikation <strong>außerhalb</strong> des eigenen Netzes.</li>
+<li>z. B. logisch vs. physisch · Schicht 3 vs. Schicht 2 · dynamisch vs. fest · 32 Bit dezimal vs. 48 Bit hexadezimal · Routing über Netze vs. Zustellung im LAN</li>
+<li>IP: <strong>Schicht 3</strong> (Vermittlung) · MAC: <strong>Schicht 2</strong> (Sicherung)</li>
+<li>Geräte mit Namen, IP-Adressen, Verbindungen mit Medium, Legende, Netzadresse, Datum/Version, Ersteller</li>
+<li>Ein Gerät, bei dessen Ausfall <strong>alles</strong> ausfällt; im Plan der <strong>Core Switch</strong>.</li>
+<li>Es entsteht eine <strong>Schleife (Loop)</strong> → Broadcast-Sturm; man braucht <strong>STP</strong>.</li>
+<li>Netz-ID .0, Gateway <strong>192.168.50.1</strong>, letzte nutzbare .62, Broadcast <strong>192.168.50.63</strong></li>
+<li>Vertraulichkeit (Verschlüsselung), Integrität (Prüfsummen/Hash), Authentizität (Authentifizierung)</li>
+<li><strong>Site-to-Site-VPN</strong></li>
+<li>Die <strong>VPN-Gateways</strong> (Router/Firewalls) der Standorte bauen den Tunnel auf; die Endgeräte schicken ihre Daten ganz normal ins eigene Netz.</li>
+</ol>
+</div></blockquote>
+<hr/>
+<h2 id="7-spickzettel--alles-auf-einen-blick">7 Spickzettel – alles auf einen Blick<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#7-spickzettel--alles-auf-einen-blick" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote class="callout abstract" data-callout="abstract"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Das Wichtigste</p></div></div><div class="callout-content">
+<ul>
+<li><strong>4 Kategorien:</strong> Clients · Netzwerkgeräte · Verbindungsmedien · Server-Dienste</li>
+<li><strong>Router</strong> = verbindet <strong>Netze</strong> · <strong>Switch</strong> = verbindet <strong>Geräte im Netz</strong> (MAC) · <strong>Access Point</strong> = WLAN ↔ LAN · <strong>Firewall</strong> = filtert nach Regeln</li>
+<li><strong>DNS</strong> = Name → IP · <strong>DHCP</strong> = vergibt IPs automatisch · <strong>Gateway</strong> = Tür nach draußen (Router) · <strong>Ping</strong> = Erreichbarkeit testen</li>
+<li><strong>IP</strong> = logisch, Schicht 3, dynamisch, 32 Bit dezimal (<code>192.168.1.1</code>) · <strong>MAC</strong> = physisch, Schicht 2, fest, 48 Bit hex (<code>00:1A:2B:3C:4D:5E</code>)</li>
+<li><strong>Netzwerkplan:</strong> Geräte · Verbindungen (Medium) · Beschriftung (Name + IP) · Legende · Datum/Version · Ersteller</li>
+<li><strong>Lesen in 4 Schritten:</strong> Legende → Geräte → Verbindungen → Beschriftung</li>
+<li><strong>Schwachstellen:</strong> Single Point of Failure (Core Switch) · fehlende Redundanz · Loop (→ STP) · Fehler in der Beschriftung</li>
+<li><strong>/26</strong> = 64 Adressen, 62 nutzbar · erste = Netz-ID, letzte = Broadcast · Gateway = erste nutzbare</li>
+<li><strong>VPN</strong> = verschlüsselter Tunnel durch ein unsicheres Netz</li>
+<li><strong>Schutzziele V-I-A:</strong> Vertraulichkeit (Verschlüsselung) · Integrität (Hash) · Authentizität (Authentifizierung)</li>
+<li><strong>Tunnel-Aufbau:</strong> Verbindungsaufbau → Authentifizierung → Schlüsselaustausch → Datenübertragung</li>
+<li><strong>Remote-Access</strong> Gerät ↔ Netz (1 Gateway, VPN-Client, Homeoffice) · <strong>Site-to-Site</strong> Netz ↔ Netz (2 Gateways, dauerhaft, Filialen) · <strong>End-to-End</strong> Gerät ↔ Gerät (kein Gateway, Host-to-Host)</li>
+</ul>
+</div></blockquote>
+<h3 id="lernfortschritt">Lernfortschritt<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#lernfortschritt" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul class="contains-task-list">
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> 1 Komponenten im Netzwerk</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> 2 Fachbegriffe</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> 3 IP-Adresse vs. MAC-Adresse</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> 4 Netzwerkplan (lesen, zeichnen, Schwachstellen)</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> 5 VPN (Schutzziele, Funktionsweise, Arten erkennen)</li>
+</ul>
+<hr/>
+<h2 id="8-glossar">8 Glossar<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#8-glossar" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li id="2fa"><strong>2FA (Zwei-Faktor-Authentifizierung)</strong>: Anmeldung mit zwei verschiedenen Nachweisen, z. B. Passwort <strong>und</strong> Code aufs Handy.</li>
+<li id="ap"><strong>Access Point (AP)</strong>: Gerät, das WLAN-Geräte mit dem kabelgebundenen Netzwerk verbindet.</li>
+<li id="authentifizierung"><strong>Authentifizierung</strong>: Nachweis der Identität, z. B. mit Passwort, Zertifikat oder 2FA.</li>
+<li id="broadcast"><strong>Broadcast-Adresse</strong>: letzte Adresse eines Netzes; wer an sie sendet, erreicht alle Geräte im Netz. Darf keinem Gerät gegeben werden.</li>
+<li id="broadcaststurm"><strong>Broadcast-Sturm</strong>: Nachrichten an alle kreisen endlos in einer Schleife und überlasten das Netz.</li>
+<li id="client"><strong>Client</strong>: Endgerät, das Dienste im Netz nutzt (PC, Laptop, Tablet).</li>
+<li id="coreswitch"><strong>Core Switch</strong>: zentraler Switch in der Mitte des Netzes, oft ein Layer-3-Switch.</li>
+<li id="crm"><strong>CRM (Customer Relationship Management)</strong>: System zur Verwaltung von Kundenbeziehungen und Kundendaten.</li>
+<li id="datacenter"><strong>Datacenter (Rechenzentrum)</strong>: Gebäude oder Raum mit vielen Servern und Netzwerkgeräten.</li>
+<li id="dhcp"><strong>DHCP (Dynamic Host Configuration Protocol)</strong>: Dienst, der Geräten automatisch IP-Adressen vergibt.</li>
+<li id="dns"><strong>DNS (Domain Name System)</strong>: übersetzt Namen wie <code>www.google.de</code> in IP-Adressen und umgekehrt („Telefonbuch des Internets”).</li>
+<li id="erp"><strong>ERP (Enterprise Resource Planning)</strong>: System zur Planung und Verwaltung von Unternehmensressourcen (z. B. SAP).</li>
+<li id="fileserver"><strong>Fileserver</strong>: Server, der Dateien zum Ablegen und Austauschen bereitstellt.</li>
+<li id="firewall"><strong>Firewall</strong>: Sicherheitskomponente, die den ein- und ausgehenden Datenverkehr nach Regeln überwacht und filtert.</li>
+<li id="gateway"><strong>Gateway (Standardgateway)</strong>: Schnittstelle am Router, über die ein Gerät mit anderen Netzen (z. B. dem Internet) kommuniziert.</li>
+<li id="glasfaser"><strong>Glasfaser (LWL, Lichtwellenleiter)</strong>: Kabel, das Daten mit Licht überträgt; schnell, weit, störunempfindlich.</li>
+<li id="hash"><strong>Hash / Prüfsumme</strong>: aus den Daten berechneter „Fingerabdruck”; ändert sich ein Bit, ändert sich der Hash. Damit erkennt man Veränderungen (Integrität).</li>
+<li id="hex"><strong>Hexadezimal</strong>: Zahlensystem mit 16 Ziffern (0–9, A–F); wird für MAC-Adressen benutzt.</li>
+<li id="host"><strong>Host</strong>: Gerät, das im Netzwerk Daten sendet oder empfängt und eine IP-Adresse hat.</li>
+<li id="ip"><strong>IP-Adresse</strong>: logische Adresse eines Geräts im Netzwerk (Schicht 3).</li>
+<li id="kapselung"><strong>Kapselung (Tunneling)</strong>: ein Datenpaket wird verschlüsselt und in ein neues Paket mit neuem Header verpackt.</li>
+<li id="koax"><strong>Koaxialkabel</strong>: abgeschirmtes Kupferkabel, z. B. für Kabel-TV und Kabel-Internet.</li>
+<li id="lan"><strong>LAN (Local Area Network)</strong>: lokales Netzwerk, z. B. im Unternehmen.</li>
+<li id="layer"><strong>Layer-2- / Layer-3-Switch</strong>: Layer 2 arbeitet mit MAC-Adressen, Layer 3 zusätzlich mit IP-Adressen.</li>
+<li id="legende"><strong>Legende</strong>: Erklärung der Symbole und Linienarten in einem Plan.</li>
+<li id="loop"><strong>Loop (Schleife)</strong>: Netzwerkgeräte sind im Kreis verbunden, Daten können endlos kreisen.</li>
+<li id="mac"><strong>MAC-Adresse</strong>: feste, weltweit eindeutige Hardware-Adresse einer Netzwerkkarte (Schicht 2, 48 Bit, hexadezimal).</li>
+<li id="mitm"><strong>Man-in-the-Middle (MITM)</strong>: Angreifer sitzt unbemerkt zwischen zwei Kommunikationspartnern und liest mit oder verändert Daten.</li>
+<li id="netzid"><strong>Netz-ID (Netzadresse)</strong>: erste Adresse eines Netzes; steht für das ganze Netz und wird keinem Gerät gegeben.</li>
+<li id="netdevices"><strong>Network Devices</strong>: Geräte, die für die Kommunikation in Netzwerken benötigt werden.</li>
+<li id="oktett"><strong>Oktett</strong>: einer der vier 8-Bit-Blöcke einer IPv4-Adresse (Wert 0–255).</li>
+<li id="osi"><strong>OSI-Modell</strong>: Modell, das Netzwerkkommunikation in 7 Schichten einteilt.</li>
+<li id="oui"><strong>OUI (Organizationally Unique Identifier)</strong>: die ersten 3 Bytes einer MAC-Adresse = Herstellerkennung.</li>
+<li id="paket"><strong>Paket</strong>: kleine Einheit, in die Daten für die Übertragung aufgeteilt werden.</li>
+<li id="patchkabel"><strong>Patchkabel</strong>: kurzes, flexibles Netzwerkkabel, z. B. zwischen Dose und PC.</li>
+<li id="phishing"><strong>Phishing</strong>: Betrugsversuch, bei dem über gefälschte Nachrichten (E-Mails, Webseiten) Daten gestohlen werden.</li>
+<li id="ping"><strong>Ping</strong>: Konsolenbefehl, der testet, ob ein Gerät im Netz erreichbar ist.</li>
+<li id="redundanz"><strong>Redundanz</strong>: zusätzliche, doppelte Komponenten oder Leitungen, damit bei einem Ausfall alles weiterläuft.</li>
+<li id="richtfunk"><strong>Richtfunk</strong>: gebündelte Funkverbindung zwischen zwei Antennen mit Sichtverbindung.</li>
+<li id="router"><strong>Router</strong>: verbindet verschiedene Netzwerke miteinander und leitet Daten weiter (Routing).</li>
+<li id="routing"><strong>Routing</strong>: die Wegfindung für Datenpakete zwischen verschiedenen Netzen.</li>
+<li id="server"><strong>Server</strong>: Computer, der Dienste oder Daten für andere Geräte bereitstellt.</li>
+<li id="spof"><strong>Single Point of Failure (SPOF)</strong>: einzelnes Bauteil, dessen Ausfall das ganze System lahmlegt.</li>
+<li id="stp"><strong>Spanning Tree Protocol (STP)</strong>: verhindert Schleifen zwischen Switches, indem es überzählige Leitungen logisch abschaltet.</li>
+<li id="subnetzmaske"><strong>Subnetzmaske</strong>: legt fest, welcher Teil einer IP-Adresse das Netz und welcher das Gerät ist (z. B. <code>/24</code> = <code>255.255.255.0</code>).</li>
+<li id="switch"><strong>Switch</strong>: verbindet mehrere Geräte innerhalb eines Netzwerks und leitet Pakete gezielt anhand der MAC-Adresse weiter.</li>
+<li id="tk"><strong>TK-Anlage (Telekommunikationsanlage)</strong>: System zur Verwaltung von Telefonie und anderen Kommunikationsdiensten.</li>
+<li id="tunnel"><strong>Tunnel</strong>: geschützte (verschlüsselte) Verbindung durch ein unsicheres Netz.</li>
+<li id="tp"><strong>Twisted Pair</strong>: Kupferkabel mit paarweise verdrillten Adern, das typische LAN-Kabel.</li>
+<li id="verschluesselung"><strong>Verschlüsselung</strong>: macht Daten ohne passenden Schlüssel unlesbar (Vertraulichkeit).</li>
+<li id="vpn"><strong>VPN (Virtual Private Network)</strong>: virtuelles, privates Netz über ein unsicheres Netz, mit verschlüsseltem Tunnel.</li>
+<li id="vpnclient"><strong>VPN-Client</strong>: Software auf dem Endgerät, die den Tunnel aufbaut.</li>
+<li id="vpngateway"><strong>VPN-Gateway</strong>: Gegenstelle am Rand des Firmennetzes (Router, Firewall, Server), die den Tunnel annimmt.</li>
+<li id="wan"><strong>WAN (Wide Area Network)</strong>: Weitverkehrsnetz, z. B. das Internet.</li>
+<li id="wlanadapter"><strong>WLAN-Adapter</strong>: Zusatzgerät (z. B. USB-Stick), das ein Gerät WLAN-fähig macht.</li>
+<li id="zertifikat"><strong>Zertifikat</strong>: digitaler Ausweis, mit dem sich ein Gerät oder Server ausweist.</li>
+<li id="zutritt"><strong>Zutrittskontrolle</strong>: regelt, welche Person wann welche Räume betreten darf.</li>
+</ul>
+<hr/>
+<p><em>Quellen: Material von Michael Wiedemann (FU-IT Stoffsammlung; Präsentationen „Einführung in die IT”, „Wichtige Fachbegriffe”, „Netzwerkplan”, „VPN”; Arbeitsblätter „Zuordnung”, „Gruppenaufgaben Netzwerkplan” mit Musterlösung, „Netzwerkplan zeichnen”, „VPN-Arbeitsblatt” mit Zusatzaufgabe, Infokarten Remote-Access, Site-to-Site, End-to-End; Unterrichtsnotizen WIT10c). Ergänzende Erklärungen, Übungen und Glossar-Einträge wurden hinzugefügt.</em></p></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>Graphansicht</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc"><button type="button" class="toc-header" aria-controls="toc-31" aria-expanded="true"><h3>Inhaltsverzeichnis</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#lernzettel-fu-it-wiedemann---netzwerke-und-vpn" data-for="lernzettel-fu-it-wiedemann---netzwerke-und-vpn">Lernzettel FU-IT Wiedemann - Netzwerke und VPN</a></li><li class="depth-1"><a href="#0-die-stoffsammlung-als-checkliste" data-for="0-die-stoffsammlung-als-checkliste">0 Die Stoffsammlung als Checkliste</a></li><li class="depth-1"><a href="#1-komponenten-im-netzwerk" data-for="1-komponenten-im-netzwerk">1 Komponenten im Netzwerk</a></li><li class="depth-2"><a href="#11-die-wichtigsten-netzwerkgeräte" data-for="11-die-wichtigsten-netzwerkgeräte">1.1 Die wichtigsten Netzwerkgeräte</a></li><li class="depth-2"><a href="#12-verbindungsmedien" data-for="12-verbindungsmedien">1.2 Verbindungsmedien</a></li><li class="depth-1"><a href="#2-fachbegriffe" data-for="2-fachbegriffe">2 Fachbegriffe</a></li><li class="depth-2"><a href="#21-begriffe-aus-dem-szenario" data-for="21-begriffe-aus-dem-szenario">2.1 Begriffe aus dem Szenario</a></li><li class="depth-2"><a href="#22-die-zuordnungs-liste-von-herrn-wiedemann-auswendig-können" data-for="22-die-zuordnungs-liste-von-herrn-wiedemann-auswendig-können">2.2 Die Zuordnungs-Liste von Herrn Wiedemann (auswendig können!)</a></li><li class="depth-1"><a href="#3-ip-adresse-vs-mac-adresse" data-for="3-ip-adresse-vs-mac-adresse">3 IP-Adresse vs. MAC-Adresse</a></li><li class="depth-2"><a href="#31-gegenüberstellung-prüfungsliebling" data-for="31-gegenüberstellung-prüfungsliebling">3.1 Gegenüberstellung (Prüfungsliebling!)</a></li><li class="depth-2"><a href="#32-aufbau-der-adressen" data-for="32-aufbau-der-adressen">3.2 Aufbau der Adressen</a></li><li class="depth-2"><a href="#33-einordnung-im-osi-modell" data-for="33-einordnung-im-osi-modell">3.3 Einordnung im OSI-Modell</a></li><li class="depth-1"><a href="#4-netzwerkplan" data-for="4-netzwerkplan">4 Netzwerkplan</a></li><li class="depth-2"><a href="#41-was-ist-ein-netzwerkplan" data-for="41-was-ist-ein-netzwerkplan">4.1 Was ist ein Netzwerkplan?</a></li><li class="depth-2"><a href="#42-so-lese-ich-einen-netzwerkplan-4-schritte" data-for="42-so-lese-ich-einen-netzwerkplan-4-schritte">4.2 So lese ich einen Netzwerkplan: 4 Schritte</a></li><li class="depth-2"><a href="#43-der-beispielplan-der-nass--grau-gmbh" data-for="43-der-beispielplan-der-nass--grau-gmbh">4.3 Der Beispielplan der Nass &amp; Grau GmbH</a></li><li class="depth-2"><a href="#44-gruppenaufgaben-mit-musterlösungen" data-for="44-gruppenaufgaben-mit-musterlösungen">4.4 Gruppenaufgaben mit Musterlösungen</a></li><li class="depth-2"><a href="#45-schwachstellen-erkennen" data-for="45-schwachstellen-erkennen">4.5 Schwachstellen erkennen</a></li><li class="depth-2"><a href="#46-was-gehört-in-einen-guten-netzwerkplan" data-for="46-was-gehört-in-einen-guten-netzwerkplan">4.6 Was gehört in einen guten Netzwerkplan?</a></li><li class="depth-2"><a href="#47-selbst-zeichnen-die-neue-abteilung-vertrieb" data-for="47-selbst-zeichnen-die-neue-abteilung-vertrieb">4.7 Selbst zeichnen: Die neue Abteilung „Vertrieb”</a></li><li class="depth-1"><a href="#5-vpn--virtual-private-network" data-for="5-vpn--virtual-private-network">5 VPN – Virtual Private Network</a></li><li class="depth-2"><a href="#51-was-ist-ein-vpn" data-for="51-was-ist-ein-vpn">5.1 Was ist ein VPN?</a></li><li class="depth-2"><a href="#52-die-drei-schutzziele-stoffsammlung" data-for="52-die-drei-schutzziele-stoffsammlung">5.2 Die drei Schutzziele (Stoffsammlung!)</a></li><li class="depth-2"><a href="#53-funktionsweise-so-entsteht-der-tunnel" data-for="53-funktionsweise-so-entsteht-der-tunnel">5.3 Funktionsweise: So entsteht der Tunnel</a></li><li class="depth-2"><a href="#54-die-drei-vpn-arten-stoffsammlung-auch-an-bildern-erkennen" data-for="54-die-drei-vpn-arten-stoffsammlung-auch-an-bildern-erkennen">5.4 Die drei VPN-Arten (Stoffsammlung: auch an Bildern erkennen!)</a></li><li class="depth-2"><a href="#55-wichtige-fachbegriffe-zum-vpn" data-for="55-wichtige-fachbegriffe-zum-vpn">5.5 Wichtige Fachbegriffe zum VPN</a></li><li class="depth-2"><a href="#56-aufgaben-vom-arbeitsblatt" data-for="56-aufgaben-vom-arbeitsblatt">5.6 Aufgaben vom Arbeitsblatt</a></li><li class="depth-1"><a href="#6-prüfungs-check" data-for="6-prüfungs-check">6 Prüfungs-Check</a></li><li class="depth-1"><a href="#7-spickzettel--alles-auf-einen-blick" data-for="7-spickzettel--alles-auf-einen-blick">7 Spickzettel – alles auf einen Blick</a></li><li class="depth-2"><a href="#lernfortschritt" data-for="lernfortschritt">Lernfortschritt</a></li><li class="depth-1"><a href="#8-glossar" data-for="8-glossar">8 Glossar</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Erstellt mit <a href="https://quartz.jzhao.xyz/">Quartz v5.0.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-b151bd49.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-4faf0a04.js" type="module" data-persist="true"></script></html>

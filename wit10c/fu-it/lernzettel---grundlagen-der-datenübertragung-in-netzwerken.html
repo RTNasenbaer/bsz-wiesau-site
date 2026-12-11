@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr"><head><title>Lernzettel - Grundlagen der Datenübertragung in Netzwerken</title><meta charset="utf-8"/><link rel="preload" href="../../index-3916ccf5.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="BSZ Wiesau - WIT10c"/><meta property="og:title" content="Lernzettel - Grundlagen der Datenübertragung in Netzwerken"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Lernzettel - Grundlagen der Datenübertragung in Netzwerken"/><meta name="twitter:description" content="wit10c fu-it seidler Lernzettel - Grundlagen der Datenübertragung in Netzwerken Worum geht's? Dieser Lernzettel fasst alles von Herrn Seidler zusammen (Buch LF3, Kap."/><meta property="og:description" content="wit10c fu-it seidler Lernzettel - Grundlagen der Datenübertragung in Netzwerken Worum geht's? Dieser Lernzettel fasst alles von Herrn Seidler zusammen (Buch LF3, Kap."/><meta property="og:image:alt" content="wit10c fu-it seidler Lernzettel - Grundlagen der Datenübertragung in Netzwerken Worum geht's? Dieser Lernzettel fasst alles von Herrn Seidler zusammen (Buch LF3, Kap."/><meta property="twitter:domain" content="rtnasenbaer.github.io/bsz-wiesau-site"/><meta property="og:url" content="https://rtnasenbaer.github.io/bsz-wiesau-site/wit10c/fu-it/lernzettel---grundlagen-der-datenübertragung-in-netzwerken"/><meta property="twitter:url" content="https://rtnasenbaer.github.io/bsz-wiesau-site/wit10c/fu-it/lernzettel---grundlagen-der-datenübertragung-in-netzwerken"/><link rel="icon" href="../../static/icon.png?v=2"/><link rel="apple-touch-icon" href="../../static/apple-touch-icon.png?v=2"/><link rel="manifest" href="../../static/manifest.webmanifest"/><meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa"/><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#262626"/><meta name="description" content="wit10c fu-it seidler Lernzettel - Grundlagen der Datenübertragung in Netzwerken Worum geht's? Dieser Lernzettel fasst alles von Herrn Seidler zusammen (Buch LF3, Kap."/><meta name="generator" content="Quartz"/><link href="../../index-3916ccf5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-b43df3ac.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-9406c2cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-02d2a92c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-0be4fa7f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d2eefd3a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a71023bb.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-89d3cd78.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted%20Grotesk%3Awght%40400%3B700&amp;family=Source%20Sans%20Pro%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://rtnasenbaer.github.io/bsz-wiesau-site/wit10c/fu-it/lernzettel---grundlagen-der-datenübertragung-in-netzwerken-og-image.webp"/><meta property="og:image:url" content="https://rtnasenbaer.github.io/bsz-wiesau-site/wit10c/fu-it/lernzettel---grundlagen-der-datenübertragung-in-netzwerken-og-image.webp"/><meta name="twitter:image" content="https://rtnasenbaer.github.io/bsz-wiesau-site/wit10c/fu-it/lernzettel---grundlagen-der-datenübertragung-in-netzwerken-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="wit10c/fu-it/lernzettel---grundlagen-der-datenübertragung-in-netzwerken" data-basepath="/bsz-wiesau-site"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../..">BSZ Wiesau - WIT10c</a></h2><div class="mobile-only"><div class="spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="Suche" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Suche</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Suche nach etwas..." placeholder="Suche nach etwas..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Dunkler Modus"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dunkler Modus"><title>Dunkler Modus</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Heller Modus"><title>Heller Modus</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Lesemodus"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Lesemodus"><title>Lesemodus</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a, b) => {\n    if (!a.isFolder &amp;&amp; !b.isFolder || a.isFolder &amp;&amp; b.isFolder) {\n      return (a.displayName || \&quot;\&quot;).localeCompare(b.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a.isFolder &amp;&amp; b.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-41" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-41" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../wit10c/">WIT10c</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../wit10c/fu-it/">FU-IT</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Lernzettel - Grundlagen der Datenübertragung in Netzwerken</a></div></nav><h1 class="article-title">Lernzettel - Grundlagen der Datenübertragung in Netzwerken</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-07T00:00:00.000Z">07. Dez. 2026</time><span>24 Min. Lesezeit</span></p></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><p><a href="../../tags/wit10c" class="tag-link internal internal-link alias" data-slug="tags/wit10c">wit10c</a> <a href="../../tags/fu-it" class="tag-link internal internal-link alias" data-slug="tags/fu-it">fu-it</a> <a href="../../tags/seidler" class="tag-link internal internal-link alias" data-slug="tags/seidler">seidler</a></p>
+<h1 id="lernzettel---grundlagen-der-datenübertragung-in-netzwerken">Lernzettel - Grundlagen der Datenübertragung in Netzwerken<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#lernzettel---grundlagen-der-datenübertragung-in-netzwerken" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<hr/>
+<blockquote class="callout abstract" data-callout="abstract"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Worum geht's?</p></div></div><div class="callout-content">
+<p>Dieser Lernzettel fasst <strong>alles von Herrn Seidler</strong> zusammen (Buch LF3, Kap. 3.3, S. 299–303, Arbeitsblätter, Unterrichtsnotizen) und ordnet es in <strong>6 Überthemen</strong>:</p>
+<ol>
+<li><a href="#1-grundlagen--kenngr%C3%B6%C3%9Fen" class="internal internal-link alias">1 Grundlagen &amp; Kenngrößen</a>: Bit/Byte, Präfixe, Datenrate vs. Geschwindigkeit</li>
+<li><a href="#2-rechnen-mit-daten%C3%BCbertragungsraten" class="internal internal-link alias">2 Rechnen mit Datenübertragungsraten</a>: Formeln, Rechenrezept, alle Aufgaben mit Lösung</li>
+<li><a href="#3-%C3%BCbertragungsarten" class="internal internal-link alias">3 Übertragungsarten</a>: seriell/parallel, Simplex/Duplex, Multiplex</li>
+<li><a href="#4-adressierungsarten" class="internal internal-link alias">4 Adressierungsarten</a>: Unicast, Multicast, Broadcast, Anycast</li>
+<li><a href="#5-medienzugriff--csmacd" class="internal internal-link alias">5 Medienzugriff – CSMA/CD</a>: Kollisionen und wie Ethernet damit umgeht</li>
+<li><a href="#6-der-ethernet-frame" class="internal internal-link alias">6 Der Ethernet-Frame</a>: Aufbau eines Datenpakets auf Schicht 2</li>
+<li><a href="#7-strukturierte-verkabelung" class="internal internal-link alias">7 Strukturierte Verkabelung</a>: Primär-, Sekundär-, Tertiärbereich</li>
+</ol>
+<p>Am Ende: <a href="#8-kompetenzcheck--selbsttest" class="internal internal-link alias">8 Kompetenzcheck &amp; Selbsttest</a>, <a href="#9-spickzettel--alles-auf-einen-blick" class="internal internal-link alias">9 Spickzettel – alles auf einen Blick</a> und <a href="#10-glossar" class="internal internal-link alias">10 Glossar</a>.</p>
+</div></blockquote>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>So benutzt du den Lernzettel</p></div></div><div class="callout-content">
+<ul>
+<li>Ausklappbare Kästen (▶) enthalten <strong>Lösungen</strong> oder <strong>„Einfach erklärt”</strong>. Erst selbst probieren, dann aufklappen.</li>
+<li>Unterstrichene Begriffe wie <a href="#bit" class="internal internal-link alias">Bit</a> springen ins <a href="#10-glossar" class="internal internal-link alias">10 Glossar</a>.</li>
+<li><mark class="text-highlight">Gelb markiert</mark> = besonders prüfungsrelevant.</li>
+</ul>
+</div></blockquote>
+<h2 id="0-einordnung-wo-stehen-wir">0 Einordnung: Wo stehen wir?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#0-einordnung-wo-stehen-wir" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Das Buchkapitel 3.3 beginnt mit einer Mindmap „Aspekte der Datenübertragung”. Davon hat Herr Seidler bisher diese Äste behandelt (✅):</p>
+<ul>
+<li><strong>Basics</strong> ✅
+<ul>
+<li>serielle / parallele Datenübertragung ✅ → <a href="#31-seriell-vs-parallel" class="internal internal-link alias">3.1 Seriell vs. parallel</a></li>
+<li>Datenübertragungsrate ✅ → <a href="#1-grundlagen--kenngr%C3%B6%C3%9Fen" class="internal internal-link alias">1 Grundlagen &amp; Kenngrößen</a>, <a href="#2-rechnen-mit-daten%C3%BCbertragungsraten" class="internal internal-link alias">2 Rechnen mit Datenübertragungsraten</a></li>
+<li>Medienzugriffsregeln ✅ → <a href="#5-medienzugriff--csmacd" class="internal internal-link alias">5 Medienzugriff – CSMA/CD</a></li>
+</ul>
+</li>
+<li><strong>Ethernet</strong> ✅ → <a href="#6-der-ethernet-frame" class="internal internal-link alias">6 Der Ethernet-Frame</a></li>
+<li><strong>Verkabelung</strong> → <strong>Strukturierte Verkabelung</strong> (Dosen, Leitungen, Verteiler) ✅ → <a href="#7-strukturierte-verkabelung" class="internal internal-link alias">7 Strukturierte Verkabelung</a></li>
+<li>weitere Äste der Mindmap (bisher <strong>nicht</strong> bei Seidler): Netzausdehnung (LAN, WAN …), Topologien (Stern, Bus, Ring …), Schichtenmodelle, Adressen, Protokolle, Datensicherheit, drahtlose Netze, Green-IT</li>
+</ul>
+<hr/>
+<h2 id="1-grundlagen--kenngrößen">1 Grundlagen &amp; Kenngrößen<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-grundlagen--kenngrößen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="11-warum-das-ganze">1.1 Warum das Ganze?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#11-warum-das-ganze" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Wir wollen Daten nutzen, die gar nicht auf unserem Rechner liegen, und zwar <strong>ohne lange Wartezeit</strong>, als wären sie lokal. Diese Daten werden nicht per USB-Stick verschickt, sondern <strong>Bit für Bit nacheinander als physikalische Signale</strong> über Netzwerkmedien übertragen. Alle beteiligten Geräte und Leitungen zusammen bilden ein <strong>Rechnernetzwerk</strong>.</p>
+<h3 id="12-bit-und-byte">1.2 Bit und Byte<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#12-bit-und-byte" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Grundeinheiten</p></div></div><div class="callout-content">
+<ul>
+<li><strong><a href="#bit" class="internal internal-link alias">Bit</a> (b)</strong>: kleinste Informationseinheit der IT, kann <strong>0 oder 1</strong> sein.</li>
+<li><strong><a href="#byte" class="internal internal-link alias">Byte</a> (B)</strong>: <strong>8 Bit</strong>, z. B. <code>0101 1010</code></li>
+<li><mark class="text-highlight"><code>1 B = 8 bit</code></mark>, kleines <strong>b</strong> = Bit, großes <strong>B</strong> = Byte.</li>
+<li>Schreibweisen für „Bit pro Sekunde”: <strong>bit/s = b/s = bps</strong></li>
+</ul>
+</div></blockquote>
+<blockquote class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Häufigster Fehler in der Schulaufgabe</p></div></div><div class="callout-content">
+<p><strong>Bit und Byte verwechseln!</strong> Dateigrößen stehen fast immer in <strong>Byte</strong>, Datenraten in <strong>Bit/s</strong>. Vor dem Rechnen also <strong>Byte × 8 = Bit</strong>.</p>
+</div></blockquote>
+<h3 id="13-kenngrößen-in-der-datenübertragungstechnik">1.3 Kenngrößen in der Datenübertragungstechnik<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#13-kenngrößen-in-der-datenübertragungstechnik" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Bezeichnung</th><th style="text-align:center;">Formelzeichen</th><th>Einheit</th><th>Formel / Bemerkung</th></tr></thead><tbody><tr><td>Datenmenge</td><td style="text-align:center;"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span></td><td>Bit, Byte</td><td>Dateigröße</td></tr><tr><td>Zeit</td><td style="text-align:center;"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></td><td>s (Sekunde)</td><td>Übertragungsdauer</td></tr><tr><td>Datenübertragungsrate (Netzwerk)</td><td style="text-align:center;"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></td><td>bit/s, bps, Byte/s, B/s</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2173em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8723em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">D</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> (Datenmenge pro Zeit)</td></tr><tr><td>Geschwindigkeit</td><td style="text-align:center;"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></td><td>km/h</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0404em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6954em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> (Strecke pro Zeit)</td></tr><tr><td>Signalgeschwindigkeit</td><td style="text-align:center;"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></td><td>m/s, km/s</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0404em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6954em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> (Übertragungsstrecke pro Zeit)</td></tr></tbody></table></div>
+<blockquote class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Warum „C&quot;?</p></div></div><div class="callout-content">
+<p><strong>C</strong> steht für <em>Capacity</em>, also die <strong>Leitungsübertragungskapazität</strong>. Gemeint ist: Wie viele Daten passen pro Sekunde durch die Leitung?<br/>
+In euren Unterrichtsnotizen steht für die Zeit teilweise <strong>s</strong> statt <strong>t</strong>. Gemeint ist dasselbe; im Buch heißt die Zeit <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> (und <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> ist dort die Strecke).</p>
+</div></blockquote>
+<h3 id="14-binärpräfixe-vs-dezimalpräfixe">1.4 Binärpräfixe vs. Dezimalpräfixe<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#14-binärpräfixe-vs-dezimalpräfixe" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Computer rechnen im Zweiersystem. <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1024</span></span></span></span> ist fast <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1000</span></span></span></span>, deshalb hat man früher einfach „Kilo” dazu gesagt. Weil die Zweierpotenzen aber <strong>immer etwas größer</strong> sind, gibt es eigene Namen: <strong>kibi, mebi, gibi, tebi</strong> (<em>kilo-binary, mega-binary …</em>).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Binärpräfix (Basis 2, IEC)</th><th>Potenz</th><th>Wert</th><th>Dezimalpräfix (Basis 10, SI)</th><th>Potenz</th><th>Wert</th></tr></thead><tbody><tr><td><strong>Ki</strong> – kibi</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span></span></span></span></span></span></span></span></td><td>1.024</td><td><strong>k</strong> – Kilo</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span></td><td>1.000</td></tr><tr><td><strong>Mi</strong> – mebi</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">20</span></span></span></span></span></span></span></span></span></span></span></span></td><td>1.048.576</td><td><strong>M</strong> – Mega</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span></span></td><td>1.000.000</td></tr><tr><td><strong>Gi</strong> – gibi</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">30</span></span></span></span></span></span></span></span></span></span></span></span></td><td>1.073.741.824</td><td><strong>G</strong> – Giga</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span></span></span></span></td><td>1.000.000.000</td></tr><tr><td><strong>Ti</strong> – tebi</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">40</span></span></span></span></span></span></span></span></span></span></span></span></td><td>1.099.511.627.776</td><td><strong>T</strong> – Tera</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">12</span></span></span></span></span></span></span></span></span></span></span></span></td><td>1.000.000.000.000</td></tr></tbody></table></div>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Die Goldene Regel <mark class="text-highlight">(Prüfungsliebling!)</mark></p></div></div><div class="callout-content">
+<ul>
+<li><strong>Dateigrößen / Datenmengen</strong> → meist <strong>Binärpräfix</strong> (KiB, MiB, GiB …)</li>
+<li><strong>Datenübertragungsraten</strong> → <strong>immer Dezimalpräfix</strong>: 1 Mbit/s sind wirklich <strong>1.000.000 Bit pro Sekunde</strong>.</li>
+</ul>
+</div></blockquote>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Merke: Je größer die Einheit, desto größer der Unterschied</p></div></div><div class="callout-content">
+<p>Ki ≈ +2,4 % · Mi ≈ +4,9 % · Gi ≈ +7,4 % · Ti ≈ +10 %</p>
+<p><strong>Umrechnen:</strong> eine Stufe größer → ÷ 1000 bzw. ÷ 1024 · eine Stufe kleiner → × 1000 bzw. × 1024</p>
+</div></blockquote>
+<blockquote class="callout example" data-callout="example"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Alltagsbeispiele</p></div></div><div class="callout-content">
+<ul>
+<li>100-Mbit/s-Anschluss → 100 ÷ 8 = <strong>12,5 MB/s</strong> Download-Anzeige</li>
+<li>1-GB-Datei bei 12,5 MB/s → 1000 MB ÷ 12,5 MB/s = <strong>80 s</strong></li>
+<li>„1 TB”-Festplatte = <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">12</span></span></span></span></span></span></span></span></span></span></span></span> B ÷ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">30</span></span></span></span></span></span></span></span></span></span></span></span> ≈ <strong>931 GiB</strong> → Windows zeigt „931 GB” an (Windows rechnet binär, schreibt aber „GB”).</li>
+</ul>
+</div></blockquote>
+<blockquote class="callout tip is-collapsible is-collapsed" data-callout="tip" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einfach erklärt: Warum zwei Systeme?</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>Stell dir vor, ein Bäcker verkauft „Dutzend”-Packungen mit 12 Brötchen und ein anderer „Dutzend”-Packungen mit 13. Beide sagen „Dutzend”, meinen aber Verschiedenes. Genau so war es mit „Kilo”: Mal 1000, mal 1024. Damit klar ist, was gemeint ist, sagt man bei 1024 jetzt <strong>„Kibi”</strong>.</p>
+</div></blockquote>
+<h3 id="15-datenübertragungsrate-und-ihre-vielen-namen">1.5 Datenübertragungsrate und ihre vielen Namen<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#15-datenübertragungsrate-und-ihre-vielen-namen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Diese Begriffe bedeuten <strong>alle dasselbe</strong>: <strong>Datenrate, Bitrate, Datenübertragungsrate, Übertragungsrate, Datendurchsatz, Durchsatz (Throughput), Kanalkapazität (Channel Capacity)</strong>.</p>
+<p>Gemeint ist immer die <strong>Datenmenge <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span>, die in einer bestimmten Zeit <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> über ein Medium transportiert werden kann</strong>, egal ob Netzwerkkarte, Festplatten-Interface oder Drucker.</p>
+<p><strong><a href="#spektral" class="internal internal-link alias">Spektrale Effizienz</a></strong>: gibt an, <strong>wie viele Bits pro Hertz</strong> Übertragungsbandbreite übertragen werden können. Im Buch wird das mit einem „Beförderungsvolumen pro Fahrt” verglichen: Die <strong>Codierung</strong> der Daten ist das <strong>Fahrzeug</strong>, das die Daten transportiert. Bessere Codierung = mehr Bits pro „Fahrt”.</p>
+<h3 id="16-geschwindigkeit--datenrate">1.6 Geschwindigkeit ≠ Datenrate<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#16-geschwindigkeit--datenrate" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Begriffe sauber trennen</p></div></div><div class="callout-content">
+<p>Umgangssprachlich sagt man „schnelles Internet” oder „hohe <a href="#bandbreite" class="internal internal-link alias">Bandbreite</a>”, meint aber die <strong>Datenübertragungsrate</strong>. In der IT muss man sich korrekt ausdrücken:</p>
+<ul>
+<li><strong>Geschwindigkeit / <a href="#signalgeschw" class="internal internal-link alias">Signalgeschwindigkeit</a></strong> = wie schnell ein <strong>Signal</strong> eine Strecke zurücklegt (Laufzeit).</li>
+<li><strong>Datenübertragungsrate</strong> = wie <strong>viele Daten</strong> pro Sekunde durchpassen.</li>
+</ul>
+</div></blockquote>
+<p><strong>Fakten zur Signalgeschwindigkeit:</strong></p>
+<ul>
+<li>liegt bei etwa <mark class="text-highlight"><strong>2/3 der Lichtgeschwindigkeit</strong></mark> im Vakuum, also ca. <strong>200.000 km/s</strong></li>
+<li>ist bei <strong>Glasfaser und Kupfer etwa gleich</strong>!</li>
+<li>Glasfaser hat <strong>keine höhere Signalgeschwindigkeit</strong>, aber eine <strong>höhere Datenübertragungsrate</strong>.</li>
+</ul>
+<blockquote class="callout tip is-collapsible is-collapsed" data-callout="tip" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einfach erklärt: Die Autobahn</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<ul>
+<li><strong>Signalgeschwindigkeit</strong> = wie schnell <strong>ein Auto</strong> fährt. Auf allen Straßen etwa gleich schnell (Tempolimit).</li>
+<li><strong>Datenübertragungsrate</strong> = wie viele Autos <strong>pro Sekunde</strong> am Ziel ankommen. Eine Autobahn mit <strong>mehr Spuren</strong> (Glasfaser) schafft mehr Autos pro Sekunde, obwohl jedes einzelne Auto nicht schneller fährt.</li>
+<li><strong>Spektrale Effizienz</strong> = wie viele Leute <strong>in ein Auto</strong> passen (Bus statt Smart).</li>
+</ul>
+</div></blockquote>
+<h3 id="17-typische-datenraten">1.7 Typische Datenraten<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#17-typische-datenraten" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>Im LAN</strong> sind heute 10 Mbit/s bis 100 Gbit/s möglich:</p>
+<ul>
+<li>ältere Büroverkabelung: oft noch <strong>100 Mbit/s</strong></li>
+<li>neuere Verkabelung: <strong>1 Gbit/s</strong> oder <strong>10 Gbit/s</strong></li>
+<li>40 und 100 Gbit/s: vor allem in <strong>Rechenzentren</strong></li>
+<li>10 Mbit/s: kaum noch anzutreffen</li>
+</ul>
+<blockquote class="callout info" data-callout="info" id="base-t"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Was heißt „100Base-T&quot;?</p></div></div><div class="callout-content">
+<p>Ethernet-Bezeichnung: <strong>100</strong> = 100 Mbit/s · <strong>Base</strong> = Basisband (ein Signal auf der Leitung) · <strong>T</strong> = <em>Twisted Pair</em> (verdrilltes Kupferkabel).<br/>
+Entsprechend: 1000Base-T = 1 Gbit/s, 10GBase-T = 10 Gbit/s.</p>
+</div></blockquote>
+
+<p><strong>Datenübertragungsraten üblicher Schnittstellen:</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Schnittstelle</th><th>Übertragungsrate</th><th>Bemerkung</th></tr></thead><tbody><tr><td>USB</td><td>12 Mbit/s bis 40 Gbit/s</td><td>USB 1.0 bis USB 4.0</td></tr><tr><td>Thunderbolt</td><td>20 Gbit/s bis 40 Gbit/s</td><td></td></tr><tr><td>ATA-1 bis ATA-7 (alt: IDE)</td><td>8,3 MByte/s bis 133 MByte/s</td><td>paralleler Festplattenanschluss (veraltet)</td></tr><tr><td>SATA Express</td><td>8 Gbit/s, 16 Gbit/s</td><td>serieller Festplattenanschluss</td></tr><tr><td>eSATA</td><td>6 Gbit/s</td><td>External SATA</td></tr><tr><td>SCSI (Small Computer System Interface)</td><td>5 MByte/s bis 320 MByte/s</td><td>paralleler Bus für Massenspeicher und Peripherie</td></tr><tr><td>SAS (Serial Attached SCSI)</td><td>3 Gbit/s bis 22,5 Gbit/s</td><td>serielle SCSI-Schnittstelle, Sternverkabelung</td></tr><tr><td>iSCSI (Internet SCSI)</td><td>abhängig von der LAN-Technik</td><td>SCSI über Ethernet und TCP/IP, Blockzugriff auf entfernte Festplatten</td></tr><tr><td>FireWire (IEEE 1394)</td><td>100 Mbit/s bis 3,2 Gbit/s</td><td>externer Bus für Peripherie (veraltet)</td></tr><tr><td>Fibre Channel (FC)</td><td>bis 32 Gbit/s</td><td>Glasfaser, Aufbau von Speichernetzwerken</td></tr><tr><td>FCoE (Fibre Channel over Ethernet)</td><td>abhängig von der LAN-Technik</td><td>FC-Protokoll über Ethernet</td></tr><tr><td><mark class="text-highlight"><strong>Ethernet / LAN</strong></mark></td><td><mark class="text-highlight"><strong>10 Mbit/s bis 800 Gbit/s</strong></mark></td><td>gängige Netzwerktechnologie</td></tr><tr><td>DSL</td><td>384 kbit/s bis 250 Mbit/s</td><td>WAN-Anbindung über Telefon- oder Kabelnetz</td></tr><tr><td>V.24 / RS232</td><td>max. 115 kbit/s, typ. 9,6 kbit/s</td><td>serielle PC-Schnittstelle</td></tr></tbody></table></div>
+<blockquote class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Achtung bei der Tabelle</p></div></div><div class="callout-content">
+<ol>
+<li>Das sind die Raten <strong>an der Schnittstelle</strong>. Durch <a href="#overhead" class="internal internal-link alias">Protokoll-Overhead</a> und <a href="#leitungscode" class="internal internal-link alias">Leitungscodes</a> ist die <strong>tatsächliche</strong> Rate oft <strong>deutlich niedriger</strong>.</li>
+<li>Manche Schnittstellen werden in <strong>Bit/s</strong>, andere in <strong>Byte/s</strong> angegeben!</li>
+</ol>
+</div></blockquote>
+<hr/>
+<h2 id="2-rechnen-mit-datenübertragungsraten">2 Rechnen mit Datenübertragungsraten<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-rechnen-mit-datenübertragungsraten" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="21-die-formeln">2.1 Die Formeln<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#21-die-formeln" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span></p>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Merkdreieck</p></div></div><div class="callout-content">
+<pre><code>       D
+     ─────
+     C · t
+</code></pre>
+<p>Halte die gesuchte Größe zu: <strong>D</strong> oben → <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> · <strong>C</strong> zu → <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord">/</span><span class="mord mathnormal">t</span></span></span></span> · <strong>t</strong> zu → <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></p>
+</div></blockquote>
+<h3 id="22-rechenrezept-in-5-schritten">2.2 Rechenrezept in 5 Schritten<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#22-rechenrezept-in-5-schritten" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>So gehst du bei jeder Aufgabe vor</p></div></div><div class="callout-content">
+<ol>
+<li><strong>Gegeben/Gesucht</strong> notieren.</li>
+<li><strong>Datenmenge <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span> in Bit</strong> umrechnen: Präfix auflösen (GiB → <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">30</span></span></span></span></span></span></span></span></span></span></span></span>, GB → <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span></span></span>), dann <strong>× 8</strong>.</li>
+<li><strong>Datenrate <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> in Bit/s</strong> umrechnen: immer <strong>dezimal</strong> (Mbit/s → <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">⋅</span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span>, Gbit/s → <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">⋅</span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span></span></span>).</li>
+<li><strong>Formel</strong> einsetzen, Einheiten mitschreiben, Bit kürzt sich weg.</li>
+<li><strong>Ergebnis</strong> sinnvoll runden und umrechnen (z. B. in min und s, oder µs).</li>
+</ol>
+</div></blockquote>
+<blockquote class="callout example" data-callout="example"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Beispiel aus dem Buch: 1-GB-Film über 50 Mbit/s</p></div></div><div class="callout-content">
+<p><strong>Überschlag (alles dezimal):</strong><br/>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">GB</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">Gbit</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">50</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit/s</span></span></span></span></span></span>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4271em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">50</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit/s</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">160</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">min</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">40</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">s</span></span></span></span></span>
+<strong>Korrekt mit Binärpräfix</strong> (Datei = 1 GiB):<br/>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4271em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">50</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit/s</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">30</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">172</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">s</span></span></span></span></span></p>
+</div></blockquote>
+<blockquote class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Typische Fallen</p></div></div><div class="callout-content">
+<ul>
+<li><strong>× 8 vergessen</strong> (Byte → Bit)</li>
+<li>Datenrate <strong>binär</strong> gerechnet (falsch, Datenraten sind immer dezimal)</li>
+<li>Bei <strong>„abspeichern / hochladen”</strong> den <strong>Upload</strong>, bei „herunterladen” den <strong>Download</strong> nehmen</li>
+<li><strong>Aufrunden</strong>, wenn verlangt (171,73 s → 172 s)</li>
+<li>Sekunden in <strong>min + s</strong> umrechnen: 172 s = 2 · 60 s + 52 s</li>
+</ul>
+</div></blockquote>
+<h3 id="23-übungsaufgaben-mit-lösungen">2.3 Übungsaufgaben mit Lösungen<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#23-übungsaufgaben-mit-lösungen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="aufgabe-a-speedtest-bei-herrn-müller-6-punkte">Aufgabe A: Speedtest bei Herrn Müller (6 Punkte)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#aufgabe-a-speedtest-bei-herrn-müller-6-punkte" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Herr Müller möchte <strong>1 GiB</strong> an Daten <strong>abspeichern</strong> (d. h. in die Cloud / auf einen Server hochladen). Speedtest: <strong>Download 75,78 Mbps</strong>, <strong>Upload 50,02 Mbps</strong>. Berechne die Übertragungsdauer, runde auf volle Sekunden <strong>auf</strong> und gib das Ergebnis in Minuten und Sekunden an.</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Aufgabe A</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p><strong>Abspeichern = Upload</strong> → <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">50</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">02</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">Mbit/s</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">50</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">02</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit/s</span></span></span></span></span><br/>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">GiB</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">30</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">Byte</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">30</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">8.589.934.592</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span></span></span></span></span>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3074em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">50</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">02</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit/s</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8.589.934.592</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">171</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">73</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">172</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">s</span></span></span></span></span>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">172</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">60</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">52</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">min</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">52</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">s</span></span></span></span></span>
+Zum Vergleich (falls jemand Download nimmt, wäre das <strong>falsch</strong>): 113,35 s → 1 min 54 s.</p>
+</div></blockquote>
+<h4 id="aufgabe-b-kamera-livestream">Aufgabe B: Kamera-Livestream<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#aufgabe-b-kamera-livestream" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Eine Kamera streamt mit <strong>1920 × 1080 @ 30 fps</strong>, <a href="#farbtiefe" class="internal internal-link alias">Farbtiefe</a> <strong>24 bit</strong>, <a href="#kompression" class="internal internal-link alias">Komprimierung</a> auf <strong>30 %</strong>. Welche Datenrate in Mbit/s ist nötig? (auf volle Mbit/s runden)</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Aufgabe B</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Pixel pro Sekunde: </span></span><span class="mord">1920</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1080</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord">30</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathrm mtight">s</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord">62.208.000</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathrm mtight">s</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord text"><span class="mord">unkomprimiert: </span></span><span class="mord">62.208.000</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathrm mtight">s</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">24</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1.492.992.000</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit/s</span></span></span></span></span></span>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">komprimiert: </span></span><span class="mord">1.492.992.000</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit/s</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">447.897.600</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit/s</span></span></span></span></span></span>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">in Mbit/s (dezimal): </span></span><span class="mord">447.897.600</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">÷</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">448</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">Mbit/s</span></span></span></span></span></span>
+→ Dafür reicht 100 Mbit/s <strong>nicht</strong>, man braucht mindestens <strong>1-Gbit/s-Ethernet</strong>.</p>
+</div></blockquote>
+<blockquote class="callout tip is-collapsible is-collapsed" data-callout="tip" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einfach erklärt: Woher kommt die Video-Datenmenge?</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>Ein Bild besteht aus 1920 × 1080 Punkten (Pixeln). Jeder Pixel braucht 24 Bit für seine Farbe (je 8 Bit Rot, Grün, Blau). Pro Sekunde kommen 30 solcher Bilder. Alles multiplizieren = Bit pro Sekunde. Die Kompression lässt nur 30 % davon übrig.</p>
+</div></blockquote>
+<h4 id="aufgabe-c-download-vom-fileserver-aufgabe-21">Aufgabe C: Download vom Fileserver (Aufgabe 2.1)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#aufgabe-c-download-vom-fileserver-aufgabe-21" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Datei <strong>1 GiB</strong> über eine <strong><a href="#base-t" class="internal internal-link alias">100Base-T</a></strong>-Leitung. Wie lange dauert der Download?</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Aufgabe C</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">GiB</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">30</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">8.589.934.592</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span></span></span></span></span>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">100</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">Mbit/s</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">100</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit/s</span></span></span></span></span></span>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3074em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">100.000.000</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit/s</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8.589.934.592</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">85</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">9</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">min</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">26</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">s</span></span></span></span></span></p>
+</div></blockquote>
+<h4 id="aufgabe-d-videoschnitt-in-05-sekunden-aufgabe-22">Aufgabe D: Videoschnitt in 0,5 Sekunden (Aufgabe 2.2)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#aufgabe-d-videoschnitt-in-05-sekunden-aufgabe-22" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Dateien sollen in <strong>0,5 s</strong> zum Fileserver. Welche Datenrate ist nötig bei <strong>1, 10, 100 und 1000 MByte</strong>?</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Aufgabe D</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Dateigröße</th><th>Rechnung</th><th>nötige Rate</th><th>passendes Ethernet</th></tr></thead><tbody><tr><td>1 MByte</td><td>8 Mbit ÷ 0,5 s</td><td><strong>16 Mbit/s</strong></td><td>100Base-T reicht</td></tr><tr><td>10 MByte</td><td>80 Mbit ÷ 0,5 s</td><td><strong>160 Mbit/s</strong></td><td>1000Base-T</td></tr><tr><td>100 MByte</td><td>800 Mbit ÷ 0,5 s</td><td><strong>1,6 Gbit/s</strong></td><td>10GBase-T</td></tr><tr><td>1000 MByte</td><td>8000 Mbit ÷ 0,5 s</td><td><strong>16 Gbit/s</strong></td><td>25GBase-T</td></tr></tbody></table></div>
+<p>Rechnet man „MByte” binär als MiB (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">20</span></span></span></span></span></span></span></span></span></span></span></span> Byte), kommt jeweils ca. 4,9 % mehr heraus: 16,78 / 167,77 / 1.677,7 Mbit/s / 16,78 Gbit/s.</p>
+</div></blockquote>
+<h4 id="aufgabe-e-ein-datenpaket-aufgabe-23">Aufgabe E: Ein Datenpaket (Aufgabe 2.3)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#aufgabe-e-ein-datenpaket-aufgabe-23" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Wie lange braucht ein Datenpaket von <strong>1000 Byte</strong>, bis es über eine <strong>100-Mbps</strong>-Leitung komplett gesendet ist?</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Aufgabe E</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">1000</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">Byte</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">8000</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">100</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit/s</span></span></span></span></span></span>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3074em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">100.000.000</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit/s</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8000</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">00008</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">80</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">μ</span><span class="mord mathrm">s</span></span></span></span></span></p>
+</div></blockquote>
+<h4 id="aufgabe-f-datensicherung-usb-30-vs-esata-ii-aufgabe-24">Aufgabe F: Datensicherung USB 3.0 vs. eSATA II (Aufgabe 2.4)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#aufgabe-f-datensicherung-usb-30-vs-esata-ii-aufgabe-24" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Externe SSD mit <strong>USB 3.0 (5 Gbit/s)</strong> und <strong>eSATA II (300 Mbit/s)</strong>. Wie lange dauert die Sicherung von <strong>8 GiB</strong>?</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Aufgabe F</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">GiB</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">30</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">Byte</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">8.589.934.592</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">68.719.476.736</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span></span></span></span></span>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">U</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3074em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit/s</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">68.719.476.736</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">13</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">74</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">s</span></span></span></span></span>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span><span class="mord mathnormal mtight">A</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="mord mathnormal mtight">A</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3074em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">300</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit/s</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">68.719.476.736</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">bit</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">229</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">06</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">min</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">49</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">s</span></span></span></span></span>
+<strong>Fazit:</strong> USB 3.0 ist hier ca. 16-mal schneller.</p>
+</div></blockquote>
+<h4 id="aufgabe-g-wie-viel-nutzdaten-kommen-wirklich-an-bonus">Aufgabe G: Wie viel Nutzdaten kommen wirklich an? (Bonus)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#aufgabe-g-wie-viel-nutzdaten-kommen-wirklich-an-bonus" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Über ein Gbit-Ethernet werden nur volle Frames mit 1500 Byte Nutzdaten gesendet. Wie viel Prozent der Leitungskapazität sind Nutzdaten? (Hinweis: <a href="#63-overhead--warum-nie-die-volle-rate-ankommt" class="internal internal-link alias">6.3 Overhead – warum nie die volle Rate ankommt</a>)</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung Aufgabe G</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>Pro Frame auf der Leitung: 7 + 1 + 6 + 6 + 2 + <strong>1500</strong> + 4 = 1526 Byte, plus 12 Byte Pause (<a href="#ifs" class="internal internal-link alias">IFS</a>) = 1538 Byte.<br/>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1538</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1500</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9444em;vertical-align:-0.1944em;"></span><span class="mord">97</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">5</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">%</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">975</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1000</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">Mbit/s</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">975</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">Mbit/s</span></span><span class="mspace"> </span><span class="mord text"><span class="mord">Nutzdaten</span></span></span></span></span></span></p>
+</div></blockquote>
+<hr/>
+<h2 id="3-übertragungsarten">3 Übertragungsarten<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-übertragungsarten" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Übertragungsarten beschreiben, <strong>wie</strong> Daten übertragen werden: über <strong>eine oder mehrere Leitungen gleichzeitig</strong>, in <strong>welche Richtung(en)</strong> und ob sich <strong>mehrere Kanäle ein Medium teilen</strong>.</p>
+<h3 id="31-seriell-vs-parallel">3.1 Seriell vs. parallel<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#31-seriell-vs-parallel" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Typ</th><th>Beschreibung</th><th>Beispiele</th></tr></thead><tbody><tr><td><strong>Seriell</strong></td><td>Bits werden <strong>nacheinander</strong> über eine Leitung übertragen</td><td>V.24-Schnittstelle, USB, SATA</td></tr><tr><td><strong>Parallel</strong></td><td><strong>Mehrere Bits</strong> (z. B. 8, 16, 32) <strong>gleichzeitig</strong> über mehrere Leitungen</td><td>Druckerschnittstelle, PC-System-Busse</td></tr></tbody></table></div>
+<blockquote class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Warum ist heute fast alles seriell?</p></div></div><div class="callout-content">
+<p>Parallele Leitungen beeinflussen sich bei hohen Frequenzen gegenseitig, und die Bits kommen nicht mehr exakt gleichzeitig an. Seriell lässt sich viel höher takten. Deshalb wurde <strong>IDE/ATA (parallel) durch SATA (seriell)</strong> und <strong>SCSI durch SAS</strong> ersetzt.</p>
+</div></blockquote>
+<blockquote class="callout tip is-collapsible is-collapsed" data-callout="tip" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einfach erklärt</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<ul>
+<li><strong>Seriell</strong> = eine Schlange an der Kasse: einer nach dem anderen.</li>
+<li><strong>Parallel</strong> = mehrere Kassen gleichzeitig offen.</li>
+</ul>
+</div></blockquote>
+<h3 id="32-richtung-der-übertragung">3.2 Richtung der Übertragung<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#32-richtung-der-übertragung" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Typ</th><th>Beschreibung</th><th>Beispiel</th></tr></thead><tbody><tr><td><strong>Simplex</strong></td><td>nur in <strong>eine</strong> Richtung</td><td>Rundfunk, Radio</td></tr><tr><td><strong>Duplex</strong></td><td>in <strong>beide</strong> Richtungen (Oberbegriff)</td><td>Websurfing</td></tr><tr><td><strong>Halbduplex</strong></td><td>beide Richtungen, aber <strong>abwechselnd</strong> (Richtungsumschaltung)</td><td>Walkie-Talkie</td></tr><tr><td><strong>Vollduplex</strong></td><td>beide Richtungen <strong>gleichzeitig</strong></td><td>Telefon</td></tr></tbody></table></div>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart LR\n    subgraph S[Simplex]\n      A1[Sender] -->|nur so| B1[Empfänger]\n    end\n    subgraph H[Halbduplex]\n      A2[Station A] &lt;-.->|abwechselnd| B2[Station B]\n    end\n    subgraph V[Vollduplex]\n      A3[Station A] -->|gleichzeitig| B3[Station B]\n      B3 -->|gleichzeitig| A3\n    end&quot;">flowchart LR
+    subgraph S[Simplex]
+      A1[Sender] -->|nur so| B1[Empfänger]
+    end
+    subgraph H[Halbduplex]
+      A2[Station A] &lt;-.->|abwechselnd| B2[Station B]
+    end
+    subgraph V[Vollduplex]
+      A3[Station A] -->|gleichzeitig| B3[Station B]
+      B3 -->|gleichzeitig| A3
+    end
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Datendurchsatz bei 100 Mbit/s <mark class="text-highlight">(Kompetenzcheck!)</mark></p></div></div><div class="callout-content">
+<ul>
+<li><strong>Halbduplex:</strong> insgesamt <strong>100 Mbit/s</strong> (die Richtungen teilen sich die Leitung)</li>
+<li><strong>Vollduplex:</strong> <strong>100 Mbit/s je Richtung</strong> = <strong>200 Mbit/s gesamt</strong></li>
+</ul>
+</div></blockquote>
+<h3 id="33-multiplex">3.3 Multiplex<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#33-multiplex" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>Multiplex</strong> = <strong>mehrere Übertragungskanäle nutzen dasselbe Medium</strong> (dieselbe Leitung) → Mehrfachausnutzung von Netzwerkressourcen.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Verfahren</th><th>Prinzip</th></tr></thead><tbody><tr><td><strong>Zeitmultiplex</strong></td><td>Kanäle nutzen das Medium <strong>zu unterschiedlichen Zeiten</strong> (abwechselnd in Zeitschlitzen)</td></tr><tr><td><strong>Frequenzmultiplex</strong></td><td>Kanäle nutzen <strong>unterschiedliche Frequenzen</strong> zur <strong>selben Zeit</strong></td></tr><tr><td><strong>Wellenlängenmultiplex</strong></td><td><a href="#lwl" class="internal internal-link alias">LWL</a>-Kanäle nutzen <strong>unterschiedliche Wellenlängen (Farben)</strong> zur selben Zeit</td></tr></tbody></table></div>
+<blockquote class="callout tip is-collapsible is-collapsed" data-callout="tip" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einfach erklärt: Multiplex im Alltag</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<ul>
+<li><strong>Zeitmultiplex</strong> = ein Klassenraum, der stundenweise von verschiedenen Klassen genutzt wird.</li>
+<li><strong>Frequenzmultiplex</strong> = Radio: Viele Sender senden gleichzeitig, jeder auf seiner eigenen Frequenz (Bayern 3, Antenne Bayern …).</li>
+<li><strong>Wellenlängenmultiplex</strong> = durch eine Glasfaser schickt man gleichzeitig rotes, grünes und blaues Licht, jede Farbe ist ein eigener Kanal.</li>
+</ul>
+</div></blockquote>
+<hr/>
+<h2 id="4-adressierungsarten">4 Adressierungsarten<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-adressierungsarten" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Wie ein Redner zu <strong>einem</strong>, zu <strong>einer Gruppe</strong> oder zu <strong>allen</strong> sprechen kann, gibt es auch im Netzwerk vier Adressierungsarten:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Typ</th><th>Beschreibung</th><th>Beispiel</th></tr></thead><tbody><tr><td><strong>Unicast</strong></td><td>ein Sender → <strong>ein</strong> Empfänger</td><td>Einzelansprache</td></tr><tr><td><strong>Multicast</strong></td><td>ein Sender → <strong>eine Gruppe</strong> von Empfängern</td><td>„an alle Router”, „an alle Mitglieder der Gruppe XY”</td></tr><tr><td><strong>Broadcast</strong></td><td>ein Sender → <strong>alle</strong> Stationen im Netz; <mark class="text-highlight">Spezialfall von Multicast</mark></td><td>„An alle: Wer hat die IP-Adresse 1.2.3.4?”</td></tr><tr><td><strong>Anycast</strong></td><td>ein Sender → <strong>irgendein (unbestimmter)</strong> Empfänger einer Gruppe</td><td><a href="#lastverteilung" class="internal internal-link alias">Lastverteilung</a>: Der Server mit den meisten freien Kapazitäten antwortet</td></tr></tbody></table></div>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart LR\n    subgraph U[Unicast]\n      s1((S)) --> e1((E))\n      x1((·)) ~~~ x2((·))\n    end\n    subgraph M[Multicast]\n      s2((S)) --> g1((E))\n      s2 --> g2((E))\n      y1((·))\n    end\n    subgraph B[Broadcast]\n      s3((S)) --> b1((E))\n      s3 --> b2((E))\n      s3 --> b3((E))\n    end\n    subgraph A[Anycast]\n      s4((S)) --> a1((E))\n      a2((·)) ~~~ a3((·))\n    end&quot;">flowchart LR
+    subgraph U[Unicast]
+      s1((S)) --> e1((E))
+      x1((·)) ~~~ x2((·))
+    end
+    subgraph M[Multicast]
+      s2((S)) --> g1((E))
+      s2 --> g2((E))
+      y1((·))
+    end
+    subgraph B[Broadcast]
+      s3((S)) --> b1((E))
+      s3 --> b2((E))
+      s3 --> b3((E))
+    end
+    subgraph A[Anycast]
+      s4((S)) --> a1((E))
+      a2((·)) ~~~ a3((·))
+    end
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<blockquote class="callout tip is-collapsible is-collapsed" data-callout="tip" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einfach erklärt: Durchsagen in der Schule</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<ul>
+<li><strong>Unicast</strong> = du sprichst eine Person direkt an.</li>
+<li><strong>Multicast</strong> = Durchsage „Alle aus der WIT10c bitte ins Sekretariat”.</li>
+<li><strong>Broadcast</strong> = Durchsage über die Lautsprecher <strong>an die ganze Schule</strong>.</li>
+<li><strong>Anycast</strong> = „Kann <strong>irgendein</strong> Lehrer mal kurz helfen?”, es kommt der, der gerade Zeit hat.</li>
+</ul>
+</div></blockquote>
+<hr/>
+<h2 id="5-medienzugriff--csmacd">5 Medienzugriff – CSMA/CD<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-medienzugriff--csmacd" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="51-was-ist-medienzugriff">5.1 Was ist Medienzugriff?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#51-was-ist-medienzugriff" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Musterantwort „Erklären Sie Medienzugriff mit eigenen Worten&quot;</p></div></div><div class="callout-content">
+<p><strong>Medienzugriff</strong> regelt, <strong>welche Station wann</strong> das gemeinsame Übertragungsmedium (z. B. das Netzwerkkabel) <strong>benutzen darf</strong>. Weil sich auf einer Leitung immer nur <strong>eine</strong> Nachricht befinden darf, braucht man Regeln (ein <strong>Zugriffsverfahren</strong>), damit sich die Daten mehrerer Sender nicht gegenseitig zerstören. Bekanntestes Verfahren im Ethernet: <strong>CSMA/CD</strong>.</p>
+</div></blockquote>
+<h3 id="52-das-problem-kollisionen">5.2 Das Problem: Kollisionen<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#52-das-problem-kollisionen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>Problem:</strong> Auf einer Datenleitung im LAN darf sich immer nur <strong>eine Nachricht</strong> befinden. Senden mehrere Stationen <strong>gleichzeitig</strong>, kommt es zu <strong><a href="#kollision" class="internal internal-link alias">Kollisionen</a></strong> → die Daten <strong>zerstören sich gegenseitig</strong>.</p>
+<p><strong>Lösungen:</strong></p>
+<ol>
+<li><strong>Große Netze in kleinere Netze unterteilen (<a href="#subnetting" class="internal internal-link alias">Subnetting</a>)</strong> → weniger Teilnehmer je Netz → geringere Kollisionswahrscheinlichkeit</li>
+<li><strong>Zugriffsverfahren CSMA/CD</strong></li>
+</ol>
+<h3 id="53-csmacd-aufgeschlüsselt">5.3 CSMA/CD aufgeschlüsselt<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#53-csmacd-aufgeschlüsselt" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>CSMA/CD</strong> = <strong>C</strong>arrier <strong>S</strong>ense <strong>M</strong>ultiple <strong>A</strong>ccess / <strong>C</strong>ollision <strong>D</strong>etection</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Teil</th><th>Englisch</th><th>Deutsch</th><th>Bedeutung</th></tr></thead><tbody><tr><td><strong>CS</strong></td><td>Carrier Sense</td><td>Trägerprüfung</td><td>Die Netzwerkkarten (<a href="#nic" class="internal internal-link alias">NICs</a>) <strong>„hören” das Kabel ab</strong> (= Messen der Spannungswerte für „1” und „0”), ob bereits ein Datenpaket darauf ist.</td></tr><tr><td><strong>MA</strong></td><td>Multiple Access</td><td>Mehrfachzugriff</td><td><strong>Ohne feste Reihenfolge</strong> (<a href="#deterministisch" class="internal internal-link alias">nicht deterministisch</a>): Jede Station, die das Medium als frei erkennt, darf <strong>sofort</strong> senden.</td></tr><tr><td><strong>CD</strong></td><td>Collision Detection</td><td>Kollisionserkennung</td><td>Senden zwei gleichzeitig, entsteht eine Kollision (= <strong>untypische Spannungswerte</strong>). Wer es zuerst merkt, sendet ein <strong><a href="#jam" class="internal internal-link alias">Jam-Signal</a></strong> („Verkehrschaos”) → <strong>alle brechen sofort ab</strong>.</td></tr></tbody></table></div>
+<h3 id="54-ablauf-von-csmacd">5.4 Ablauf von CSMA/CD<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#54-ablauf-von-csmacd" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TD\n    Start([START]) --> Hoeren[Medium abhören]\n    Hoeren --> Frei{Medium für IFS frei?}\n    Frei -- NEIN --> Hoeren\n    Frei -- JA --> Senden[Daten senden und nebenbei&lt;br>nach Kollisionen abhören]\n    Senden --> Koll{Kollision erkannt?}\n    Koll -- NEIN --> Ende([ENDE: erfolgreich gesendet])\n    Koll -- JA --> Jam[JAM-Signal aussenden]\n    Jam --> Max{Maximale Anzahl&lt;br>Sendeversuche erreicht?}\n    Max -- NEIN --> Backoff[Zufällige Backoff-Zeit warten]\n    Backoff --> Start\n    Max -- JA --> Meldung[Fehlermeldung an&lt;br>höhere Schichten]\n    Meldung --> Ende2([ENDE: abgebrochen])&quot;">flowchart TD
+    Start([START]) --> Hoeren[Medium abhören]
+    Hoeren --> Frei{Medium für IFS frei?}
+    Frei -- NEIN --> Hoeren
+    Frei -- JA --> Senden[Daten senden und nebenbei&lt;br>nach Kollisionen abhören]
+    Senden --> Koll{Kollision erkannt?}
+    Koll -- NEIN --> Ende([ENDE: erfolgreich gesendet])
+    Koll -- JA --> Jam[JAM-Signal aussenden]
+    Jam --> Max{Maximale Anzahl&lt;br>Sendeversuche erreicht?}
+    Max -- NEIN --> Backoff[Zufällige Backoff-Zeit warten]
+    Backoff --> Start
+    Max -- JA --> Meldung[Fehlermeldung an&lt;br>höhere Schichten]
+    Meldung --> Ende2([ENDE: abgebrochen])
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<p><strong>In Worten:</strong></p>
+<ol>
+<li><strong>Abhören:</strong> Station prüft, ob das Medium frei ist.</li>
+<li><strong>Warten:</strong> Ist es für die Dauer des <a href="#ifs" class="internal internal-link alias">IFS</a> (Pause zwischen zwei Frames) frei, darf gesendet werden. Sonst weiter abhören.</li>
+<li><strong>Senden und lauschen:</strong> Während des Sendens wird weiter gehorcht, ob eine Kollision auftritt.</li>
+<li><strong>Kollision?</strong> Nein → fertig. Ja → <strong>Jam-Signal</strong> senden, damit <strong>alle</strong> die Kollision bemerken und abbrechen.</li>
+<li><strong>Backoff:</strong> Jede Station wartet eine <strong>eigene, zufällige Wartezeit</strong> (<a href="#backoff" class="internal internal-link alias">Backoff</a>). Danach beginnt alles von vorn.</li>
+<li>Nach zu vielen Fehlversuchen (bei Ethernet: <strong>16</strong>) gibt die Station auf und meldet einen Fehler an die höheren Schichten.</li>
+</ol>
+<blockquote class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Warum ist die Wartezeit zufällig und nicht fest?</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>Würden beide Stationen gleich lange warten, würden sie wieder <strong>gleichzeitig</strong> senden und erneut kollidieren. Durch die zufällige Wartezeit ist meist eine Station zuerst dran, die andere hört dann „besetzt” und wartet.</p>
+</div></blockquote>
+<blockquote class="callout tip is-collapsible is-collapsed" data-callout="tip" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einfach erklärt: CSMA/CD als Gesprächsrunde</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>Stell dir eine Diskussionsrunde ohne Moderator vor:</p>
+<ul>
+<li><strong>CS</strong>: Bevor du redest, hörst du, ob gerade jemand spricht.</li>
+<li><strong>MA</strong>: Ist es still, darf <strong>jeder</strong> anfangen zu reden.</li>
+<li><strong>CD</strong>: Fangen zwei gleichzeitig an, merkt das einer und ruft „<strong>Stopp!</strong>” (Jam-Signal). Beide hören auf.</li>
+<li><strong>Backoff</strong>: Jeder zählt im Kopf bis zu einer zufälligen Zahl und versucht es dann nochmal.</li>
+</ul>
+</div></blockquote>
+<blockquote class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>CSMA/CD heute</p></div></div><div class="callout-content">
+<p>CSMA/CD war wichtig, als sich viele Rechner ein Kabel (Bus) oder einen <a href="#hub" class="internal internal-link alias">Hub</a> teilten (<strong>Halbduplex</strong>). In modernen Netzen mit <a href="#switch" class="internal internal-link alias">Switches</a> und <strong>Vollduplex</strong> hat jede Station eine eigene Leitung zum Switch, dort entstehen keine Kollisionen mehr. Im <strong>WLAN</strong> nutzt man stattdessen <strong>CSMA/CA</strong> (<em>Collision Avoidance</em> = Kollisionen <strong>vermeiden</strong>, weil Funkgeräte nicht gleichzeitig senden und hören können).</p>
+</div></blockquote>
+<hr/>
+<h2 id="6-der-ethernet-frame">6 Der Ethernet-Frame<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#6-der-ethernet-frame" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Ein <strong><a href="#frame" class="internal internal-link alias">Frame</a></strong> ist das Datenpaket auf <strong>Schicht 2</strong> (Sicherungsschicht) im Ethernet. Es „verpackt” die Daten der höheren Schicht (meist ein IP-Paket), ähnlich wie ein Briefumschlag einen Brief.</p>
+<h3 id="61-aufbau">6.1 Aufbau<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#61-aufbau" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:center;">Präambel</th><th style="text-align:center;">SFD</th><th style="text-align:center;">Ziel-MAC</th><th style="text-align:center;">Quell-MAC</th><th style="text-align:center;">Typ</th><th style="text-align:center;">Daten (Nutzdaten)</th><th style="text-align:center;">FCS</th></tr></thead><tbody><tr><td style="text-align:center;">7 Byte</td><td style="text-align:center;">1 Byte</td><td style="text-align:center;">6 Byte</td><td style="text-align:center;">6 Byte</td><td style="text-align:center;">2 Byte</td><td style="text-align:center;"><strong>46–1500 Byte</strong></td><td style="text-align:center;">4 Byte</td></tr><tr><td style="text-align:center;">Header →</td><td style="text-align:center;">Header</td><td style="text-align:center;">Header</td><td style="text-align:center;">Header</td><td style="text-align:center;">Header</td><td style="text-align:center;"></td><td style="text-align:center;">Trailer</td></tr></tbody></table></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Feld</th><th>Größe</th><th>Aufgabe</th></tr></thead><tbody><tr><td><strong><a href="#praeambel" class="internal internal-link alias">Präambel</a></strong> (Preamble)</td><td>7 Byte</td><td><strong>Synchronisation</strong>: Empfänger stellt sich auf den Takt ein (Bitfolge 10101010 …)</td></tr><tr><td><strong><a href="#sfd" class="internal internal-link alias">SFD</a></strong> (Start Frame Delimiter)</td><td>1 Byte</td><td>zeigt an: <strong>Ab dem nächsten Byte beginnt die Ziel-MAC-Adresse</strong></td></tr><tr><td><strong>Destination</strong> (Ziel)</td><td>6 Byte</td><td><a href="#mac" class="internal internal-link alias">MAC-Adresse</a> des <strong>Empfängers</strong></td></tr><tr><td><strong>Source</strong> (Quelle)</td><td>6 Byte</td><td>MAC-Adresse des <strong>Absenders</strong></td></tr><tr><td><strong>Type</strong> (Typ)</td><td>2 Byte</td><td>welches <strong>Protokoll</strong> in den Daten steckt, heute meist <strong>IPv4 oder IPv6</strong></td></tr><tr><td><strong>Data</strong> (Daten)</td><td>46–1500 Byte</td><td>Daten der höheren Schicht (meist ein IPv4-/IPv6-Paket). Sind es weniger als 46 Byte, füllt der Sender mit <strong><a href="#padding" class="internal internal-link alias">Padding</a></strong> auf.</td></tr><tr><td><strong><a href="#fcs" class="internal internal-link alias">FCS</a></strong> (Frame Check Sequence)</td><td>4 Byte</td><td><strong>Prüfsumme</strong>: Die empfangende Netzwerkkarte erkennt damit, ob der Frame bei der Übertragung <strong>beschädigt</strong> wurde</td></tr></tbody></table></div>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Nutzdaten <mark class="text-highlight">(Aufgabe 4 vom Arbeitsblatt!)</mark></p></div></div><div class="callout-content">
+<ul>
+<li><strong>Minimum: 46 Byte</strong> (wird bei Bedarf mit Padding aufgefüllt)</li>
+<li><strong>Maximum: 1500 Byte</strong> (das ist die <a href="#mtu" class="internal internal-link alias">MTU</a> von Ethernet)</li>
+</ul>
+</div></blockquote>
+<h3 id="62-minimale-und-maximale-framegröße">6.2 Minimale und maximale Framegröße<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#62-minimale-und-maximale-framegröße" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Rechnet man ohne Präambel und SFD (die gehören zur Leitungs-Synchronisation):</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7512em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">min: </span></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">46</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">64</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">Byte</span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord text"><span class="mord">max: </span></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1500</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">1518</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">Byte</span></span></span></span></span></span></p>
+<blockquote class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Warum überhaupt ein Minimum? (Verbindung zu CSMA/CD)</p></div></div><div class="callout-content">
+<p>Ein Frame muss <strong>so lange</strong> gesendet werden, dass der Sender eine Kollision noch <strong>während des Sendens</strong> bemerkt, auch wenn sie am anderen Ende des Netzes passiert. Ein zu kurzer Frame wäre schon „weg”, bevor die Kollisionsmeldung zurückkommt. Deshalb mindestens <strong>64 Byte</strong> Frame bzw. <strong>46 Byte</strong> Nutzdaten.</p>
+</div></blockquote>
+<h3 id="63-overhead--warum-nie-die-volle-rate-ankommt">6.3 Overhead – warum nie die volle Rate ankommt<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#63-overhead--warum-nie-die-volle-rate-ankommt" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Alles außer den Nutzdaten ist <strong><a href="#overhead" class="internal internal-link alias">Overhead</a></strong> (Verwaltungsdaten): 7 + 1 + 6 + 6 + 2 + 4 = <strong>26 Byte pro Frame</strong>, dazu kommt die Sendepause (<a href="#ifs" class="internal internal-link alias">IFS</a>, 12 Byte-Zeiten).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Fall</th><th>Nutzdaten</th><th>auf der Leitung (inkl. IFS)</th><th>Anteil Nutzdaten</th></tr></thead><tbody><tr><td>großer Frame (max.)</td><td>1500 Byte</td><td>1538 Byte</td><td>≈ <strong>97,5 %</strong></td></tr><tr><td>kleiner Frame (min.)</td><td>46 Byte</td><td>84 Byte</td><td>≈ <strong>55 %</strong></td></tr></tbody></table></div>
+<p>→ Viele kleine Pakete verschwenden viel Kapazität, große Pakete sind effizienter.</p>
+<blockquote class="callout tip is-collapsible is-collapsed" data-callout="tip" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einfach erklärt: Der Frame als Paket bei der Post</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<ul>
+<li><strong>Präambel + SFD</strong> = der Postbote klingelt und sagt „Achtung, jetzt kommt was”.</li>
+<li><strong>Ziel- und Quell-MAC</strong> = Empfänger- und Absenderadresse auf dem Paket.</li>
+<li><strong>Typ</strong> = Aufkleber „Inhalt: Brief (IPv4)”.</li>
+<li><strong>Daten</strong> = der eigentliche Inhalt. Ist er zu klein, wird Füllmaterial (Padding) dazugelegt, damit das Paket die Mindestgröße hat.</li>
+<li><strong>FCS</strong> = ein Siegel: Ist es kaputt, weiß der Empfänger, dass unterwegs etwas beschädigt wurde.</li>
+</ul>
+</div></blockquote>
+<hr/>
+<h2 id="7-strukturierte-verkabelung">7 Strukturierte Verkabelung<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#7-strukturierte-verkabelung" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><strong>Strukturierte Verkabelung</strong> = ein <strong>einheitlicher, herstellerunabhängiger Aufbauplan</strong> für die Gebäudeverkabelung (Norm EN 50173 / ISO/IEC 11801). Das Netz wird <strong>hierarchisch</strong> in drei Bereiche gegliedert. Bausteine sind <strong>Dosen, Leitungen und Verteiler</strong>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Bereich</th><th>auch genannt</th><th>verbindet</th><th>typisches Medium</th><th>max. Länge (Richtwert)</th></tr></thead><tbody><tr><td><strong>Primärverkabelung</strong></td><td>Campus-/Geländeverkabelung, <strong>Backbone</strong></td><td><strong>Gebäude untereinander</strong> (Standortverteiler ↔ Gebäudeverteiler)</td><td>Glasfaser (LWL)</td><td>ca. 1500 m</td></tr><tr><td><strong>Sekundärverkabelung</strong></td><td>Steigbereich, Gebäudeverkabelung</td><td><strong>Stockwerke</strong> im Gebäude (Gebäudeverteiler ↔ <strong>Etagenverteiler</strong>)</td><td>meist Glasfaser, auch Kupfer</td><td>ca. 500 m</td></tr><tr><td><strong>Tertiärverkabelung</strong></td><td>Etagen-/Horizontalverkabelung</td><td><strong>Etagenverteiler ↔ Anschlussdose</strong> am Arbeitsplatz</td><td>Kupfer (Twisted Pair)</td><td>90 m fest + 10 m Patchkabel = <strong>100 m</strong></td></tr></tbody></table></div>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TD\n    SV[Standortverteiler&lt;br>Gebäude A] == \&quot;Primär (Backbone, LWL)\&quot; ==> GVB[Gebäudeverteiler&lt;br>Gebäude B]\n    SV -- \&quot;Sekundär (Steigbereich)\&quot; --> EV1[Etagenverteiler 1. OG]\n    SV -- Sekundär --> EV2[Etagenverteiler 2. OG]\n    GVB -- Sekundär --> EV3[Etagenverteiler B]\n    EV1 -- \&quot;Tertiär (Etage)\&quot; --> D1[Anschlussdose → PC]\n    EV1 -- Tertiär --> D2[Anschlussdose → PC]\n    EV2 -- Tertiär --> D3[Anschlussdose → PC]\n    EV3 -- Tertiär --> D4[Anschlussdose → PC]&quot;">flowchart TD
+    SV[Standortverteiler&lt;br>Gebäude A] == &quot;Primär (Backbone, LWL)&quot; ==> GVB[Gebäudeverteiler&lt;br>Gebäude B]
+    SV -- &quot;Sekundär (Steigbereich)&quot; --> EV1[Etagenverteiler 1. OG]
+    SV -- Sekundär --> EV2[Etagenverteiler 2. OG]
+    GVB -- Sekundär --> EV3[Etagenverteiler B]
+    EV1 -- &quot;Tertiär (Etage)&quot; --> D1[Anschlussdose → PC]
+    EV1 -- Tertiär --> D2[Anschlussdose → PC]
+    EV2 -- Tertiär --> D3[Anschlussdose → PC]
+    EV3 -- Tertiär --> D4[Anschlussdose → PC]
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Eselsbrücke</p></div></div><div class="callout-content">
+<p><strong>P</strong>rimär = zwischen den <strong>P</strong>alästen (Gebäuden) · <strong>S</strong>ekundär = durch den <strong>S</strong>chacht (Steigbereich) · <strong>T</strong>ertiär = bis zum <strong>T</strong>isch</p>
+</div></blockquote>
+<p><strong>Vorteile der strukturierten Verkabelung:</strong></p>
+<ul>
+<li><strong>übersichtlich</strong> und gut dokumentierbar → Fehler schneller finden</li>
+<li><strong>flexibel</strong>: Umzüge und neue Arbeitsplätze ohne neue Kabel (nur umpatchen)</li>
+<li><strong>herstellerunabhängig</strong> und zukunftssicher (genormt)</li>
+<li>Ausfall eines Bereichs betrifft nicht gleich das ganze Netz</li>
+</ul>
+<blockquote class="callout tip is-collapsible is-collapsed" data-callout="tip" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Einfach erklärt: Das Straßennetz</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<ul>
+<li><strong>Primär</strong> = die <strong>Autobahn</strong> zwischen den Städten (Gebäuden).</li>
+<li><strong>Sekundär</strong> = die <strong>Hauptstraßen</strong> in der Stadt, die zu den einzelnen Vierteln (Stockwerken) führen.</li>
+<li><strong>Tertiär</strong> = die <strong>Einfahrt</strong> bis vor deine Haustür (die Netzwerkdose am Schreibtisch).</li>
+<li><strong>Verteiler</strong> = die <strong>Kreuzungen</strong>.</li>
+</ul>
+</div></blockquote>
+<hr/>
+<h2 id="8-kompetenzcheck--selbsttest">8 Kompetenzcheck &amp; Selbsttest<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#8-kompetenzcheck--selbsttest" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="81-kompetenzcheck-aus-dem-buch">8.1 Kompetenzcheck aus dem Buch<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#81-kompetenzcheck-aus-dem-buch" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>1. Was ist richtig, was ist falsch?</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Aussage</th><th style="text-align:center;">r/f</th></tr></thead><tbody><tr><td>a) Datenübertragung über Kupfer- und Glasfaserleitungen ist etwa gleich schnell.</td><td style="text-align:center;">?</td></tr><tr><td>b) Die Datenrate bei Glasfaserleitungen ist teilweise wesentlich höher als bei Kupferleitungen.</td><td style="text-align:center;">?</td></tr><tr><td>c) Daten breiten sich auf einer Kupferleitung mit Lichtgeschwindigkeit aus.</td><td style="text-align:center;">?</td></tr><tr><td>d) Broadcast-Adressierung ist ein Spezialfall von Multicast-Adressierung.</td><td style="text-align:center;">?</td></tr><tr><td>e) Bei Anycast ist nicht klar, welcher Rechner wirklich angesprochen wird und antwortet.</td><td style="text-align:center;">?</td></tr></tbody></table></div>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung 8.1 Nr. 1</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<ul>
+<li>a) <strong>richtig</strong>: Die <strong>Signalgeschwindigkeit</strong> ist bei beiden etwa gleich (≈ 2/3 Lichtgeschwindigkeit).</li>
+<li>b) <strong>richtig</strong>: Glasfaser schafft mehr Daten pro Sekunde.</li>
+<li>c) <strong>falsch</strong>: nur mit ca. <strong>2/3</strong> der Lichtgeschwindigkeit (≈ 200.000 km/s).</li>
+<li>d) <strong>richtig</strong>: Broadcast = Multicast an die Gruppe „alle”.</li>
+<li>e) <strong>richtig</strong>: Der Sender legt nicht fest, welcher Rechner der Gruppe antwortet (z. B. der am wenigsten ausgelastete).</li>
+</ul>
+</div></blockquote>
+<p><strong>2. Wie hängen Geschwindigkeit und Durchsatz zusammen?</strong> Kann man die Geschwindigkeit einer Netzwerkleitung beeinflussen? Wie unterscheiden sich dabei Straßen und Datenleitungen?</p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung 8.1 Nr. 2</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<ul>
+<li>Die <strong>Signalgeschwindigkeit</strong> ist durch die Physik festgelegt (≈ 2/3 c) und lässt sich <strong>praktisch nicht</strong> erhöhen.</li>
+<li>Beeinflussen lässt sich der <strong>Durchsatz</strong> (Datenrate): bessere Kabel/Glasfaser, bessere Codierung (spektrale Effizienz), Vollduplex, Multiplex, weniger Overhead/Kollisionen.</li>
+<li><strong>Straße:</strong> Autos können schneller fahren (höhere Geschwindigkeit) <strong>oder</strong> es gibt mehr Spuren (mehr Durchsatz). <strong>Datenleitung:</strong> Die „Autos” (Signale) fahren immer gleich schnell, man kann nur <strong>mehr Spuren</strong> bzw. <strong>vollere Autos</strong> schaffen.</li>
+</ul>
+</div></blockquote>
+<p><strong>3. Wie groß ist der gesamte Datendurchsatz einer 100-Mbit/s-Verbindung mit Vollduplex bzw. Halbduplex?</strong></p>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösung 8.1 Nr. 3</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<p>Halbduplex: <strong>100 Mbit/s</strong> gesamt · Vollduplex: <strong>2 × 100 = 200 Mbit/s</strong> gesamt (100 je Richtung)</p>
+</div></blockquote>
+<h3 id="82-weitere-prüfungsfragen-zum-üben">8.2 Weitere Prüfungsfragen zum Üben<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#82-weitere-prüfungsfragen-zum-üben" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li>Wandle 3 GiB in Bit um.</li>
+<li>Wie viele MB/s zeigt der Browser beim Download über einen 250-Mbit/s-Anschluss maximal an?</li>
+<li>Nenne drei Synonyme für „Datenübertragungsrate”.</li>
+<li>Erkläre den Unterschied zwischen Halb- und Vollduplex an einem Beispiel.</li>
+<li>Nenne die drei Multiplexverfahren.</li>
+<li>Wofür stehen die Buchstaben CS, MA und CD?</li>
+<li>Was passiert bei CSMA/CD direkt nach einer erkannten Kollision?</li>
+<li>Welche Aufgabe hat das FCS-Feld im Ethernet-Frame?</li>
+<li>Ein IP-Paket hat nur 20 Byte. Was passiert im Ethernet-Frame?</li>
+<li>Welche maximale Länge hat die Tertiärverkabelung?</li>
+</ol>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Lösungen 8.2</p></div><div class="fold-callout-icon callout-fold"></div></div><div class="callout-content">
+<ol>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">30</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">25.769.803.776</span></span></span></span> bit</li>
+<li>250 ÷ 8 = <strong>31,25 MB/s</strong></li>
+<li>z. B. Bitrate, Datendurchsatz, Throughput, Kanalkapazität, Übertragungsrate</li>
+<li>Halbduplex: beide Richtungen, aber abwechselnd (Walkie-Talkie). Vollduplex: gleichzeitig (Telefon).</li>
+<li>Zeit-, Frequenz-, Wellenlängenmultiplex</li>
+<li>Carrier Sense (Trägerprüfung), Multiple Access (Mehrfachzugriff), Collision Detection (Kollisionserkennung)</li>
+<li>Jam-Signal senden → alle brechen ab → jede Station wartet zufällige Backoff-Zeit → neuer Versuch</li>
+<li>Prüfsumme, mit der der Empfänger Übertragungsfehler erkennt</li>
+<li>Es wird mit <strong>26 Byte Padding</strong> auf die Mindestgröße von 46 Byte Nutzdaten aufgefüllt.</li>
+<li>90 m fest verlegt + 10 m Patchkabel = 100 m</li>
+</ol>
+</div></blockquote>
+<hr/>
+<h2 id="9-spickzettel--alles-auf-einen-blick">9 Spickzettel – alles auf einen Blick<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#9-spickzettel--alles-auf-einen-blick" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote class="callout abstract" data-callout="abstract"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Das Wichtigste</p></div></div><div class="callout-content">
+<ul>
+<li><strong>1 Byte = 8 Bit</strong> · b = Bit, B = Byte</li>
+<li><strong>Dateigröße binär</strong> (KiB = 1024, MiB = <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">20</span></span></span></span></span></span></span></span></span></span></span></span>, GiB = <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">30</span></span></span></span></span></span></span></span></span></span></span></span>) · <strong>Datenrate dezimal</strong> (Mbit/s = <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span> bit/s)</li>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord">/</span><span class="mord mathnormal">t</span></span></span></span> · <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> · <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> → <strong>Byte × 8 nicht vergessen</strong></li>
+<li><strong>Signalgeschwindigkeit ≈ 2/3 c</strong> bei Kupfer <strong>und</strong> Glasfaser · Glasfaser hat nur die <strong>höhere Datenrate</strong></li>
+<li><strong>Seriell</strong> = nacheinander (USB, SATA) · <strong>Parallel</strong> = gleichzeitig (alte Drucker, IDE)</li>
+<li><strong>Simplex</strong> (Radio) · <strong>Halbduplex</strong> (Walkie-Talkie) · <strong>Vollduplex</strong> (Telefon, 2× Durchsatz)</li>
+<li><strong>Multiplex</strong>: Zeit · Frequenz · Wellenlänge</li>
+<li><strong>Unicast</strong> 1:1 · <strong>Multicast</strong> 1:Gruppe · <strong>Broadcast</strong> 1:alle · <strong>Anycast</strong> 1:irgendeiner</li>
+<li><strong>CSMA/CD</strong>: abhören → frei? senden + lauschen → Kollision? Jam → zufälliger Backoff → neu (max. 16×)</li>
+<li><strong>Ethernet-Frame</strong>: Präambel 7 · SFD 1 · Ziel 6 · Quelle 6 · Typ 2 · <strong>Daten 46–1500</strong> · FCS 4 (Byte)</li>
+<li><strong>Frame</strong> 64–1518 Byte · <strong>MTU</strong> 1500 Byte</li>
+<li><strong>Verkabelung</strong>: Primär (zw. Gebäuden, Backbone) · Sekundär (Steigbereich, Etagen) · Tertiär (Etagenverteiler → Dose, max. 100 m)</li>
+</ul>
+</div></blockquote>
+<h3 id="lernfortschritt">Lernfortschritt<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#lernfortschritt" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul class="contains-task-list">
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> 1 Grundlagen &amp; Kenngrößen</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> 2 Rechnen mit Datenübertragungsraten (alle Aufgaben selbst gerechnet)</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> 3 Übertragungsarten</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> 4 Adressierungsarten</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> 5 Medienzugriff – CSMA/CD</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> 6 Ethernet-Frame</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> 7 Strukturierte Verkabelung</li>
+</ul>
+<hr/>
+<h2 id="10-glossar">10 Glossar<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#10-glossar" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li id="dose"><strong>Anschlussdose</strong>: Netzwerkdose in der Wand am Arbeitsplatz, Endpunkt der Tertiärverkabelung.</li>
+<li id="backbone"><strong>Backbone</strong>: „Rückgrat” eines Netzes, die Hauptleitung mit hoher Datenrate, z. B. zwischen Gebäuden.</li>
+<li id="backoff"><strong>Backoff</strong>: zufällige Wartezeit nach einer Kollision bei CSMA/CD. Bei jeder weiteren Kollision wird der mögliche Zeitraum größer.</li>
+<li id="bandbreite"><strong>Bandbreite</strong>: eigentlich der Frequenzbereich eines Kanals (in Hertz); umgangssprachlich oft fälschlich für „Datenrate” benutzt.</li>
+<li id="bit"><strong>Bit</strong>: kleinste Informationseinheit, Wert 0 oder 1 (Zeichen b).</li>
+<li id="byte"><strong>Byte</strong>: 8 Bit (Zeichen B).</li>
+<li id="carrier"><strong>Carrier (Träger)</strong>: das Signal auf der Leitung; „Carrier Sense” = prüfen, ob gerade ein Signal anliegt.</li>
+<li id="csmaca"><strong>CSMA/CA</strong>: Zugriffsverfahren im WLAN, das Kollisionen <strong>vermeidet</strong> statt sie zu erkennen.</li>
+<li id="deterministisch"><strong>Deterministisch</strong>: vorher genau festgelegt. CSMA/CD ist <strong>nicht</strong> deterministisch: Wer wann senden darf, ist nicht vorher geregelt.</li>
+<li id="updown"><strong>Download / Upload</strong>: Herunterladen (Daten zu mir) / Hochladen (Daten von mir weg, z. B. abspeichern in der Cloud).</li>
+<li id="farbtiefe"><strong>Farbtiefe</strong>: Anzahl Bits pro Pixel für die Farbe; 24 bit = je 8 bit für Rot, Grün, Blau (ca. 16,7 Mio. Farben).</li>
+<li id="fcs"><strong>FCS (Frame Check Sequence)</strong>: 4-Byte-Prüfsumme am Ende des Ethernet-Frames (berechnet per CRC-Verfahren) zur Fehlererkennung.</li>
+<li id="fps"><strong>fps (frames per second)</strong>: Bilder pro Sekunde bei Video.</li>
+<li id="frame"><strong>Frame</strong>: Datenpaket auf Schicht 2 (Sicherungsschicht), z. B. im Ethernet.</li>
+<li id="header"><strong>Header / Trailer</strong>: Kopf- bzw. Schlussteil eines Pakets mit Verwaltungsinformationen.</li>
+<li id="hub"><strong>Hub</strong>: altes Netzwerkgerät, das Daten an <strong>alle</strong> Anschlüsse weitergibt → alle teilen sich eine Leitung, Kollisionen möglich.</li>
+<li id="ifs"><strong>IFS (Interframe Space)</strong>: Pflichtpause zwischen zwei Frames (bei Ethernet 96 Bitzeiten = 12 Byte-Zeiten).</li>
+<li id="jam"><strong>Jam-Signal</strong>: Störsignal, das nach einer erkannten Kollision gesendet wird, damit <strong>alle</strong> Stationen die Kollision bemerken und abbrechen („Verkehrschaos”).</li>
+<li id="kollision"><strong>Kollision</strong>: Zwei Stationen senden gleichzeitig auf demselben Medium, die Signale überlagern und zerstören sich.</li>
+<li id="kompression"><strong>Komprimierung (Kompression)</strong>: Daten werden verkleinert; „auf 30 %” heißt: nur noch 30 % der ursprünglichen Größe.</li>
+<li id="lan"><strong>LAN / WAN</strong>: Local Area Network (lokales Netz, z. B. Firma) / Wide Area Network (Weitverkehrsnetz, z. B. Internet).</li>
+<li id="lastverteilung"><strong>Lastverteilung</strong>: Anfragen werden auf mehrere Server verteilt, damit keiner überlastet ist.</li>
+<li id="leitungscode"><strong>Leitungscode</strong>: Regel, wie Bits in elektrische/optische Signale umgewandelt werden; braucht oft zusätzliche Bits → senkt die nutzbare Rate.</li>
+<li id="lwl"><strong>LWL (Lichtwellenleiter)</strong>: Glasfaserkabel, überträgt Daten mit Licht.</li>
+<li id="mac"><strong>MAC-Adresse</strong>: weltweit eindeutige, 6 Byte (48 Bit) lange Hardware-Adresse einer Netzwerkkarte, z. B. <code>00:1A:2B:3C:4D:5E</code>.</li>
+<li id="medium"><strong>Medium (Übertragungsmedium)</strong>: das, worüber Daten laufen: Kupferkabel, Glasfaser, Funk.</li>
+<li id="mtu"><strong>MTU (Maximum Transmission Unit)</strong>: größte Nutzdatenmenge pro Frame, bei Ethernet 1500 Byte.</li>
+<li id="nic"><strong>NIC (Network Interface Card)</strong>: Netzwerkkarte.</li>
+<li id="overhead"><strong>Overhead</strong>: alle Zusatzdaten, die keine Nutzdaten sind (Header, Prüfsummen, Pausen). Senkt die tatsächlich nutzbare Datenrate.</li>
+<li id="padding"><strong>Padding</strong>: Füllbytes, die angehängt werden, damit die Nutzdaten mindestens 46 Byte lang sind.</li>
+<li id="patch"><strong>Patchkabel</strong>: kurzes, flexibles Netzwerkkabel zwischen Dose und PC bzw. im Verteilerschrank.</li>
+<li id="praeambel"><strong>Präambel</strong>: 7 Byte mit der Bitfolge 10101010 zur Takt-Synchronisation am Frame-Anfang.</li>
+<li id="protokoll"><strong>Protokoll</strong>: festgelegte Regeln, wie Geräte miteinander kommunizieren (z. B. Ethernet, IP).</li>
+<li id="sfd"><strong>SFD (Start Frame Delimiter)</strong>: 1 Byte (10101011), markiert den Beginn des eigentlichen Frames.</li>
+<li id="signalgeschw"><strong>Signalgeschwindigkeit</strong>: Ausbreitungsgeschwindigkeit eines Signals im Medium, ca. 2/3 der Lichtgeschwindigkeit.</li>
+<li id="spektral"><strong>Spektrale Effizienz</strong>: übertragene Bits pro Hertz Bandbreite, hängt von der Codierung ab.</li>
+<li id="speedtest"><strong>Speedtest</strong>: Messung der tatsächlichen Download- und Upload-Rate eines Internetanschlusses.</li>
+<li id="subnetting"><strong>Subnetting</strong>: Aufteilen eines großen Netzes in mehrere kleinere Teilnetze.</li>
+<li id="switch"><strong>Switch</strong>: Netzwerkgerät, das Frames gezielt nur an den Anschluss des Empfängers weiterleitet (anhand der MAC-Adresse) → keine Kollisionen bei Vollduplex.</li>
+<li id="tp"><strong>Twisted Pair</strong>: Kupferkabel mit paarweise verdrillten Adern (das „T” in 100Base-T).</li>
+<li id="verteiler"><strong>Verteiler</strong>: Knotenpunkt der Verkabelung (Standort-, Gebäude-, Etagenverteiler), meist ein Netzwerkschrank mit Patchfeld und Switches.</li>
+</ul>
+<hr/>
+<p><em>Quellen: Material von Hartmut Seidler (Buch LF3 „Clients in Rechnernetzwerke einbinden”, Kap. 3.3, S. 299–303; Arbeitsblätter „Datenübertragungsraten_Aufgaben”, „Aufgaben zu Datenübertragung und deren Kenngrößen”; Grafiken „CSMA/CD”, „Ethernet Frame”, „Strukturierte Verkabelung”; Unterrichtsnotizen WIT10c). Ergänzende Erklärungen und Glossar-Einträge wurden hinzugefügt.</em></p></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>Graphansicht</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc"><button type="button" class="toc-header" aria-controls="toc-29" aria-expanded="true"><h3>Inhaltsverzeichnis</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#lernzettel---grundlagen-der-datenübertragung-in-netzwerken" data-for="lernzettel---grundlagen-der-datenübertragung-in-netzwerken">Lernzettel - Grundlagen der Datenübertragung in Netzwerken</a></li><li class="depth-1"><a href="#0-einordnung-wo-stehen-wir" data-for="0-einordnung-wo-stehen-wir">0 Einordnung: Wo stehen wir?</a></li><li class="depth-1"><a href="#1-grundlagen--kenngrößen" data-for="1-grundlagen--kenngrößen">1 Grundlagen &amp; Kenngrößen</a></li><li class="depth-2"><a href="#11-warum-das-ganze" data-for="11-warum-das-ganze">1.1 Warum das Ganze?</a></li><li class="depth-2"><a href="#12-bit-und-byte" data-for="12-bit-und-byte">1.2 Bit und Byte</a></li><li class="depth-2"><a href="#13-kenngrößen-in-der-datenübertragungstechnik" data-for="13-kenngrößen-in-der-datenübertragungstechnik">1.3 Kenngrößen in der Datenübertragungstechnik</a></li><li class="depth-2"><a href="#14-binärpräfixe-vs-dezimalpräfixe" data-for="14-binärpräfixe-vs-dezimalpräfixe">1.4 Binärpräfixe vs. Dezimalpräfixe</a></li><li class="depth-2"><a href="#15-datenübertragungsrate-und-ihre-vielen-namen" data-for="15-datenübertragungsrate-und-ihre-vielen-namen">1.5 Datenübertragungsrate und ihre vielen Namen</a></li><li class="depth-2"><a href="#16-geschwindigkeit--datenrate" data-for="16-geschwindigkeit--datenrate">1.6 Geschwindigkeit ≠ Datenrate</a></li><li class="depth-2"><a href="#17-typische-datenraten" data-for="17-typische-datenraten">1.7 Typische Datenraten</a></li><li class="depth-1"><a href="#2-rechnen-mit-datenübertragungsraten" data-for="2-rechnen-mit-datenübertragungsraten">2 Rechnen mit Datenübertragungsraten</a></li><li class="depth-2"><a href="#21-die-formeln" data-for="21-die-formeln">2.1 Die Formeln</a></li><li class="depth-2"><a href="#22-rechenrezept-in-5-schritten" data-for="22-rechenrezept-in-5-schritten">2.2 Rechenrezept in 5 Schritten</a></li><li class="depth-2"><a href="#23-übungsaufgaben-mit-lösungen" data-for="23-übungsaufgaben-mit-lösungen">2.3 Übungsaufgaben mit Lösungen</a></li><li class="depth-1"><a href="#3-übertragungsarten" data-for="3-übertragungsarten">3 Übertragungsarten</a></li><li class="depth-2"><a href="#31-seriell-vs-parallel" data-for="31-seriell-vs-parallel">3.1 Seriell vs. parallel</a></li><li class="depth-2"><a href="#32-richtung-der-übertragung" data-for="32-richtung-der-übertragung">3.2 Richtung der Übertragung</a></li><li class="depth-2"><a href="#33-multiplex" data-for="33-multiplex">3.3 Multiplex</a></li><li class="depth-1"><a href="#4-adressierungsarten" data-for="4-adressierungsarten">4 Adressierungsarten</a></li><li class="depth-1"><a href="#5-medienzugriff--csmacd" data-for="5-medienzugriff--csmacd">5 Medienzugriff – CSMA/CD</a></li><li class="depth-2"><a href="#51-was-ist-medienzugriff" data-for="51-was-ist-medienzugriff">5.1 Was ist Medienzugriff?</a></li><li class="depth-2"><a href="#52-das-problem-kollisionen" data-for="52-das-problem-kollisionen">5.2 Das Problem: Kollisionen</a></li><li class="depth-2"><a href="#53-csmacd-aufgeschlüsselt" data-for="53-csmacd-aufgeschlüsselt">5.3 CSMA/CD aufgeschlüsselt</a></li><li class="depth-2"><a href="#54-ablauf-von-csmacd" data-for="54-ablauf-von-csmacd">5.4 Ablauf von CSMA/CD</a></li><li class="depth-1"><a href="#6-der-ethernet-frame" data-for="6-der-ethernet-frame">6 Der Ethernet-Frame</a></li><li class="depth-2"><a href="#61-aufbau" data-for="61-aufbau">6.1 Aufbau</a></li><li class="depth-2"><a href="#62-minimale-und-maximale-framegröße" data-for="62-minimale-und-maximale-framegröße">6.2 Minimale und maximale Framegröße</a></li><li class="depth-2"><a href="#63-overhead--warum-nie-die-volle-rate-ankommt" data-for="63-overhead--warum-nie-die-volle-rate-ankommt">6.3 Overhead – warum nie die volle Rate ankommt</a></li><li class="depth-1"><a href="#7-strukturierte-verkabelung" data-for="7-strukturierte-verkabelung">7 Strukturierte Verkabelung</a></li><li class="depth-1"><a href="#8-kompetenzcheck--selbsttest" data-for="8-kompetenzcheck--selbsttest">8 Kompetenzcheck &amp; Selbsttest</a></li><li class="depth-2"><a href="#81-kompetenzcheck-aus-dem-buch" data-for="81-kompetenzcheck-aus-dem-buch">8.1 Kompetenzcheck aus dem Buch</a></li><li class="depth-2"><a href="#82-weitere-prüfungsfragen-zum-üben" data-for="82-weitere-prüfungsfragen-zum-üben">8.2 Weitere Prüfungsfragen zum Üben</a></li><li class="depth-1"><a href="#9-spickzettel--alles-auf-einen-blick" data-for="9-spickzettel--alles-auf-einen-blick">9 Spickzettel – alles auf einen Blick</a></li><li class="depth-2"><a href="#lernfortschritt" data-for="lernfortschritt">Lernfortschritt</a></li><li class="depth-1"><a href="#10-glossar" data-for="10-glossar">10 Glossar</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Erstellt mit <a href="https://quartz.jzhao.xyz/">Quartz v5.0.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-b151bd49.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-4faf0a04.js" type="module" data-persist="true"></script></html>
